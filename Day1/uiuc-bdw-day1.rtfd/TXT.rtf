@@ -1,0 +1,358 @@
+{\rtf1\ansi\ansicpg1252\cocoartf1265\cocoasubrtf190
+{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fnil\fcharset204 PTSans-Regular;\f2\froman\fcharset0 TimesNewRomanPSMT;
+\f3\fnil\fcharset0 Monaco;}
+{\colortbl;\red255\green255\blue255;\red4\green4\blue4;\red236\green78\blue27;\red38\green38\blue38;
+\red245\green245\blue247;}
+\margl1440\margr1440\vieww18280\viewh12140\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural
+
+\f0\fs24 \cf0 http://uiuc-cse.github.io/bdda-su14/\
+\
+\pard\pardeftab720\sa200
+
+\f1\b\fs48\fsmilli24306 \cf2 \
+\pard\pardeftab720\sa200
+
+\fs62\fsmilli31250 \cf2 Setup
+\b0 \
+\pard\pardeftab720\sa200
+
+\f2\fs27\fsmilli13889 \cf2 Participants who wish to participate in hands-on elements should bring a laptop with VirtualBox or a compatible virtualization program installed. The VM image will be available for download here as we draw closer to the event (I will send out a notice). Please download and test it prior to the start of the workshop.\
+\pard\pardeftab720\sa200
+
+\f1\b\fs48\fsmilli24306 \cf2 \
+Software
+\b0  Packages\
+\
+\pard\pardeftab720\sa200
+
+\b\fs34\fsmilli17361 \cf2 Virtual Machine
+\b0 \
+\pard\pardeftab720\sa200
+
+\f2\fs27\fsmilli13889 \cf2 Install {\field{\*\fldinst{HYPERLINK "https://www.virtualbox.org/"}}{\fldrslt \cf3 VirtualBox}}. Download our {\field{\*\fldinst{HYPERLINK "https://s3.amazonaws.com/VM_Wksp/CSE+Big+Data+Image.vdi"}}{\fldrslt \cf3 VM image}}. 
+\b Warning:
+\b0  this file is quite large, so please download it 
+\i before
+\i0  coming to the workshop. Load the VM into VirtualBox by selecting "New...", creating an Ubuntu 64-bit Linux machine, giving it about half of your RAM, and loading
+\fs35\fsmilli17889 =
+\fs27\fsmilli13889  the 
+\f3\fs24\fsmilli12153 \cf4 \cb5 .vdi
+\f2\fs27\fsmilli13889 \cf2 \cb1  file as the hard drive.\
+The password for 
+\f3\fs24\fsmilli12153 \cf4 \cb5 sudo
+\f2\fs27\fsmilli13889 \cf2 \cb1  and both users (
+\f3\fs24\fsmilli12153 \cf4 \cb5 cse-user
+\f2\fs27\fsmilli13889 \cf2 \cb1  and 
+\f3\fs24\fsmilli12153 \cf4 \cb5 hduser
+\f2\fs27\fsmilli13889 \cf2 \cb1 ) is 
+\f3\fs24\fsmilli12153 \cf4 \cb5 cse-user1
+\f2\fs27\fsmilli13889 \cf2 \cb1 .\
+\pard\pardeftab720\sa200
+{\field{\*\fldinst{HYPERLINK "https://hadoop.apache.org/"}}{\fldrslt 
+\f0\fs24 \cf0 {{\NeXTGraphic hadoop-logo.jpg \width484 \height115 \noorient
+}¬}}}\pard\pardeftab720\sa200
+
+\f1\fs34\fsmilli17361 \cf2  MapReduce\
+\pard\pardeftab720\sa200
+{\field{\*\fldinst{HYPERLINK "https://hadoop.apache.org/"}}{\fldrslt 
+\f2\fs27\fsmilli13889 \cf3 Apache Hadoop}}
+\f2\fs27\fsmilli13889  is a software framework for running certain types of highly parallel jobs across distributed clusters with a simple programming model.\
+We will utilize Hadoop locally and on AWS EC2.\
+The version of Pig bundled with the VM was compiled for a different version of Hadoop and needs to be recompiled. Please download the script {\field{\*\fldinst{HYPERLINK "https://raw.githubusercontent.com/uiuc-cse/bdda-su14/gh-pages/recompile-pig.sh"}}{\fldrslt \cf3 recompile-pig.sh}} and save it to your home directory in the VM. Then, on the command line, please execute the following:\uc0\u8232 
+\f3\fs24\fsmilli12153 \cf4 \cb5 cd \uc0\u8232 chmod +x recompile-pig.sh ./recompile-pig.sh 
+\f2\fs27\fsmilli13889 \cf2 \cb1 \
+\pard\pardeftab720\sa200
+
+\f1\fs34\fsmilli17361 \cf2 Amazon Web Services 
+\b Elastic Cloud Compute
+\b0  (EC2)\
+\pard\pardeftab720\sa200
+{\field{\*\fldinst{HYPERLINK "http://aws.amazon.com/"}}{\fldrslt 
+\f2\fs27\fsmilli13889 \cf3 Amazon Web Serices}}
+\f2\fs27\fsmilli13889  is one of the major infrastructure and service providers of cloud computing today. The EC2 service allows users to create an array of virtual servers, run a map/reduce-style algorithm across the system, and process their data efficiently.\
+AWS is one of the contenders for an {\field{\*\fldinst{HYPERLINK "http://www.internet2.edu/communities-groups/members/all/level_1/"}}{\fldrslt \cf3 Internet2}} contract, making it a likely component of a future Big Data platform at UIUC.\
+\
+\pard\pardeftab720\sa200
+
+\f1\b\fs34\fsmilli17361 \cf2 MATLAB
+\b0 \
+\pard\pardeftab720\sa200
+{\field{\*\fldinst{HYPERLINK "http://www.mathworks.com/products/matlab/"}}{\fldrslt 
+\f2\fs27\fsmilli13889 \cf3 MATLAB}}
+\f2\fs27\fsmilli13889  is a high- level language and interactive environment for numerical computation, visualization, and programming. MATLAB allows you to analyze data, develop algorithms, and create models and applications. An integrated development environment and toolboxes enable you to explore multiple approaches.\
+We will use the {\field{\*\fldinst{HYPERLINK "http://www.mathworks.com/products/statistics/"}}{\fldrslt \cf3 Statistics Toolbox}}, {\field{\*\fldinst{HYPERLINK "http://www.mathworks.com/products/neural-network/"}}{\fldrslt \cf3 Neural Network Toolbox}}, and {\field{\*\fldinst{HYPERLINK "http://www.mathworks.com/products/fuzzy-logic/"}}{\fldrslt \cf3 Fuzzy Logic Toolbox}}. As the University has already purchased a {\field{\*\fldinst{HYPERLINK "https://webstore.illinois.edu/Shop/product.aspx?zpid=1271"}}{\fldrslt \cf3 sitewide MATLAB license}}, we will use MATLAB 8.3 R2014a, packaged into the VM.\
+\
+\pard\pardeftab720\sa200
+
+\f3\fs24\fsmilli12153 \cf4 \cb5 \
+cse-user@csevm:~$ sudo login hduser\
+[sudo] password for cse-user: \
+Sorry, try again.\
+[sudo] password for cse-user: \
+Password: \
+Last login: Tue May 27 12:04:59 CDT 2014 on pts/0\
+Welcome to Ubuntu 14.04 LTS (GNU/Linux 3.13.0-24-generic x86_64)\
+\
+ * Documentation:  https://help.ubuntu.com/\
+\
+25 packages can be updated.\
+9 updates are security updates.\
+\
+hduser@csevm:~$ /user/local/hadoop/sbin/mr - jobhistory-daemon.sh start historyserver\
+-bash: /user/local/hadoop/sbin/mr: No such file or directory\
+hduser@csevm:~$ pwd\
+/home/hduser\
+hduser@csevm:~$ ls\
+Code  input  yahoo\
+hduser@csevm:~$ more Code\
+\
+*** Code: directory ***\
+\
+hduser@csevm:~$ cd Code\
+hduser@csevm:~/Code$ ls\
+pig-0.12.1\
+hduser@csevm:~/Code$ more pig-0.2.1\
+pig-0.2.1: No such file or directory\
+hduser@csevm:~/Code$ cd pig-0.12.1\
+hduser@csevm:~/Code/pig-0.12.1$ ls\
+bin                                           pig-0.12.1.jar\
+build                                         pig-0.12.1-withouthadoop.jar\
+build.xml                                     pig_1400858083336.log\
+CHANGES.txt                                   pig_1400858158990.log\
+conf                                          pig_1400858159874.log\
+contrib                                       pig.jar\
+docs                                          pig-withouthadoop.jar\
+ivy                                           README.txt\
+ivy.xml                                       RELEASE_NOTES.txt\
+junit4956971729761142181.properties           scripts\
+junitvmwatcher5422775757442236012.properties  shims\
+lib                                           src\
+lib-src                                       src-gen\
+license                                       test\
+LICENSE.txt                                   tutorial\
+NOTICE.txt\
+hduser@csevm:~/Code/pig-0.12.1$ cd ..\
+hduser@csevm:~/Code$ cd ..\
+hduser@csevm:~$ ls\
+Code  input  yahoo\
+hduser@csevm:~$ bin/hadoop jar hadoop-streaming.jar \\\
+> input in-files -output out-dir \\\
+> mapper mapper.sh -reducer reducer.sh\
+-bash: bin/hadoop: No such file or directory\
+hduser@csevm:~$ cd ..\
+hduser@csevm:/home$ ls\
+cseuser  cse-user  hduser\
+hduser@csevm:/home$ cd ..\
+hduser@csevm:/$ ls\
+bin   cdrom  etc   initrd.img  lib64       media  opt   root  sbin  sys  usr  vmlinuz\
+boot  dev    home  lib         lost+found  mnt    proc  run   srv   tmp  var\
+hduser@csevm:/$ cd ..\
+hduser@csevm:/$ ls\
+bin   cdrom  etc   initrd.img  lib64       media  opt   root  sbin  sys  usr  vmlinuz\
+boot  dev    home  lib         lost+found  mnt    proc  run   srv   tmp  var\
+hduser@csevm:/$ cd bin\
+hduser@csevm:/bin$ ls\
+bash          chvt                  fgconsole   lesspipe    nc                ntfstruncate             sed              umount\
+bunzip2       cp                    fgrep       ln          nc.openbsd        ntfswipe                 setfacl          uname\
+busybox       cpio                  findmnt     loadkeys    netcat            open                     setfont          uncompress\
+bzcat         dash                  fuser       login       netstat           openvt                   setupcon         unicode_start\
+bzcmp         date                  fusermount  loginctl    nisdomainname     pidof                    sh               vdir\
+bzdiff        dbus-cleanup-sockets  getfacl     lowntfs-3g  ntfs-3g           ping                     sh.distrib       vmmouse_detect\
+bzegrep       dbus-daemon           grep        ls          ntfs-3g.probe     ping6                    sleep            which\
+bzexe         dbus-uuidgen          gunzip      lsblk       ntfs-3g.secaudit  plymouth                 ss               whiptail\
+bzfgrep       dd                    gzexe       lsmod       ntfs-3g.usermap   plymouth-upstart-bridge  static-sh        ypdomainname\
+bzgrep        df                    gzip        mkdir       ntfscat           ps                       stty             zcat\
+bzip2         dir                   hostname    mknod       ntfsck            pwd                      su               zcmp\
+bzip2recover  dmesg                 ip          mktemp      ntfscluster       rbash                    sync             zdiff\
+bzless        dnsdomainname         kbd_mode    more        ntfscmp           readlink                 tailf            zegrep\
+bzmore        domainname            kill        mount       ntfsdump_logfile  red                      tar              zfgrep\
+cat           dumpkeys              kmod        mountpoint  ntfsfix           rm                       tempfile         zforce\
+chacl         echo                  less        mt          ntfsinfo          rmdir                    touch            zgrep\
+chgrp         ed                    lessecho    mt-gnu      ntfsls            rnano                    true             zless\
+chmod         egrep                 lessfile    mv          ntfsmftalloc      running-in-container     udevadm          zmore\
+chown         false                 lesskey     nano        ntfsmove          run-parts                ulockmgr_server  znew\
+hduser@csevm:/bin$ cd ..\
+hduser@csevm:/$ ls\
+bin   cdrom  etc   initrd.img  lib64       media  opt   root  sbin  sys  usr  vmlinuz\
+boot  dev    home  lib         lost+found  mnt    proc  run   srv   tmp  var\
+hduser@csevm:/$ cd home\
+hduser@csevm:/home$ ls\
+cseuser  cse-user  hduser\
+hduser@csevm:/home$ cd hduser\
+hduser@csevm:~$ ls\
+Code  input  yahoo\
+hduser@csevm:~$ cd ..\
+hduser@csevm:/home$ ls\
+cseuser  cse-user  hduser\
+hduser@csevm:/home$ cd ..\
+hduser@csevm:/$ ls\
+bin   cdrom  etc   initrd.img  lib64       media  opt   root  sbin  sys  usr  vmlinuz\
+boot  dev    home  lib         lost+found  mnt    proc  run   srv   tmp  var\
+hduser@csevm:/$ cd bin\
+hduser@csevm:/bin$ ls\
+bash          chvt                  fgconsole   lesspipe    nc                ntfstruncate             sed              umount\
+bunzip2       cp                    fgrep       ln          nc.openbsd        ntfswipe                 setfacl          uname\
+busybox       cpio                  findmnt     loadkeys    netcat            open                     setfont          uncompress\
+bzcat         dash                  fuser       login       netstat           openvt                   setupcon         unicode_start\
+bzcmp         date                  fusermount  loginctl    nisdomainname     pidof                    sh               vdir\
+bzdiff        dbus-cleanup-sockets  getfacl     lowntfs-3g  ntfs-3g           ping                     sh.distrib       vmmouse_detect\
+bzegrep       dbus-daemon           grep        ls          ntfs-3g.probe     ping6                    sleep            which\
+bzexe         dbus-uuidgen          gunzip      lsblk       ntfs-3g.secaudit  plymouth                 ss               whiptail\
+bzfgrep       dd                    gzexe       lsmod       ntfs-3g.usermap   plymouth-upstart-bridge  static-sh        ypdomainname\
+bzgrep        df                    gzip        mkdir       ntfscat           ps                       stty             zcat\
+bzip2         dir                   hostname    mknod       ntfsck            pwd                      su               zcmp\
+bzip2recover  dmesg                 ip          mktemp      ntfscluster       rbash                    sync             zdiff\
+bzless        dnsdomainname         kbd_mode    more        ntfscmp           readlink                 tailf            zegrep\
+bzmore        domainname            kill        mount       ntfsdump_logfile  red                      tar              zfgrep\
+cat           dumpkeys              kmod        mountpoint  ntfsfix           rm                       tempfile         zforce\
+chacl         echo                  less        mt          ntfsinfo          rmdir                    touch            zgrep\
+chgrp         ed                    lessecho    mt-gnu      ntfsls            rnano                    true             zless\
+chmod         egrep                 lessfile    mv          ntfsmftalloc      running-in-container     udevadm          zmore\
+chown         false                 lesskey     nano        ntfsmove          run-parts                ulockmgr_server  znew\
+hduser@csevm:/bin$ cd ..\
+hduser@csevm:/$ ls\
+bin   cdrom  etc   initrd.img  lib64       media  opt   root  sbin  sys  usr  vmlinuz\
+boot  dev    home  lib         lost+found  mnt    proc  run   srv   tmp  var\
+hduser@csevm:/$ cd home\
+hduser@csevm:/home$ ls\
+cseuser  cse-user  hduser\
+hduser@csevm:/home$ cd cseuser\
+hduser@csevm:/home/cseuser$ ls\
+hduser@csevm:/home/cseuser$ cd ..\
+hduser@csevm:/home$ cd cse-user\
+hduser@csevm:/home/cse-user$ ls\
+astro  Code  Desktop  Downloads  R  ssanova\
+hduser@csevm:/home/cse-user$ cd..\
+cd..: command not found\
+hduser@csevm:/home/cse-user$ cd ..\
+hduser@csevm:/home$ cd ..\
+hduser@csevm:/$ ls /user/local/hadoop/bin/\
+ls: cannot access /user/local/hadoop/bin/: No such file or directory\
+hduser@csevm:/$ export PATH=$PATH:/user/loca/hadoop/bin/\
+hduser@csevm:/$ ls /user/local/hadoop/bin\
+ls: cannot access /user/local/hadoop/bin: No such file or directory\
+hduser@csevm:/$ ls /usr/local/hadoop/bin\
+container-executor  hadoop  hadoop.cmd  hdfs  hdfs.cmd  mapred  mapred.cmd  rcc  test-container-executor  yarn  yarn.cmd\
+hduser@csevm:/$ /usr/local/hadoop/bin/hadoop fs -ls\
+14/05/28 14:31:55 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+ls: Call From csevm/127.0.1.1 to localhost:9000 failed on connection exception: java.net.ConnectException: Connection refused; For more details see:  http://wiki.apache.org/hadoop/ConnectionRefused\
+hduser@csevm:/$ /usr/local/hadoop/bin/hadoop fs -ls\
+14/05/28 14:32:43 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+ls: Call From csevm/127.0.1.1 to localhost:9000 failed on connection exception: java.net.ConnectException: Connection refused; For more details see:  http://wiki.apache.org/hadoop/ConnectionRefused\
+hduser@csevm:/$ /usr/local/hadoop/bin/hadoop fs -ls /\
+14/05/28 14:32:57 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+ls: Call From csevm/127.0.1.1 to localhost:9000 failed on connection exception: java.net.ConnectException: Connection refused; For more details see:  http://wiki.apache.org/hadoop/ConnectionRefused\
+hduser@csevm:/$ hadoop fs -ls /\
+14/05/28 14:33:31 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+ls: Call From csevm/127.0.1.1 to localhost:9000 failed on connection exception: java.net.ConnectException: Connection refused; For more details see:  http://wiki.apache.org/hadoop/ConnectionRefused\
+hduser@csevm:/$ ls\
+bin   cdrom  etc   initrd.img  lib64       media  opt   root  sbin  sys  usr  vmlinuz\
+boot  dev    home  lib         lost+found  mnt    proc  run   srv   tmp  var\
+hduser@csevm:/$ cd ..\
+hduser@csevm:/$ ls\
+bin   cdrom  etc   initrd.img  lib64       media  opt   root  sbin  sys  usr  vmlinuz\
+boot  dev    home  lib         lost+found  mnt    proc  run   srv   tmp  var\
+hduser@csevm:/$ cd home\
+hduser@csevm:/home$ ls\
+cseuser  cse-user  hduser\
+hduser@csevm:/home$ cd hduser\
+hduser@csevm:~$ hadoop fs -ls /\
+14/05/28 14:34:13 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+ls: Call From csevm/127.0.1.1 to localhost:9000 failed on connection exception: java.net.ConnectException: Connection refused; For more details see:  http://wiki.apache.org/hadoop/ConnectionRefused\
+hduser@csevm:~$ pwd\
+/home/hduser\
+hduser@csevm:~$ cd ..\
+hduser@csevm:/home$ cd cse-user\
+hduser@csevm:/home/cse-user$ hadoop fs -ls /\
+14/05/28 14:34:49 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+ls: Call From csevm/127.0.1.1 to localhost:9000 failed on connection exception: java.net.ConnectException: Connection refused; For more details see:  http://wiki.apache.org/hadoop/ConnectionRefused\
+hduser@csevm:/home/cse-user$ cd ..\
+hduser@csevm:/home$ ls\
+cseuser  cse-user  hduser\
+hduser@csevm:/home$ cd hduser\
+hduser@csevm:~$ ls\
+Code  input  yahoo\
+hduser@csevm:~$ hadoop fs -mkdir /users/hduser\
+14/05/28 14:35:54 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+mkdir: Call From csevm/127.0.1.1 to localhost:9000 failed on connection exception: java.net.ConnectException: Connection refused; For more details see:  http://wiki.apache.org/hadoop/ConnectionRefused\
+hduser@csevm:~$ hadoop fs -mkdir /usr/hduser\
+14/05/28 14:36:09 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+mkdir: Call From csevm/127.0.1.1 to localhost:9000 failed on connection exception: java.net.ConnectException: Connection refused; For more details see:  http://wiki.apache.org/hadoop/ConnectionRefused\
+hduser@csevm:~$ pwd\
+/home/hduser\
+hduser@csevm:~$ ps\
+  PID TTY          TIME CMD\
+ 2491 pts/2    00:00:00 bash\
+ 2750 pts/2    00:00:00 ps\
+hduser@csevm:~$ /user/loca/hadoop/sbin/start-all.sh\
+-bash: /user/loca/hadoop/sbin/start-all.sh: No such file or directory\
+hduser@csevm:~$ /user/local/hadoop/sbin/start-all.sh\
+-bash: /user/local/hadoop/sbin/start-all.sh: No such file or directory\
+hduser@csevm:~$ hadoop fs -ls /\
+14/05/28 14:37:53 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+ls: Call From csevm/127.0.1.1 to localhost:9000 failed on connection exception: java.net.ConnectException: Connection refused; For more details see:  http://wiki.apache.org/hadoop/ConnectionRefused\
+hduser@csevm:~$ hadoop fs -copyFromLocal ./yahoo/NYSE-2000-2001.tsv ./\
+14/05/28 14:38:33 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+copyFromLocal: Call From csevm/127.0.1.1 to localhost:9000 failed on connection exception: java.net.ConnectException: Connection refused; For more details see:  http://wiki.apache.org/hadoop/ConnectionRefused\
+hduser@csevm:~$ hadoop fs -mkdir /usr\
+14/05/28 14:39:16 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+mkdir: Call From csevm/127.0.1.1 to localhost:9000 failed on connection exception: java.net.ConnectException: Connection refused; For more details see:  http://wiki.apache.org/hadoop/ConnectionRefused\
+hduser@csevm:~$ /usr/local/hadoop/sbin/start-all.sh\
+This script is Deprecated. Instead use start-dfs.sh and start-yarn.sh\
+14/05/28 14:39:31 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+Starting namenodes on [localhost]\
+localhost: starting namenode, logging to /usr/local/hadoop/logs/hadoop-hduser-namenode-csevm.out\
+localhost: starting datanode, logging to /usr/local/hadoop/logs/hadoop-hduser-datanode-csevm.out\
+Starting secondary namenodes [0.0.0.0]\
+0.0.0.0: starting secondarynamenode, logging to /usr/local/hadoop/logs/hadoop-hduser-secondarynamenode-csevm.out\
+14/05/28 14:39:50 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+starting yarn daemons\
+starting resourcemanager, logging to /usr/local/hadoop/logs/yarn-hduser-resourcemanager-csevm.out\
+localhost: starting nodemanager, logging to /usr/local/hadoop/logs/yarn-hduser-nodemanager-csevm.out\
+hduser@csevm:~$ hadoop fs -mkdir /usr\
+14/05/28 14:40:02 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+mkdir: Cannot create directory /usr. Name node is in safe mode.\
+hduser@csevm:~$ hadoop fs -copyFromLocal ./yahoo/NYSE-2000-2001.tsv ./\
+14/05/28 14:40:22 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+copyFromLocal: `./': No such file or directory\
+hduser@csevm:~$ hadoop fs -ls /\
+14/05/28 14:40:35 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+Found 2 items\
+drwxr-xr-x   - hduser supergroup          0 2014-05-26 20:12 /pmu\
+drwx------   - hduser supergroup          0 2014-05-26 20:12 /tmp\
+hduser@csevm:~$ hadoop fs -cat\
+-cat: Not enough arguments: expected 1 but got 0\
+Usage: hadoop fs [generic options] -cat [-ignoreCrc] <src> ...\
+hduser@csevm:~$ hadoop fs -mkdir /user\
+14/05/28 14:41:18 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+hduser@csevm:~$ hadoop fs -mkdir /user/hduser\
+14/05/28 14:41:29 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+hduser@csevm:~$ hadoop fs -copyFromLocal yahoo/NYSE-2000-2001.tsv ./\
+14/05/28 14:41:52 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+hduser@csevm:~$ hadoop fs -ls ./\
+14/05/28 14:42:03 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+Found 1 items\
+-rw-r--r--   1 hduser supergroup   44005963 2014-05-28 14:41 NYSE-2000-2001.tsv\
+hduser@csevm:~$ pwd\
+/home/hduser\
+hduser@csevm:~$ hadoop fs -ls /\
+14/05/28 14:42:36 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+Found 3 items\
+drwxr-xr-x   - hduser supergroup          0 2014-05-26 20:12 /pmu\
+drwx------   - hduser supergroup          0 2014-05-26 20:12 /tmp\
+drwxr-xr-x   - hduser supergroup          0 2014-05-28 14:41 /user\
+hduser@csevm:~$ hadoop fs -ls /user\
+14/05/28 14:42:44 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+Found 1 items\
+drwxr-xr-x   - hduser supergroup          0 2014-05-28 14:41 /user/hduser\
+hduser@csevm:~$ \
+\
+[finally got it to work with the previous 3-5 commands]\
+\
+\
+\
+\
+
+\f2\fs27\fsmilli13889 \cf2 \cb1 \
+}

@@ -1,0 +1,416 @@
+
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+   <!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      --><title>Advanced Human Activity Clustering</title><meta name="generator" content="MATLAB 8.3"><link rel="schema.DC" href="http://purl.org/dc/elements/1.1/"><meta name="DC.date" content="2014-05-20"><meta name="DC.source" content="ClusterAdvanced.m"><style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,sub,sup,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; } 
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style></head><body><div class="content"><h1>Advanced Human Activity Clustering</h1><!--introduction--><p>This script extends the example from ClusterAnalysis.m to evaluate other clustering methods. In particular, it addresses: * Hierarchical Clustering, Dendrograms &amp; Cophenetic Correlation * Fuzzy C-means Clustering (Fuzzy Logic Toolbox) * Self-Organizing Maps (Neural Network Toolbox) * Evaluating &amp; Comparing Clustering Solutions</p><pre>The dataset is courtesy:
+Davide Anguita, Alessandro Ghio, Luca Oneto, Xavier Parra and Jorge L.
+Reyes-Ortiz. Human Activity Recognition on Smartphones using a
+Multiclass Hardware-Friendly Support Vector Machine. International
+Workshop of Ambient Assisted Living (IWAAL 2012). Vitoria-Gasteiz,
+Spain. Dec 2012</pre><!--/introduction--><h2>Contents</h2><div><ul><li><a href="#1">Load Data</a></li><li><a href="#2">Initial Clustering Solution Baseline</a></li><li><a href="#3">Hierarchical Clustering, Cophenetic Corr. Coeff. and Dendrogram</a></li><li><a href="#6">Fuzzy C-Means</a></li><li><a href="#7">Neural Networks - Self Organizing Maps (SOMs)</a></li><li><a href="#8">Gaussian Mixture Models (GMM)</a></li><li><a href="#9">Cluster Evaluation</a></li><li><a href="#10">Determining Number of Clusters</a></li></ul></div><h2>Load Data<a name="1"></a></h2><p>Load Human-Activity dataset for clustering.</p><pre class="codeinput">load <span class="string">Data\HAData</span> <span class="string">Xtrain</span> <span class="string">features</span>
+
+<span class="comment">% Perform PCA decomposition</span>
+[coeff,score,latent] = pca(Xtrain);
+</pre><h2>Initial Clustering Solution Baseline<a name="2"></a></h2><p>Compute initial K-means clustering solution for comparison</p><pre class="codeinput">rng <span class="string">default</span>
+kidx = kmeans(Xtrain, 3, <span class="string">'distance'</span>, <span class="string">'correlation'</span>, <span class="string">'replicates'</span>, 5);
+</pre><h2>Hierarchical Clustering, Cophenetic Corr. Coeff. and Dendrogram<a name="3"></a></h2><p>Hierarchical Clustering groups data over a variety of scales by creating a cluster tree or dendrogram. The tree is not a single set of clusters, but rather a multilevel hierarchy, where clusters at one level are joined as clusters at the next level. A variety of distance measures such as Euclidean, Mahalanobis, Jaccard etc. are available.</p><p>Cophenetic correlation coefficient is typically used to evaluate which type of hierarchical clustering is more suitable for a particular type of data. It is a measure of how faithfully the tree represents the similarities/dissimilarities among observations.</p><p>Dendrogram is a graphical representation of the cluster tree created by hierarchical clustering.</p><pre class="codeinput">Z = linkage(score(:,1:8), <span class="string">'ward'</span>);
+
+cpcc = cophenet(Z, pdist(score(:,1:8)));
+disp(<span class="string">'Cophenetic correlation coefficient: '</span>)
+disp(cpcc)
+
+dendrogram(Z);
+xlabel(<span class="string">'Data point index'</span>)
+ylabel (<span class="string">'Distance b/w data points'</span>)
+title([<span class="string">'Cophenetic Correlation Coefficient: '</span> sprintf(<span class="string">'%0.4f'</span>,cpcc)])
+</pre><pre class="codeoutput">Cophenetic correlation coefficient: 
+      0.87939
+
+</pre><img vspace="5" hspace="5" src="ClusterAdvanced_01.png" alt=""> <p>One can determine the appropriate number of clusters from the heights of the dendrogram. There seem to be two distinct clusters with perhaps 2-3 sub-clusters each, so anywhere from 2 to 6 clusters may be appropriate</p><pre class="codeinput">hidx = cluster(Z, <span class="string">'maxclust'</span>, 4);
+pairscatter(score(:,1:4), [], hidx)
+</pre><img vspace="5" hspace="5" src="ClusterAdvanced_02.png" alt=""> <p>Evaluate clustering solution using silhouette values</p><pre class="codeinput">clf
+[sil,~] = silhouette(score(:,1:8), hidx);
+title(sprintf(<span class="string">'Average silhouette value: %0.2f'</span>, mean(sil)));
+</pre><img vspace="5" hspace="5" src="ClusterAdvanced_03.png" alt=""> <h2>Fuzzy C-Means<a name="6"></a></h2><p>Fuzzy C-means (FCM) is a data clustering technique wherein each data point belongs to a cluster to some degree that is specified by a membership grade. The function <i>fcm</i> returns a list of cluster centers and several membership grades for each data point.</p><p><i>fcm</i> iteratively minimizes the sum of distances of each data point to its cluster center weighted by that data point's membership grade.</p><pre class="codeinput">[center,U] = fcm(score(:,1:8), 3);
+
+clf
+scatter(score(:,1), score(:,3), 3, U');
+xlabel(<span class="string">'PCA Score 1'</span>); ylabel(<span class="string">'PCA Score 3'</span>);
+title(<span class="string">'Fuzzy C-Means Cluster Membership Weight'</span>);
+grid <span class="string">on</span>;
+
+<span class="comment">% Generate hard clustering for evaluation</span>
+[~, fidx] = max(U);
+fidx = fidx';
+</pre><pre class="codeoutput">Iteration count = 1, obj. fcn = 138587.260751
+Iteration count = 2, obj. fcn = 107313.746785
+Iteration count = 3, obj. fcn = 107245.573733
+Iteration count = 4, obj. fcn = 106614.269443
+Iteration count = 5, obj. fcn = 101215.518908
+Iteration count = 6, obj. fcn = 76225.638396
+Iteration count = 7, obj. fcn = 58320.285250
+Iteration count = 8, obj. fcn = 55820.779531
+Iteration count = 9, obj. fcn = 54979.202435
+Iteration count = 10, obj. fcn = 54625.979969
+Iteration count = 11, obj. fcn = 54477.511821
+Iteration count = 12, obj. fcn = 54411.130519
+Iteration count = 13, obj. fcn = 54370.670441
+Iteration count = 14, obj. fcn = 54332.340650
+Iteration count = 15, obj. fcn = 54284.528394
+Iteration count = 16, obj. fcn = 54219.471455
+Iteration count = 17, obj. fcn = 54131.381124
+Iteration count = 18, obj. fcn = 54018.214707
+Iteration count = 19, obj. fcn = 53885.445904
+Iteration count = 20, obj. fcn = 53748.095008
+Iteration count = 21, obj. fcn = 53625.871502
+Iteration count = 22, obj. fcn = 53532.707248
+Iteration count = 23, obj. fcn = 53470.685190
+Iteration count = 24, obj. fcn = 53433.362055
+Iteration count = 25, obj. fcn = 53412.322550
+Iteration count = 26, obj. fcn = 53400.900518
+Iteration count = 27, obj. fcn = 53394.822143
+Iteration count = 28, obj. fcn = 53391.619819
+Iteration count = 29, obj. fcn = 53389.941119
+Iteration count = 30, obj. fcn = 53389.063366
+Iteration count = 31, obj. fcn = 53388.605049
+Iteration count = 32, obj. fcn = 53388.365942
+Iteration count = 33, obj. fcn = 53388.241268
+Iteration count = 34, obj. fcn = 53388.176287
+Iteration count = 35, obj. fcn = 53388.142428
+Iteration count = 36, obj. fcn = 53388.124790
+Iteration count = 37, obj. fcn = 53388.115603
+Iteration count = 38, obj. fcn = 53388.110818
+Iteration count = 39, obj. fcn = 53388.108327
+Iteration count = 40, obj. fcn = 53388.107030
+Iteration count = 41, obj. fcn = 53388.106354
+Iteration count = 42, obj. fcn = 53388.106002
+Iteration count = 43, obj. fcn = 53388.105819
+Iteration count = 44, obj. fcn = 53388.105724
+Iteration count = 45, obj. fcn = 53388.105674
+Iteration count = 46, obj. fcn = 53388.105649
+Iteration count = 47, obj. fcn = 53388.105635
+Iteration count = 48, obj. fcn = 53388.105628
+</pre><img vspace="5" hspace="5" src="ClusterAdvanced_04.png" alt=""> <h2>Neural Networks - Self Organizing Maps (SOMs)<a name="7"></a></h2><p>Neural Network Toolbox supports unsupervised learning with self-organizing maps (SOMs) and competitive layers.</p><p>SOMs learn to classify input vectors according to how they are grouped in the input space. SOMs learn both the distribution and topology of the input vectors they are trained on. One can make use of the interactive tools to setup, train and test a neural network. It is then possible to auto-generate the code for the purpose of automation. The code in this section has been auto-generated.</p><pre class="codeinput"><span class="comment">% Create a Self-Organizing Map</span>
+dimension1 = 3;
+dimension2 = 1;
+net = selforgmap([dimension1 dimension2]);
+
+<span class="comment">% Train the Network</span>
+net.trainParam.showWindow = 1;
+[net,tr] = train(net, Xtrain');
+
+<span class="comment">% Test the Network</span>
+nidx = net(Xtrain');
+nidx = vec2ind(nidx)';
+
+<span class="comment">% Visualize results</span>
+pairscatter(score(:,1:4),[],nidx);
+</pre><img vspace="5" hspace="5" src="ClusterAdvanced_05.png" alt=""> <h2>Gaussian Mixture Models (GMM)<a name="8"></a></h2><p>Gaussian mixture models are formed by combining multivariate normal density components. <i>gmdistribution.fit</i> uses expectation maximization (EM) algorithm, which assigns posterior probabilities to each component density with respect to each observation. The posterior probabilities for each point indicate that each data point has some probability of belonging to each cluster.</p><pre class="codeinput">gmobj = fitgmdist(score(:,1:8), 3, <span class="string">'Replicates'</span>, 5);
+gidx = cluster(gmobj, score(:,1:8));
+
+clf
+scatter(score(:,1), score(:,3), 3, posterior(gmobj, score(:,1:8)));
+xlabel(<span class="string">'PCA Score 1'</span>); ylabel(<span class="string">'PCA Score 3'</span>);
+title(<span class="string">'GMM Posterior Probabilities'</span>);
+grid <span class="string">on</span>;
+
+figure
+pairscatter(score(:,1:4), [], gidx);
+</pre><img vspace="5" hspace="5" src="ClusterAdvanced_06.png" alt=""> <img vspace="5" hspace="5" src="ClusterAdvanced_07.png" alt=""> <h2>Cluster Evaluation<a name="9"></a></h2><p>Compare clustering solutions using average silhouette value. This is one objective criterion. It may not guarantee the best clustering solution, which can be a subjective determination.</p><pre class="codeinput">sols = [kidx hidx fidx nidx gidx];
+methods = {<span class="string">'KMeans'</span>,<span class="string">'Hierarchical'</span>,<span class="string">'Fuzzy C-means'</span>,<span class="string">'SOM'</span>,<span class="string">'GMM'</span>};
+silAve = zeros(1, size(sols,2));
+<span class="keyword">for</span> i = 1:size(sols,2)
+    subplot(2,3,i);
+    <span class="comment">%[silh,~] = silhouette(Xtrain, sols(:,i), 'correlation');</span>
+    [silh,~] = silhouette(score(:,1:8), sols(:,i));
+    silAve(i) = mean(silh);
+    title(sprintf(<span class="string">'%s Ave Silhouette: %0.2f'</span>, methods{i}, silAve(i)));
+<span class="keyword">end</span>
+subplot(2,3,6);
+barh(silAve); xlabel(<span class="string">'Average Silhouette Value'</span>);
+set(gca,<span class="string">'YTick'</span>, 1:length(silAve), <span class="string">'YTickLabel'</span>, methods);
+</pre><img vspace="5" hspace="5" src="ClusterAdvanced_08.png" alt=""> <h2>Determining Number of Clusters<a name="10"></a></h2><p>The evalclusters function can be used to evaluate a clustering algorithm like kmeans for different number of clusters and calculate a metric that can be used to determine the optimal number of clusters.</p><p>Notice that here, for both kmeans and hierarchical clustering, the optimal number of clusters is 2.</p><pre class="codeinput">ev1 = evalclusters(score(:,1:8),<span class="string">'kmeans'</span>,<span class="string">'CalinskiHarabasz'</span>,<span class="string">'KList'</span>,2:6)
+ev2 = evalclusters(score(:,1:6),<span class="string">'kmeans'</span>,<span class="string">'DaviesBouldin'</span>,<span class="string">'KList'</span>,2:6)
+
+ev1 = evalclusters(score(:,1:8),<span class="string">'linkage'</span>,<span class="string">'CalinskiHarabasz'</span>,<span class="string">'KList'</span>,2:6)
+ev2 = evalclusters(score(:,1:6),<span class="string">'linkage'</span>,<span class="string">'DaviesBouldin'</span>,<span class="string">'KList'</span>,2:6)
+</pre><pre class="codeoutput">
+ev1 = 
+
+  CalinskiHarabaszEvaluation with properties:
+
+    NumObservations: 7352
+         InspectedK: [2 3 4 5 6]
+    CriterionValues: [19534 12766 11405 9960.1 8993.8]
+           OptimalK: 2
+
+
+ev2 = 
+
+  DaviesBouldinEvaluation with properties:
+
+    NumObservations: 7352
+         InspectedK: [2 3 4 5 6]
+    CriterionValues: [0.53125 0.91292 1.1035 1.0865 1.1257]
+           OptimalK: 2
+
+
+ev1 = 
+
+  CalinskiHarabaszEvaluation with properties:
+
+    NumObservations: 7352
+         InspectedK: [2 3 4 5 6]
+    CriterionValues: [19403 12426 10694 9062.5 8066]
+           OptimalK: 2
+
+
+ev2 = 
+
+  DaviesBouldinEvaluation with properties:
+
+    NumObservations: 7352
+         InspectedK: [2 3 4 5 6]
+    CriterionValues: [0.53229 0.96264 1.1654 1.0866 1.1405]
+           OptimalK: 2
+
+</pre><p class="footer"><br><a href="http://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2014a</a><br></p></div><!--
+##### SOURCE BEGIN #####
+%% Advanced Human Activity Clustering
+% This script extends the example from ClusterAnalysis.m to evaluate other
+% clustering methods. In particular, it addresses:
+% * Hierarchical Clustering, Dendrograms & Cophenetic Correlation
+% * Fuzzy C-means Clustering (Fuzzy Logic Toolbox)
+% * Self-Organizing Maps (Neural Network Toolbox)
+% * Evaluating & Comparing Clustering Solutions
+% 
+%  The dataset is courtesy:
+%  Davide Anguita, Alessandro Ghio, Luca Oneto, Xavier Parra and Jorge L.
+%  Reyes-Ortiz. Human Activity Recognition on Smartphones using a
+%  Multiclass Hardware-Friendly Support Vector Machine. International
+%  Workshop of Ambient Assisted Living (IWAAL 2012). Vitoria-Gasteiz,
+%  Spain. Dec 2012
+
+%% Load Data
+% Load Human-Activity dataset for clustering.
+
+load Data\HAData Xtrain features
+
+% Perform PCA decomposition
+[coeff,score,latent] = pca(Xtrain);
+
+%% Initial Clustering Solution Baseline
+% Compute initial K-means clustering solution for comparison
+
+rng default
+kidx = kmeans(Xtrain, 3, 'distance', 'correlation', 'replicates', 5);
+
+%% Hierarchical Clustering, Cophenetic Corr. Coeff. and Dendrogram
+% Hierarchical Clustering groups data over a variety of scales by creating
+% a cluster tree or dendrogram. The tree is not a single set of clusters,
+% but rather a multilevel hierarchy, where clusters at one level are joined
+% as clusters at the next level. A variety of distance measures such as
+% Euclidean, Mahalanobis, Jaccard etc. are available.
+%
+% Cophenetic correlation coefficient is typically used to evaluate which
+% type of hierarchical clustering is more suitable for a particular type of
+% data. It is a measure of how faithfully the tree represents the
+% similarities/dissimilarities among observations.
+% 
+% Dendrogram is a graphical representation of the cluster tree created by
+% hierarchical clustering.
+
+Z = linkage(score(:,1:8), 'ward');
+
+cpcc = cophenet(Z, pdist(score(:,1:8)));
+disp('Cophenetic correlation coefficient: ')
+disp(cpcc)
+
+dendrogram(Z);
+xlabel('Data point index')
+ylabel ('Distance b/w data points')
+title(['Cophenetic Correlation Coefficient: ' sprintf('%0.4f',cpcc)])
+
+%%
+% One can determine the appropriate number of clusters from the heights of
+% the dendrogram. There seem to be two distinct clusters with perhaps 2-3
+% sub-clusters each, so anywhere from 2 to 6 clusters may be appropriate
+
+hidx = cluster(Z, 'maxclust', 4);
+pairscatter(score(:,1:4), [], hidx)
+
+%% 
+% Evaluate clustering solution using silhouette values
+clf
+[sil,~] = silhouette(score(:,1:8), hidx);
+title(sprintf('Average silhouette value: %0.2f', mean(sil)));
+
+%% Fuzzy C-Means
+% Fuzzy C-means (FCM) is a data clustering technique wherein each data
+% point belongs to a cluster to some degree that is specified by a
+% membership grade. The function _fcm_ returns a list of cluster centers
+% and several membership grades for each data point.
+% 
+% _fcm_ iteratively minimizes the sum of distances of each data point to
+% its cluster center weighted by that data point's membership grade.
+
+[center,U] = fcm(score(:,1:8), 3);
+
+clf
+scatter(score(:,1), score(:,3), 3, U');
+xlabel('PCA Score 1'); ylabel('PCA Score 3');
+title('Fuzzy C-Means Cluster Membership Weight');
+grid on;
+
+% Generate hard clustering for evaluation
+[~, fidx] = max(U);
+fidx = fidx';
+
+%% Neural Networks - Self Organizing Maps (SOMs)
+% Neural Network Toolbox supports unsupervised learning with
+% self-organizing maps (SOMs) and competitive layers.
+% 
+% SOMs learn to classify input vectors according to how they are grouped in
+% the input space. SOMs learn both the distribution and topology of the
+% input vectors they are trained on. One can make use of the interactive
+% tools to setup, train and test a neural network. It is then possible to
+% auto-generate the code for the purpose of automation. The code in this
+% section has been auto-generated. 
+
+% Create a Self-Organizing Map
+dimension1 = 3;
+dimension2 = 1;
+net = selforgmap([dimension1 dimension2]);
+
+% Train the Network
+net.trainParam.showWindow = 1;
+[net,tr] = train(net, Xtrain');
+
+% Test the Network
+nidx = net(Xtrain');
+nidx = vec2ind(nidx)';
+
+% Visualize results
+pairscatter(score(:,1:4),[],nidx);
+
+%% Gaussian Mixture Models (GMM)
+% Gaussian mixture models are formed by combining multivariate normal
+% density components. _gmdistribution.fit_ uses expectation maximization
+% (EM) algorithm, which assigns posterior probabilities to each component
+% density with respect to each observation. The posterior probabilities for
+% each point indicate that each data point has some probability of
+% belonging to each cluster.
+
+gmobj = fitgmdist(score(:,1:8), 3, 'Replicates', 5);
+gidx = cluster(gmobj, score(:,1:8));
+
+clf
+scatter(score(:,1), score(:,3), 3, posterior(gmobj, score(:,1:8)));
+xlabel('PCA Score 1'); ylabel('PCA Score 3');
+title('GMM Posterior Probabilities');
+grid on;
+
+figure
+pairscatter(score(:,1:4), [], gidx);
+
+%% Cluster Evaluation
+% Compare clustering solutions using average silhouette value. This is one
+% objective criterion. It may not guarantee the best clustering solution,
+% which can be a subjective determination.
+
+sols = [kidx hidx fidx nidx gidx];
+methods = {'KMeans','Hierarchical','Fuzzy C-means','SOM','GMM'};
+silAve = zeros(1, size(sols,2));
+for i = 1:size(sols,2)
+    subplot(2,3,i);
+    %[silh,~] = silhouette(Xtrain, sols(:,i), 'correlation');
+    [silh,~] = silhouette(score(:,1:8), sols(:,i));
+    silAve(i) = mean(silh);
+    title(sprintf('%s Ave Silhouette: %0.2f', methods{i}, silAve(i)));
+end
+subplot(2,3,6);
+barh(silAve); xlabel('Average Silhouette Value');
+set(gca,'YTick', 1:length(silAve), 'YTickLabel', methods);
+
+%% Determining Number of Clusters
+% The evalclusters function can be used to evaluate a clustering algorithm
+% like kmeans for different number of clusters and calculate a metric that
+% can be used to determine the optimal number of clusters. 
+%
+% Notice that here, for both kmeans and hierarchical clustering, the
+% optimal number of clusters is 2. 
+
+ev1 = evalclusters(score(:,1:8),'kmeans','CalinskiHarabasz','KList',2:6)
+ev2 = evalclusters(score(:,1:6),'kmeans','DaviesBouldin','KList',2:6)
+
+ev1 = evalclusters(score(:,1:8),'linkage','CalinskiHarabasz','KList',2:6)
+ev2 = evalclusters(score(:,1:6),'linkage','DaviesBouldin','KList',2:6)
+
+
+
+##### SOURCE END #####
+--></body></html>

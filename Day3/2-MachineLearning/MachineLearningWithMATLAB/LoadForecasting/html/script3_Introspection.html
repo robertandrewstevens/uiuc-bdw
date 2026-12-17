@@ -1,0 +1,352 @@
+
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+   <!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      --><title>Understanding Predictive Models</title><meta name="generator" content="MATLAB 8.3"><link rel="schema.DC" href="http://purl.org/dc/elements/1.1/"><meta name="DC.date" content="2014-05-22"><meta name="DC.source" content="script3_Introspection.m"><style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,sub,sup,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; } 
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style></head><body><div class="content"><h1>Understanding Predictive Models</h1><!--introduction--><p>In the previous script (script2_Modeling) we fit Neural Network, Regression Tree Ensemble and Linear Regression models and compared their performance on the training and test set. In this script, we attempt to understand the nuances of the predictive performance of the two best models and build confidence around the forecasts.</p><!--/introduction--><h2>Contents</h2><div><ul><li><a href="#1">Load Test Data</a></li><li><a href="#2">Test Period Predictions versus Actuals</a></li><li><a href="#3">When do the models fail?</a></li><li><a href="#4">Error Distribution</a></li><li><a href="#5">Regression Error Curves</a></li><li><a href="#6">Forecast Confidence</a></li><li><a href="#7">Forecast Confidence Bars</a></li><li><a href="#8">Save error percentiles for production use</a></li><li><a href="#9">Generate Test Period Forecasts</a></li></ul></div><h2>Load Test Data<a name="1"></a></h2><p>Load the hold-out period's data set for testing the models' performance</p><pre class="codeinput">clear; clc;
+load <span class="string">Data/testSet.mat</span>
+load <span class="string">Models/NNModel.mat</span> <span class="string">nn</span>
+load <span class="string">Models/TBModel.mat</span> <span class="string">tb</span>
+</pre><h2>Test Period Predictions versus Actuals<a name="2"></a></h2><p>Evaluate the 24-hour ahead predictions made by the models in the test period against the actual observed load. We can learn a lot from this chart. For instance, one can try to detect where the model performs well and where it breaks down. You can use the Data Linking and Data Brushing feature in the plot window to identify areas of high error.</p><pre class="codeinput">predNN = nn(testX')';
+predTB = predict(tb, testX);
+
+Util.fitPlot(testDates, [predNN predTB testY], [1-predNN./testY 1-predTB./testY], {<span class="string">'NN'</span>, <span class="string">'TB'</span>});
+</pre><img vspace="5" hspace="5" src="script3_Introspection_01.png" alt=""> <h2>When do the models fail?<a name="3"></a></h2><p>From the previous chart, it is clear that the model can sometimes over or underpredict load. Here are some of those instances: Overpredicts: Jan 1, Feb 09, May 27, Jul 04, Jul 25, Nov 28, Dec 24-25 Undepredicts: Jan 2, Jan 21, Jun 3, Jun 17&amp;24, Jul 14, Nov 24, Dec 26 What are some of the reasons behind these errors?</p><pre class="codeinput"><span class="comment">% Let's take a look at some of these to understand why</span>
+<span class="comment">% July 25</span>
+i = find(testDates == datenum(<span class="string">'July 25 2013'</span>));
+figure; plot(testDates(i-143:i+96), testX(i-143:i+96,1:2)); dynamicDateTicks; grid <span class="string">on</span>
+title(<span class="string">'Unexpected cold front on July 25 (overpredicted)'</span>); ylabel(<span class="string">'Temperature ^oF'</span>);
+legend(<span class="string">'DryBulb'</span>,<span class="string">'DewPoint'</span>);
+
+<span class="comment">% Feb 09</span>
+x = imread(<span class="string">'Data\Feb09.png'</span>);
+figure(<span class="string">'position'</span>,[200 100 560 724]);
+image(x)
+axis <span class="string">image</span>; axis <span class="string">off</span>
+title(<span class="string">'Overprediction Feb 09'</span>);
+
+<span class="comment">% Jun 24</span>
+x = imread(<span class="string">'Data\Jun24.png'</span>);
+figure(<span class="string">'position'</span>,[100 100 805 479]);
+image(x)
+axis <span class="string">image</span>
+axis <span class="string">off</span>;
+title(<span class="string">'Underprediction June 24'</span>);
+</pre><img vspace="5" hspace="5" src="script3_Introspection_02.png" alt=""> <img vspace="5" hspace="5" src="script3_Introspection_03.png" alt=""> <img vspace="5" hspace="5" src="script3_Introspection_04.png" alt=""> <h2>Error Distribution<a name="4"></a></h2><p>We can examine the distribution of the error (or percentage error) as a whole to determine if the model is well fit.</p><pre class="codeinput">resNN = testY - predNN;
+pctErrNN = 1-predNN./testY;
+subplot(2,2,1);
+probplot(resNN);
+title(<span class="string">'NN Error Probability Plot'</span>);
+subplot(2,2,2);
+probplot(pctErrNN);
+title(<span class="string">'NN Percent Error Probability Plot'</span>);
+subplot(2,2,3);
+c = xcorr(resNN, 200, <span class="string">'coeff'</span>);
+plot(-200:200, c); grid <span class="string">on</span>; ylim([0 1]);
+title(<span class="string">'NN Error Autocorrelation'</span>);
+subplot(2,2,4);
+c = xcorr(pctErrNN, 200, <span class="string">'coeff'</span>);
+plot(-200:200, c); grid <span class="string">on</span>;
+title(<span class="string">'NN Percent Error Autocorrelation'</span>);
+</pre><img vspace="5" hspace="5" src="script3_Introspection_05.png" alt=""> <h2>Regression Error Curves<a name="5"></a></h2><p>Instead of a single metric to evaluate the performance of a predictive model, we can instead measure what portion of the models predictions fall within different error bands around the true value. This leads to what is called a Regression Error Curve, a concept similar to Receiver Operating Characteristics for classification models.</p><pre class="codeinput">preds = [predNN predTB];
+clf
+cols = <span class="string">'gbr'</span>;
+<span class="keyword">for</span> i = 1:size(preds,2)
+    errpct = abs(preds(:,i)./testY - 1);
+    [tols, pcts] = Util.rec(errpct);
+    line(tols, pcts*100, <span class="string">'LineWidth'</span>, 2, <span class="string">'Color'</span>, cols(i));
+<span class="keyword">end</span>
+legend(<span class="string">'NN'</span>,<span class="string">'TB'</span>);
+xlabel(<span class="string">'Tolerance of forecast (MAPE) %'</span>);
+ylabel(<span class="string">'Percent of forecasts within tolerance'</span>);
+grid <span class="string">on</span>; title(<span class="string">'Regression Error Curve for Load Forecast models on validation set'</span>);
+</pre><img vspace="5" hspace="5" src="script3_Introspection_06.png" alt=""> <h2>Forecast Confidence<a name="6"></a></h2><p>We can use what we have learned about the errors made on the training set for the predictive models in building confidence bands around our prediction. This can help when using the forecasts by being able to plan for a range of values instead of a single point forecast.</p><p>To generate these confidence limits, we look at percentiles of the prediction error at different levels of the prediction. That way if the forecast value is high the error bars can be different than if the forecast value is low. We have enough training data for us to make this estimation giving us more accurate confidence bounds.</p><pre class="codeinput">load <span class="string">Data/trainSet.mat</span> <span class="string">trainX</span> <span class="string">trainY</span>
+trainPred = nn(trainX')';
+errorModel = errorPercentiles(trainY, trainPred);
+pctErrNN = trainPred - trainY;
+
+scatter(trainPred, pctErrNN, 1)
+hold <span class="string">on</span>;
+stairs(errorModel.RespBinEdges, errorModel.Errors([1:end end],:))
+xlabel(<span class="string">'Predicted Load (Training set)'</span>);
+ylabel(<span class="string">'Prediction Error (Training set)'</span>);
+grid <span class="string">on</span>;
+</pre><img vspace="5" hspace="5" src="script3_Introspection_07.png" alt=""> <h2>Forecast Confidence Bars<a name="7"></a></h2><p>The function forecastPercentiles adds the prediction intervals around the point forecast to generate forecast bands. These bands are shown for the first 7 days for the test period. The function also tests what proportion of the test set falls within the various confidence bands. This can help us verify the accuracy of the bands.</p><pre class="codeinput">[predNNConf, testYWithin] = forecastPercentiles(predNN, errorModel, testY);
+
+<span class="comment">% Plot forecast with confidence intervals</span>
+clf
+nPeriods = 168;
+fanChart(testDates(1:nPeriods), predNNConf(1:nPeriods,2:end-1));
+line(testDates(1:nPeriods), predNN(1:nPeriods), <span class="string">'Color'</span>, <span class="string">'b'</span>);
+dynamicDateTicks; title(<span class="string">'Forecast with 10% confidence bands for test period'</span>);
+grid <span class="string">on</span>;
+
+disp(<span class="string">'For the test period, % of actuals within each confidence band'</span>);
+disp(testYWithin)
+</pre><pre class="codeoutput">For the test period, % of actuals within each confidence band
+    ConfidenceInterval    ActualPctWithin
+     10                   9.0068         
+     20                   18.836         
+     30                   28.276         
+     40                   38.253         
+     50                   47.774         
+     60                   56.598         
+     70                   66.769         
+     80                   76.678         
+     90                   88.151         
+    100                   99.817         
+
+</pre><img vspace="5" hspace="5" src="script3_Introspection_08.png" alt=""> <h2>Save error percentiles for production use<a name="8"></a></h2><p>Save the error models for use in the final forecasting function</p><pre class="codeinput">errorModel = errorPercentiles(trainY, nn(trainX')');
+save <span class="string">Models/NNModel.mat</span> <span class="string">errorModel</span> <span class="string">-append</span>
+
+errorModel = errorPercentiles(trainY, predict(tb,trainX));
+save <span class="string">Models/TBModel.mat</span> <span class="string">errorModel</span> <span class="string">-append</span>
+</pre><h2>Generate Test Period Forecasts<a name="9"></a></h2><p>Create a comparison of forecast and actual load for every week in the test set. For reporting purposes.</p><pre class="codeinput">generateCharts = true;
+<span class="keyword">if</span> generateCharts
+    err = [1-predNN./testY 1-predTB./testY]*100;
+    step = 168*2;
+    <span class="keyword">for</span> i = 0:step:length(testDates)-step
+        clf;
+        Util.fitPlot(testDates(i+1:i+step), [preds(i+1:i+step,:) testY(i+1:i+step) ], <span class="keyword">...</span>
+            err(i+1:i+step,:), {<span class="string">'NN'</span>,<span class="string">'TB'</span>});
+        title(sprintf(<span class="string">'Percent Errors. MAPE: %0.2f%%'</span>, mean(err(i+1:i+step))));
+        axis <span class="string">tight</span>
+        snapnow
+    <span class="keyword">end</span>
+<span class="keyword">end</span>
+</pre><img vspace="5" hspace="5" src="script3_Introspection_09.png" alt=""> <img vspace="5" hspace="5" src="script3_Introspection_10.png" alt=""> <img vspace="5" hspace="5" src="script3_Introspection_11.png" alt=""> <img vspace="5" hspace="5" src="script3_Introspection_12.png" alt=""> <img vspace="5" hspace="5" src="script3_Introspection_13.png" alt=""> <img vspace="5" hspace="5" src="script3_Introspection_14.png" alt=""> <img vspace="5" hspace="5" src="script3_Introspection_15.png" alt=""> <img vspace="5" hspace="5" src="script3_Introspection_16.png" alt=""> <img vspace="5" hspace="5" src="script3_Introspection_17.png" alt=""> <img vspace="5" hspace="5" src="script3_Introspection_18.png" alt=""> <img vspace="5" hspace="5" src="script3_Introspection_19.png" alt=""> <img vspace="5" hspace="5" src="script3_Introspection_20.png" alt=""> <img vspace="5" hspace="5" src="script3_Introspection_21.png" alt=""> <img vspace="5" hspace="5" src="script3_Introspection_22.png" alt=""> <img vspace="5" hspace="5" src="script3_Introspection_23.png" alt=""> <img vspace="5" hspace="5" src="script3_Introspection_24.png" alt=""> <img vspace="5" hspace="5" src="script3_Introspection_25.png" alt=""> <img vspace="5" hspace="5" src="script3_Introspection_26.png" alt=""> <img vspace="5" hspace="5" src="script3_Introspection_27.png" alt=""> <img vspace="5" hspace="5" src="script3_Introspection_28.png" alt=""> <img vspace="5" hspace="5" src="script3_Introspection_29.png" alt=""> <img vspace="5" hspace="5" src="script3_Introspection_30.png" alt=""> <img vspace="5" hspace="5" src="script3_Introspection_31.png" alt=""> <img vspace="5" hspace="5" src="script3_Introspection_32.png" alt=""> <img vspace="5" hspace="5" src="script3_Introspection_33.png" alt=""> <img vspace="5" hspace="5" src="script3_Introspection_34.png" alt=""> <p class="footer"><br><a href="http://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2014a</a><br></p></div><!--
+##### SOURCE BEGIN #####
+%% Understanding Predictive Models
+% In the previous script (script2_Modeling) we fit Neural Network,
+% Regression Tree Ensemble and Linear Regression models and compared their
+% performance on the training and test set. In this script, we attempt to
+% understand the nuances of the predictive performance of the two best
+% models and build confidence around the forecasts. 
+
+%% Load Test Data
+% Load the hold-out period's data set for testing the models' performance
+
+clear; clc;
+load Data/testSet.mat
+load Models/NNModel.mat nn
+load Models/TBModel.mat tb
+
+%% Test Period Predictions versus Actuals
+% Evaluate the 24-hour ahead predictions made by the models in the test
+% period against the actual observed load. We can learn a lot from this
+% chart. For instance, one can try to detect where the model performs well
+% and where it breaks down. You can use the Data Linking and Data Brushing
+% feature in the plot window to identify areas of high error. 
+
+predNN = nn(testX')';
+predTB = predict(tb, testX);
+
+Util.fitPlot(testDates, [predNN predTB testY], [1-predNN./testY 1-predTB./testY], {'NN', 'TB'});
+
+%% When do the models fail?
+% From the previous chart, it is clear that the model can sometimes over or
+% underpredict load. Here are some of those instances:
+% Overpredicts: Jan 1, Feb 09, May 27, Jul 04, Jul 25, Nov 28, Dec 24-25
+% Undepredicts: Jan 2, Jan 21, Jun 3, Jun 17&24, Jul 14, Nov 24, Dec 26
+% What are some of the reasons behind these errors? 
+
+% Let's take a look at some of these to understand why
+% July 25
+i = find(testDates == datenum('July 25 2013'));
+figure; plot(testDates(i-143:i+96), testX(i-143:i+96,1:2)); dynamicDateTicks; grid on
+title('Unexpected cold front on July 25 (overpredicted)'); ylabel('Temperature ^oF');
+legend('DryBulb','DewPoint');
+
+% Feb 09
+x = imread('Data\Feb09.png');
+figure('position',[200 100 560 724]);
+image(x)
+axis image; axis off
+title('Overprediction Feb 09');
+
+% Jun 24
+x = imread('Data\Jun24.png');
+figure('position',[100 100 805 479]); 
+image(x)
+axis image
+axis off;
+title('Underprediction June 24');
+
+%% Error Distribution
+% We can examine the distribution of the error (or percentage error) as a
+% whole to determine if the model is well fit. 
+
+resNN = testY - predNN;
+pctErrNN = 1-predNN./testY;
+subplot(2,2,1);
+probplot(resNN);
+title('NN Error Probability Plot'); 
+subplot(2,2,2);
+probplot(pctErrNN);
+title('NN Percent Error Probability Plot'); 
+subplot(2,2,3);
+c = xcorr(resNN, 200, 'coeff');
+plot(-200:200, c); grid on; ylim([0 1]);
+title('NN Error Autocorrelation');
+subplot(2,2,4);
+c = xcorr(pctErrNN, 200, 'coeff');
+plot(-200:200, c); grid on; 
+title('NN Percent Error Autocorrelation');
+
+%% Regression Error Curves
+% Instead of a single metric to evaluate the performance of a predictive
+% model, we can instead measure what portion of the models predictions fall
+% within different error bands around the true value. This leads to what is
+% called a Regression Error Curve, a concept similar to Receiver Operating
+% Characteristics for classification models.
+
+preds = [predNN predTB];
+clf
+cols = 'gbr';
+for i = 1:size(preds,2)
+    errpct = abs(preds(:,i)./testY - 1);
+    [tols, pcts] = Util.rec(errpct);
+    line(tols, pcts*100, 'LineWidth', 2, 'Color', cols(i));
+end
+legend('NN','TB');
+xlabel('Tolerance of forecast (MAPE) %');
+ylabel('Percent of forecasts within tolerance');
+grid on; title('Regression Error Curve for Load Forecast models on validation set');
+
+
+%% Forecast Confidence 
+% We can use what we have learned about the errors made on the training set
+% for the predictive models in building confidence bands around our
+% prediction. This can help when using the forecasts by being able to plan
+% for a range of values instead of a single point forecast. 
+%
+% To generate these confidence limits, we look at percentiles of the
+% prediction error at different levels of the prediction. That way if the
+% forecast value is high the error bars can be different than if the
+% forecast value is low. We have enough training data for us to make this
+% estimation giving us more accurate confidence bounds. 
+
+load Data/trainSet.mat trainX trainY
+trainPred = nn(trainX')';
+errorModel = errorPercentiles(trainY, trainPred);
+pctErrNN = trainPred - trainY;
+
+scatter(trainPred, pctErrNN, 1)
+hold on;
+stairs(errorModel.RespBinEdges, errorModel.Errors([1:end end],:))
+xlabel('Predicted Load (Training set)');
+ylabel('Prediction Error (Training set)');
+grid on;
+
+%% Forecast Confidence Bars
+% The function forecastPercentiles adds the prediction intervals around the
+% point forecast to generate forecast bands. These bands are shown for the
+% first 7 days for the test period. The function also tests what proportion
+% of the test set falls within the various confidence bands. This can help
+% us verify the accuracy of the bands. 
+
+[predNNConf, testYWithin] = forecastPercentiles(predNN, errorModel, testY);
+
+% Plot forecast with confidence intervals
+clf
+nPeriods = 168;
+fanChart(testDates(1:nPeriods), predNNConf(1:nPeriods,2:end-1));
+line(testDates(1:nPeriods), predNN(1:nPeriods), 'Color', 'b');
+dynamicDateTicks; title('Forecast with 10% confidence bands for test period');
+grid on;
+
+disp('For the test period, % of actuals within each confidence band');
+disp(testYWithin)
+
+%% Save error percentiles for production use
+% Save the error models for use in the final forecasting function
+
+errorModel = errorPercentiles(trainY, nn(trainX')');
+save Models/NNModel.mat errorModel -append
+
+errorModel = errorPercentiles(trainY, predict(tb,trainX));
+save Models/TBModel.mat errorModel -append
+
+%% Generate Test Period Forecasts
+% Create a comparison of forecast and actual load for every week in the
+% test set. For reporting purposes. 
+
+generateCharts = true;
+if generateCharts
+    err = [1-predNN./testY 1-predTB./testY]*100;
+    step = 168*2;
+    for i = 0:step:length(testDates)-step
+        clf;
+        Util.fitPlot(testDates(i+1:i+step), [preds(i+1:i+step,:) testY(i+1:i+step) ], ...
+            err(i+1:i+step,:), {'NN','TB'});
+        title(sprintf('Percent Errors. MAPE: %0.2f%%', mean(err(i+1:i+step))));
+        axis tight
+        snapnow
+    end
+end
+
+##### SOURCE END #####
+--></body></html>

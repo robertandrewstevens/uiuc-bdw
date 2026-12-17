@@ -1,0 +1,1491 @@
+{\rtf1\ansi\ansicpg1252\cocoartf1265\cocoasubrtf190
+{\fonttbl\f0\fnil\fcharset204 PTSans-Regular;\f1\froman\fcharset0 TimesNewRomanPSMT;\f2\fnil\fcharset0 Monaco;
+\f3\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;\red4\green4\blue4;\red236\green78\blue27;\red38\green38\blue38;
+\red245\green245\blue247;}
+\margl1440\margr1440\vieww22600\viewh15840\viewkind0
+\deftab720
+\pard\pardeftab720\sa200
+
+\f0\b\fs48\fsmilli24306 \cf2 Software
+\b0  Packages\
+\
+\pard\pardeftab720\sa200
+
+\b\fs34\fsmilli17361 \cf2 Virtual Machine
+\b0 \
+\pard\pardeftab720\sa200
+
+\f1\fs27\fsmilli13889 \cf2 Install {\field{\*\fldinst{HYPERLINK "https://www.virtualbox.org/"}}{\fldrslt \cf3 VirtualBox}}. Download our {\field{\*\fldinst{HYPERLINK "https://s3.amazonaws.com/VM_Wksp/CSE+Big+Data+Image.vdi"}}{\fldrslt \cf3 VM image}}. 
+\b Warning:
+\b0  this file is quite large, so please download it 
+\i before
+\i0  coming to the workshop. Load the VM into VirtualBox by selecting "New...", creating an Ubuntu 64-bit Linux machine, giving it about half of your RAM, and loading the 
+\f2\fs24\fsmilli12153 \cf4 \cb5 .vdi
+\f1\fs27\fsmilli13889 \cf2 \cb1  file as the hard drive.\
+The password for 
+\f2\fs24\fsmilli12153 \cf4 \cb5 sudo
+\f1\fs27\fsmilli13889 \cf2 \cb1  and both users (
+\f2\fs24\fsmilli12153 \cf4 \cb5 cse-user
+\f1\fs27\fsmilli13889 \cf2 \cb1  and 
+\f2\fs24\fsmilli12153 \cf4 \cb5 hduser
+\f1\fs27\fsmilli13889 \cf2 \cb1 ) is 
+\f2\fs24\fsmilli12153 \cf4 \cb5 cse-user1
+\f1\fs27\fsmilli13889 \cf2 \cb1 .\
+\pard\pardeftab720\sa200
+{\field{\*\fldinst{HYPERLINK "https://hadoop.apache.org/"}}{\fldrslt 
+\f3\fs24 \cf0 {{\NeXTGraphic hadoop-logo.jpg \width484 \height115 \noorient
+}¬}}}\pard\pardeftab720\sa200
+
+\f0\fs34\fsmilli17361 \cf2  MapReduce\
+\pard\pardeftab720\sa200
+{\field{\*\fldinst{HYPERLINK "https://hadoop.apache.org/"}}{\fldrslt 
+\f1\fs27\fsmilli13889 \cf3 Apache Hadoop}}
+\f1\fs27\fsmilli13889  is a software framework for running certain types of highly parallel jobs across distributed clusters with a simple programming model.\
+We will utilize Hadoop locally and on AWS EC2.\
+The version of Pig bundled with the VM was compiled for a different version of Hadoop and needs to be recompiled. Please download the script {\field{\*\fldinst{HYPERLINK "https://raw.githubusercontent.com/uiuc-cse/bdda-su14/gh-pages/recompile-pig.sh"}}{\fldrslt \cf3 recompile-pig.sh}} and save it to your home directory in the VM. Then, on the command line, please execute the following:\uc0\u8232 
+\f2\fs24\fsmilli12153 \cf4 \cb5 cd \uc0\u8232 chmod +x recompile-pig.sh \u8232 ./recompile-pig.sh 
+\f1\fs27\fsmilli13889 \cf2 \cb1 \
+\pard\pardeftab720\sa200
+
+\f0\fs34\fsmilli17361 \cf2 \
+Amazon Web Services 
+\b Elastic Cloud Compute
+\b0  (EC2)\
+\pard\pardeftab720\sa200
+{\field{\*\fldinst{HYPERLINK "http://aws.amazon.com/"}}{\fldrslt 
+\f1\fs27\fsmilli13889 \cf3 Amazon Web Serices}}
+\f1\fs27\fsmilli13889  is one of the major infrastructure and service providers of cloud computing today. The EC2 service allows users to create an array of virtual servers, run a map/reduce-style algorithm across the system, and process their data efficiently.\
+AWS is one of the contenders for an {\field{\*\fldinst{HYPERLINK "http://www.internet2.edu/communities-groups/members/all/level_1/"}}{\fldrslt \cf3 Internet2}} contract, making it a likely component of a future Big Data platform at UIUC.\
+\pard\pardeftab720\sa200
+
+\f3\fs24 \cf0 {{\NeXTGraphic network-vm.png \width16100 \height12460 \noorient
+}¬}\pard\pardeftab720\sa200
+
+\f1\fs27\fsmilli13889 \cf2 .\
+\pard\pardeftab720
+\cf2 Network MAC address settings\
+\pard\pardeftab720\sa200
+
+\f0\b\fs34\fsmilli17361 \cf2 \
+PMU
+\b0  Grid Data Example\
+\pard\pardeftab720\sa200
+
+\f1\fs27\fsmilli13889 \cf2 In order to complete these hands-on exercises, please execute the following on your VM.\
+
+\f2\fs24\fsmilli12153 \cf4 \cb5 sudo login hduser \uc0\u8232 cd pmu \u8232 wget https://s3.amazonaws.com/PMU_Data/Archive.zip \u8232 unzip Archive.zip \
+\
+\
+\pard\pardeftab720\sa200
+
+\f0\b\fs34\fsmilli17361 \cf2 \cb1 MATLAB
+\b0 \
+\pard\pardeftab720\sa200
+{\field{\*\fldinst{HYPERLINK "http://www.mathworks.com/products/matlab/"}}{\fldrslt 
+\f1\fs27\fsmilli13889 \cf3 MATLAB}}
+\f1\fs27\fsmilli13889  is a high- level language and interactive environment for numerical computation, visualization, and programming. MATLAB allows you to analyze data, develop algorithms, and create models and applications. An integrated development environment and toolboxes enable you to explore multiple approaches.\
+We will use the {\field{\*\fldinst{HYPERLINK "http://www.mathworks.com/products/statistics/"}}{\fldrslt \cf3 Statistics Toolbox}}, {\field{\*\fldinst{HYPERLINK "http://www.mathworks.com/products/neural-network/"}}{\fldrslt \cf3 Neural Network Toolbox}}, and {\field{\*\fldinst{HYPERLINK "http://www.mathworks.com/products/fuzzy-logic/"}}{\fldrslt \cf3 Fuzzy Logic Toolbox}}. As the University has already purchased a {\field{\*\fldinst{HYPERLINK "https://webstore.illinois.edu/Shop/product.aspx?zpid=1271"}}{\fldrslt \cf3 sitewide MATLAB license}}, we will use MATLAB 8.3 R2014a, R2014a, packaged into the VM.\
+\
+\
+\
+cse-user@csevm:~$ sudo login hduser\
+[sudo] password for cse-user: \
+Sorry, try again.\
+[sudo] password for cse-user: \
+Password: \
+Last login: Wed May 28 14:03:57 CDT 2014 on pts/2\
+Welcome to Ubuntu 14.04 LTS (GNU/Linux 3.13.0-24-generic x86_64)\
+\
+ * Documentation:  https://help.ubuntu.com/\
+\
+30 packages can be updated.\
+9 updates are security updates.\
+\
+hduser@csevm:~$ cd pmu\
+-bash: cd: pmu: No such file or directory\
+hduser@csevm:~$ ls\
+Code  input  yahoo\
+hduser@csevm:~$ mkdir pmu\
+hduser@csevm:~$ cd pmu\
+hduser@csevm:~/pmu$ wget https://s3.amazonaws.com/PMU_Data/Archive.zip\
+--2014-05-29 08:44:53--  https://s3.amazonaws.com/PMU_Data/Archive.zip\
+Resolving s3.amazonaws.com (s3.amazonaws.com)... 205.251.242.195\
+Connecting to s3.amazonaws.com (s3.amazonaws.com)|205.251.242.195|:443... connected.\
+HTTP request sent, awaiting response... 200 OK\
+Length: 37750140 (36M) [application/zip]\
+Saving to: \'91Archive.zip\'92\
+\
+100%[======================================>] 37,750,140  5.23MB/s   in 7.1s   \
+\
+2014-05-29 08:45:01 (5.07 MB/s) - \'91Archive.zip\'92 saved [37750140/37750140]\
+\
+hduser@csevm:~/pmu$ unzip Archive.zip\
+Archive:  Archive.zip\
+  inflating: data.out                \
+  inflating: fields.out              \
+   creating: newinput/\
+  inflating: newinput/01-APR-2014_13_46_11.300_TO_01-APR-2014_17_17_51.200.csv  \
+  inflating: newinput/01-APR-2014_17_17_51.300_TO_01-APR-2014_20_49_31.200.csv  \
+  inflating: newinput/01-APR-2014_20_49_31.300_TO_02-APR-2014_00_21_11.200.csv  \
+  inflating: newinput/02-APR-2014_00_21_11.300_TO_02-APR-2014_03_52_59.300.csv  \
+  inflating: newinput/02-APR-2014_03_52_59.400_TO_02-APR-2014_07_20_33.200.csv  \
+  inflating: pmu_map.py              \
+   creating: __MACOSX/\
+  inflating: __MACOSX/._pmu_map.py   \
+hduser@csevm:~/pmu$ ls\
+Archive.zip  data.out  fields.out  __MACOSX  newinput  pmu_map.py\
+hduser@csevm:~/pmu$ newinput$ pwd\
+newinput$: command not found\
+hduser@csevm:~/pmu$ pwd\
+/home/hduser/pmu\
+hduser@csevm:~/pmu$ ls\
+Archive.zip  data.out  fields.out  __MACOSX  newinput  pmu_map.py\
+hduser@csevm:~/pmu$ ipython\
+Python 2.7.6 (default, Mar 22 2014, 22:59:56) \
+Type "copyright", "credits" or "license" for more information.\
+\
+IPython 2.0.0 -- An enhanced Interactive Python.\
+?         -> Introduction and overview of IPython's features.\
+%quickref -> Quick reference.\
+help      -> Python's own help system.\
+object?   -> Details about 'object', use 'object??' for extra details.\
+\
+In [1]: from pmu_map import *\
+\
+In [2]: import pandas as pd\
+\
+In [3]: import pickle\
+\
+In [4]: data = pd.read_pickle('./data.out')\
+\
+In [5]: with open('./fields.out', 'rb') as pkl_file:\
+   ...:     fields = pickle.load(pkl_file)\
+   ...:     \
+\
+In [6]: (data_median, data_stdev) = filter_data(data, fields)\
+\
+In [7]: col = '_OVERBYE-PM1:UTKV'\
+\
+In [8]: import matplotlib.pyplot as plt\
+\
+In [9]: plt.plot(data[col])\
+---------------------------------------------------------------------------\
+TclError                                  Traceback (most recent call last)\
+<ipython-input-9-956bb78fd706> in <module>()\
+----> 1 plt.plot(data[col])\
+\
+/usr/lib/pymodules/python2.7/matplotlib/pyplot.pyc in plot(*args, **kwargs)\
+   2978 @_autogen_docstring(Axes.plot)\
+   2979 def plot(*args, **kwargs):\
+-> 2980     ax = gca()\
+   2981     # allow callers to override the hold state by passing hold=True|False\
+   2982     washold = ax.ishold()\
+\
+/usr/lib/pymodules/python2.7/matplotlib/pyplot.pyc in gca(**kwargs)\
+    801     """\
+    802 \
+--> 803     ax =  gcf().gca(**kwargs)\
+    804     return ax\
+    805 \
+\
+/usr/lib/pymodules/python2.7/matplotlib/pyplot.pyc in gcf()\
+    448         return figManager.canvas.figure\
+    449     else:\
+--> 450         return figure()\
+    451 \
+    452 fignum_exists = _pylab_helpers.Gcf.has_fignum\
+\
+/usr/lib/pymodules/python2.7/matplotlib/pyplot.pyc in figure(num, figsize, dpi, facecolor, edgecolor, frameon, FigureClass, **kwargs)\
+    421                                         frameon=frameon,\
+    422                                         FigureClass=FigureClass,\
+--> 423                                         **kwargs)\
+    424 \
+    425         if figLabel:\
+\
+/usr/lib/pymodules/python2.7/matplotlib/backends/backend_tkagg.pyc in new_figure_manager(num, *args, **kwargs)\
+     77     FigureClass = kwargs.pop('FigureClass', Figure)\
+     78     figure = FigureClass(*args, **kwargs)\
+---> 79     return new_figure_manager_given_figure(num, figure)\
+     80 \
+     81 \
+\
+/usr/lib/pymodules/python2.7/matplotlib/backends/backend_tkagg.pyc in new_figure_manager_given_figure(num, figure)\
+     85     """\
+     86     _focus = windowing.FocusManager()\
+---> 87     window = Tk.Tk()\
+     88     window.withdraw()\
+     89 \
+\
+/usr/lib/python2.7/lib-tk/Tkinter.py in __init__(self, screenName, baseName, className, useTk, sync, use)\
+   1765                 baseName = baseName + ext\
+   1766         interactive = 0\
+-> 1767         self.tk = _tkinter.create(screenName, baseName, className, interactive, wantobjects, useTk, sync, use)\
+   1768         if useTk:\
+   1769             self._loadtk()\
+\
+TclError: no display name and no $DISPLAY environment variable\
+\
+In [10]: data_stdev[col] > 0.20\
+Out[10]: \
+0     False\
+1     False\
+2     False\
+3     False\
+4     False\
+5     False\
+6     False\
+7     False\
+8     False\
+9     False\
+10    False\
+11    False\
+12    False\
+13    False\
+14    False\
+...\
+390771    False\
+390772    False\
+390773    False\
+390774    False\
+390775    False\
+390776    False\
+390777    False\
+390778    False\
+390779    False\
+390780    False\
+390781    False\
+390782    False\
+390783    False\
+390784    False\
+390785    False\
+Name: _OVERBYE-PM1:UTKV, Length: 390786, dtype: bool\
+\
+In [11]: exit\
+hduser@csevm:~/pmu$ \
+\
+\
+\
+pwd\
+/home/hduser/pmu\
+hduser@csevm:~/pmu$ ls\
+Archive.zip  data.out  fields.out  __MACOSX  newinput  pmu_map.py  pmu_map.pyc\
+hduser@csevm:~/pmu$ hdfs dfs -copyFromLocal ./newinput/01-APR-2014_13_46_11.300_TO_01-APR-2014_17_17_51.200.CSV /pmu/newinput\
+14/05/29 09:20:59 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+copyFromLocal: `./newinput/01-APR-2014_13_46_11.300_TO_01-APR-2014_17_17_51.200.CSV': No such file or directory\
+hduser@csevm:~/pmu$ pwd\
+/home/hduser/pmu\
+hduser@csevm:~/pmu$ ls /pmu/newinput\
+ls: cannot access /pmu/newinput: No such file or directory\
+hduser@csevm:~/pmu$ hdfs dfs -copyFromLocal ./newinput/01-APR-2014_13_46_11.300_TO_01-APR-2014_17_17_51.200.csv /pmu/newinput\
+14/05/29 09:22:10 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+hduser@csevm:~/pmu$ ls\
+Archive.zip  data.out  fields.out  __MACOSX  newinput  pmu_map.py  pmu_map.pyc\
+hduser@csevm:~/pmu$ cd\
+hduser@csevm:~$ ls\
+Code  input  pmu  yahoo\
+hduser@csevm:~$ rm -rf $HADOOP_HOME/yarn_data/hdfs/datanode/*\
+hduser@csevm:~$ start-dfs.sh\
+14/05/29 09:24:19 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+Starting namenodes on [localhost]\
+localhost: namenode running as process 2970. Stop it first.\
+localhost: datanode running as process 3091. Stop it first.\
+Starting secondary namenodes [0.0.0.0]\
+0.0.0.0: secondarynamenode running as process 3300. Stop it first.\
+14/05/29 09:24:25 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+hduser@csevm:~$ start-yarn.sh\
+starting yarn daemons\
+resourcemanager running as process 3443. Stop it first.\
+localhost: nodemanager running as process 3567. Stop it first.\
+hduser@csevm:~$ jps\
+5601 Jps\
+3443 ResourceManager\
+3091 DataNode\
+3300 SecondaryNameNode\
+2970 NameNode\
+3567 NodeManager\
+hduser@csevm:~$ stop-all.sh\
+This script is Deprecated. Instead use stop-dfs.sh and stop-yarn.sh\
+14/05/29 09:25:58 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+Stopping namenodes on [localhost]\
+localhost: stopping namenode\
+localhost: stopping datanode\
+Stopping secondary namenodes [0.0.0.0]\
+0.0.0.0: stopping secondarynamenode\
+14/05/29 09:26:18 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+stopping yarn daemons\
+stopping resourcemanager\
+localhost: stopping nodemanager\
+no proxyserver to stop\
+hduser@csevm:~$ rm -rf $HADOOP_HOME/yarn_data/hdfs/datanode/*\
+hduser@csevm:~$ start-dfs.sh\
+14/05/29 09:26:47 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+Starting namenodes on [localhost]\
+localhost: starting namenode, logging to /usr/local/hadoop/logs/hadoop-hduser-namenode-csevm.out\
+localhost: starting datanode, logging to /usr/local/hadoop/logs/hadoop-hduser-datanode-csevm.out\
+Starting secondary namenodes [0.0.0.0]\
+0.0.0.0: starting secondarynamenode, logging to /usr/local/hadoop/logs/hadoop-hduser-secondarynamenode-csevm.out\
+14/05/29 09:27:05 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+hduser@csevm:~$ start-yarn.sh\
+starting yarn daemons\
+starting resourcemanager, logging to /usr/local/hadoop/logs/yarn-hduser-resourcemanager-csevm.out\
+localhost: starting nodemanager, logging to /usr/local/hadoop/logs/yarn-hduser-nodemanager-csevm.out\
+hduser@csevm:~$ jps\
+6272 NameNode\
+6870 NodeManager\
+6601 SecondaryNameNode\
+6745 ResourceManager\
+6394 DataNode\
+7182 Jps\
+hduser@csevm:~$ hdfs dfs -mkdir /pmu\
+14/05/29 09:29:27 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+mkdir: `/pmu': File exists\
+hduser@csevm:~$ hdfs dfs -copyFromLocal ./pmu/newinput /pmu\
+14/05/29 09:29:48 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+copyFromLocal: `/pmu/newinput': Is not a directory\
+hduser@csevm:~$ hdfs dfs -rmr /pmu/output\
+rmr: DEPRECATED: Please use 'rm -r' instead.\
+14/05/29 09:30:25 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+14/05/29 09:30:26 INFO fs.TrashPolicyDefault: Namenode trash configuration: Deletion interval = 0 minutes, Emptier interval = 0 minutes.\
+rmr: Cannot delete /pmu/output. Name node is in safe mode.\
+hduser@csevm:~$ hdfs dfs -mkdir /pmu/input\
+14/05/29 09:30:50 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+mkdir: `/pmu/input': File exists\
+hduser@csevm:~$ hdfs dfs -mkdir /pmu/newinput\
+14/05/29 09:31:06 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+mkdir: `/pmu/newinput': Is not a directory\
+hduser@csevm:~$ hdfs dfs -copyFromLocal ./pmu/newinput /pmu\
+14/05/29 09:31:19 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+copyFromLocal: `/pmu/newinput': Is not a directory\
+hduser@csevm:~$ $HADOOP_HOME/bin/hadoop jar /usr/local/hadoop/share/hadoop/tools/lib/hadoop-streaming-2.4.0.jar -input /pmu/newinput -output /pmu/output -mapper pmu_map.py -reducer org.apache.hadoop.mapred.lib.IdentifyReducer -file ./pmu/pmu_map.py\
+14/05/29 09:33:38 WARN streaming.StreamJob: -file option is deprecated, please use generic option -files instead.\
+14/05/29 09:33:39 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+packageJobJar: [./pmu/pmu_map.py, /tmp/hadoop-hduser/hadoop-unjar1646095524469294684/] [] /tmp/streamjob351818516228911578.jar tmpDir=null\
+14/05/29 09:33:40 INFO client.RMProxy: Connecting to ResourceManager at /0.0.0.0:8032\
+14/05/29 09:33:40 INFO client.RMProxy: Connecting to ResourceManager at /0.0.0.0:8032\
+14/05/29 09:33:40 ERROR streaming.StreamJob: Error Launching job : Output directory hdfs://localhost:9000/pmu/output already exists\
+Streaming Command Failed!\
+hduser@csevm:~$ ls\
+Code  input  pmu  yahoo\
+hduser@csevm:~$ cd pmu\
+hduser@csevm:~/pmu$ ls\
+Archive.zip  data.out  fields.out  __MACOSX  newinput  pmu_map.py  pmu_map.pyc\
+hduser@csevm:~/pmu$ cd newinput\
+hduser@csevm:~/pmu/newinput$ ls\
+01-APR-2014_13_46_11.300_TO_01-APR-2014_17_17_51.200.csv  02-APR-2014_00_21_11.300_TO_02-APR-2014_03_52_59.300.csv\
+01-APR-2014_17_17_51.300_TO_01-APR-2014_20_49_31.200.csv  02-APR-2014_03_52_59.400_TO_02-APR-2014_07_20_33.200.csv\
+01-APR-2014_20_49_31.300_TO_02-APR-2014_00_21_11.200.csv\
+hduser@csevm:~/pmu/newinput$ cd\
+hduser@csevm:~$ pwd\
+/home/hduser\
+hduser@csevm:~$ $HADOOP_HOME/bin/hadoop jar /usr/local/hadoop/share/hadoop/tools/lib/hadoop-streaming-2.4.0.jar -input /pmu/newinput -output /pmu/output -mapper pmu_map.py -reducer org.apache.hadoop.mapred.lib.IdentifyReducer -file ./pmu/pmu_map.py\
+14/05/29 09:35:55 WARN streaming.StreamJob: -file option is deprecated, please use generic option -files instead.\
+14/05/29 09:35:56 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+packageJobJar: [./pmu/pmu_map.py, /tmp/hadoop-hduser/hadoop-unjar1293951579776650632/] [] /tmp/streamjob4689376422431862698.jar tmpDir=null\
+14/05/29 09:35:57 INFO client.RMProxy: Connecting to ResourceManager at /0.0.0.0:8032\
+14/05/29 09:35:57 INFO client.RMProxy: Connecting to ResourceManager at /0.0.0.0:8032\
+14/05/29 09:35:57 ERROR streaming.StreamJob: Error Launching job : Output directory hdfs://localhost:9000/pmu/output already exists\
+Streaming Command Failed!\
+hduser@csevm:~$ hdfs dfs -mkdir /pmu\
+14/05/29 09:37:01 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+mkdir: `/pmu': File exists\
+hduser@csevm:~$ hdfs dfs -copyFromLocal ./pmu/newinput /pmu14/05/29 09:37:26 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+copyFromLocal: `/pmu/newinput': Is not a directory\
+hduser@csevm:~$ hdfs dfs -rmr /pmu/outputrmr: DEPRECATED: Please use 'rm -r' instead.\
+14/05/29 09:38:02 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+14/05/29 09:38:03 INFO fs.TrashPolicyDefault: Namenode trash configuration: Deletion interval = 0 minutes, Emptier interval = 0 minutes.\
+rmr: Cannot delete /pmu/output. Name node is in safe mode.\
+hduser@csevm:~$ $HADOOP_HOME/bin/hadoop jar /usr/local/hadoop/share/hadoop/tools/lib/hadoop-streaming-2.4.0.jar -input /pmu/newinput -output /pmu/output -mapper pmu_map.py -reducer org.apache.hadoop.mapred.lib.IdentifyReducer -file ./pmu/pmu_map.py\
+14/05/29 09:38:15 WARN streaming.StreamJob: -file option is deprecated, please use generic option -files instead.\
+14/05/29 09:38:15 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+packageJobJar: [./pmu/pmu_map.py, /tmp/hadoop-hduser/hadoop-unjar6227862722798498454/] [] /tmp/streamjob562567202749999983.jar tmpDir=null\
+14/05/29 09:38:17 INFO client.RMProxy: Connecting to ResourceManager at /0.0.0.0:8032\
+14/05/29 09:38:17 INFO client.RMProxy: Connecting to ResourceManager at /0.0.0.0:8032\
+14/05/29 09:38:17 ERROR streaming.StreamJob: Error Launching job : Output directory hdfs://localhost:9000/pmu/output already exists\
+Streaming Command Failed!\
+hduser@csevm:~$ hdfs dfs -ls /pmu/output\
+14/05/29 09:41:38 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+hduser@csevm:~$ hdfs dfs -cat /pmu/output/part-00000 | less\
+hduser@csevm:~$ stop-all.sh\
+This script is Deprecated. Instead use stop-dfs.sh and stop-yarn.sh\
+14/05/29 09:51:41 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+Stopping namenodes on [localhost]\
+localhost: stopping namenode\
+localhost: stopping datanode\
+Stopping secondary namenodes [0.0.0.0]\
+0.0.0.0: stopping secondarynamenode\
+14/05/29 09:52:01 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+stopping yarn daemons\
+stopping resourcemanager\
+localhost: stopping nodemanager\
+no proxyserver to stop\
+hduser@csevm:~$ hdfs namenode -format\
+14/05/29 09:52:42 INFO namenode.NameNode: STARTUP_MSG: \
+/************************************************************\
+STARTUP_MSG: Starting NameNode\
+STARTUP_MSG:   host = csevm/127.0.1.1\
+STARTUP_MSG:   args = [-format]\
+STARTUP_MSG:   version = 2.4.0\
+STARTUP_MSG:   classpath = /usr/local/hadoop/etc/hadoop:/usr/local/hadoop/share/hadoop/common/lib/httpclient-4.2.5.jar:/usr/local/hadoop/share/hadoop/common/lib/commons-beanutils-core-1.8.0.jar:/usr/local/hadoop/share/hadoop/common/lib/jsch-0.1.42.jar:/usr/local/hadoop/share/hadoop/common/lib/jetty-6.1.26.jar:/usr/local/hadoop/share/hadoop/common/lib/commons-cli-1.2.jar:/usr/local/hadoop/share/hadoop/common/lib/commons-net-3.1.jar:/usr/local/hadoop/share/hadoop/common/lib/mockito-all-1.8.5.jar:/usr/local/hadoop/share/hadoop/common/lib/commons-digester-1.8.jar:/usr/local/hadoop/share/hadoop/common/lib/jaxb-impl-2.2.3-1.jar:/usr/local/hadoop/share/hadoop/common/lib/jasper-runtime-5.5.23.jar:/usr/local/hadoop/share/hadoop/common/lib/commons-el-1.0.jar:/usr/local/hadoop/share/hadoop/common/lib/jersey-server-1.9.jar:/usr/local/hadoop/share/hadoop/common/lib/slf4j-log4j12-1.7.5.jar:/usr/local/hadoop/share/hadoop/common/lib/jersey-json-1.9.jar:/usr/local/hadoop/share/hadoop/common/lib/java-xmlbuilder-0.4.jar:/usr/local/hadoop/share/hadoop/common/lib/commons-math3-3.1.1.jar:/usr/local/hadoop/share/hadoop/common/lib/commons-io-2.4.jar:/usr/local/hadoop/share/hadoop/common/lib/jaxb-api-2.2.2.jar:/usr/local/hadoop/share/hadoop/common/lib/jetty-util-6.1.26.jar:/usr/local/hadoop/share/hadoop/common/lib/protobuf-java-2.5.0.jar:/usr/local/hadoop/share/hadoop/common/lib/jettison-1.1.jar:/usr/local/hadoop/share/hadoop/common/lib/slf4j-api-1.7.5.jar:/usr/local/hadoop/share/hadoop/common/lib/xz-1.0.jar:/usr/local/hadoop/share/hadoop/common/lib/log4j-1.2.17.jar:/usr/local/hadoop/share/hadoop/common/lib/snappy-java-1.0.4.1.jar:/usr/local/hadoop/share/hadoop/common/lib/commons-compress-1.4.1.jar:/usr/local/hadoop/share/hadoop/common/lib/jackson-jaxrs-1.8.8.jar:/usr/local/hadoop/share/hadoop/common/lib/jasper-compiler-5.5.23.jar:/usr/local/hadoop/share/hadoop/common/lib/commons-logging-1.1.3.jar:/usr/local/hadoop/share/hadoop/common/lib/zookeeper-3.4.5.jar:/usr/local/hadoop/share/hadoop/common/lib/jackson-core-asl-1.8.8.jar:/usr/local/hadoop/share/hadoop/common/lib/servlet-api-2.5.jar:/usr/local/hadoop/share/hadoop/common/lib/httpcore-4.2.5.jar:/usr/local/hadoop/share/hadoop/common/lib/activation-1.1.jar:/usr/local/hadoop/share/hadoop/common/lib/hadoop-auth-2.4.0.jar:/usr/local/hadoop/share/hadoop/common/lib/paranamer-2.3.jar:/usr/local/hadoop/share/hadoop/common/lib/hadoop-annotations-2.4.0.jar:/usr/local/hadoop/share/hadoop/common/lib/commons-beanutils-1.7.0.jar:/usr/local/hadoop/share/hadoop/common/lib/stax-api-1.0-2.jar:/usr/local/hadoop/share/hadoop/common/lib/jersey-core-1.9.jar:/usr/local/hadoop/share/hadoop/common/lib/commons-configuration-1.6.jar:/usr/local/hadoop/share/hadoop/common/lib/jsp-api-2.1.jar:/usr/local/hadoop/share/hadoop/common/lib/jackson-mapper-asl-1.8.8.jar:/usr/local/hadoop/share/hadoop/common/lib/commons-httpclient-3.1.jar:/usr/local/hadoop/share/hadoop/common/lib/netty-3.6.2.Final.jar:/usr/local/hadoop/share/hadoop/common/lib/xmlenc-0.52.jar:/usr/local/hadoop/share/hadoop/common/lib/avro-1.7.4.jar:/usr/local/hadoop/share/hadoop/common/lib/commons-codec-1.4.jar:/usr/local/hadoop/share/hadoop/common/lib/jets3t-0.9.0.jar:/usr/local/hadoop/share/hadoop/common/lib/junit-4.8.2.jar:/usr/local/hadoop/share/hadoop/common/lib/jackson-xc-1.8.8.jar:/usr/local/hadoop/share/hadoop/common/lib/guava-11.0.2.jar:/usr/local/hadoop/share/hadoop/common/lib/asm-3.2.jar:/usr/local/hadoop/share/hadoop/common/lib/commons-collections-3.2.1.jar:/usr/local/hadoop/share/hadoop/common/lib/jsr305-1.3.9.jar:/usr/local/hadoop/share/hadoop/common/lib/commons-lang-2.6.jar:/usr/local/hadoop/share/hadoop/common/hadoop-nfs-2.4.0.jar:/usr/local/hadoop/share/hadoop/common/hadoop-common-2.4.0.jar:/usr/local/hadoop/share/hadoop/common/hadoop-common-2.4.0-tests.jar:/usr/local/hadoop/share/hadoop/hdfs:/usr/local/hadoop/share/hadoop/hdfs/lib/jetty-6.1.26.jar:/usr/local/hadoop/share/hadoop/hdfs/lib/commons-cli-1.2.jar:/usr/local/hadoop/share/hadoop/hdfs/lib/jasper-runtime-5.5.23.jar:/usr/local/hadoop/share/hadoop/hdfs/lib/commons-el-1.0.jar:/usr/local/hadoop/share/hadoop/hdfs/lib/jersey-server-1.9.jar:/usr/local/hadoop/share/hadoop/hdfs/lib/commons-io-2.4.jar:/usr/local/hadoop/share/hadoop/hdfs/lib/jetty-util-6.1.26.jar:/usr/local/hadoop/share/hadoop/hdfs/lib/protobuf-java-2.5.0.jar:/usr/local/hadoop/share/hadoop/hdfs/lib/commons-daemon-1.0.13.jar:/usr/local/hadoop/share/hadoop/hdfs/lib/log4j-1.2.17.jar:/usr/local/hadoop/share/hadoop/hdfs/lib/commons-logging-1.1.3.jar:/usr/local/hadoop/share/hadoop/hdfs/lib/jackson-core-asl-1.8.8.jar:/usr/local/hadoop/share/hadoop/hdfs/lib/servlet-api-2.5.jar:/usr/local/hadoop/share/hadoop/hdfs/lib/jersey-core-1.9.jar:/usr/local/hadoop/share/hadoop/hdfs/lib/jsp-api-2.1.jar:/usr/local/hadoop/share/hadoop/hdfs/lib/jackson-mapper-asl-1.8.8.jar:/usr/local/hadoop/share/hadoop/hdfs/lib/netty-3.6.2.Final.jar:/usr/local/hadoop/share/hadoop/hdfs/lib/xmlenc-0.52.jar:/usr/local/hadoop/share/hadoop/hdfs/lib/commons-codec-1.4.jar:/usr/local/hadoop/share/hadoop/hdfs/lib/guava-11.0.2.jar:/usr/local/hadoop/share/hadoop/hdfs/lib/asm-3.2.jar:/usr/local/hadoop/share/hadoop/hdfs/lib/jsr305-1.3.9.jar:/usr/local/hadoop/share/hadoop/hdfs/lib/commons-lang-2.6.jar:/usr/local/hadoop/share/hadoop/hdfs/hadoop-hdfs-2.4.0-tests.jar:/usr/local/hadoop/share/hadoop/hdfs/hadoop-hdfs-nfs-2.4.0.jar:/usr/local/hadoop/share/hadoop/hdfs/hadoop-hdfs-2.4.0.jar:/usr/local/hadoop/share/hadoop/yarn/lib/jetty-6.1.26.jar:/usr/local/hadoop/share/hadoop/yarn/lib/commons-cli-1.2.jar:/usr/local/hadoop/share/hadoop/yarn/lib/jaxb-impl-2.2.3-1.jar:/usr/local/hadoop/share/hadoop/yarn/lib/jersey-server-1.9.jar:/usr/local/hadoop/share/hadoop/yarn/lib/jersey-json-1.9.jar:/usr/local/hadoop/share/hadoop/yarn/lib/aopalliance-1.0.jar:/usr/local/hadoop/share/hadoop/yarn/lib/commons-io-2.4.jar:/usr/local/hadoop/share/hadoop/yarn/lib/jaxb-api-2.2.2.jar:/usr/local/hadoop/share/hadoop/yarn/lib/jetty-util-6.1.26.jar:/usr/local/hadoop/share/hadoop/yarn/lib/protobuf-java-2.5.0.jar:/usr/local/hadoop/share/hadoop/yarn/lib/jettison-1.1.jar:/usr/local/hadoop/share/hadoop/yarn/lib/xz-1.0.jar:/usr/local/hadoop/share/hadoop/yarn/lib/log4j-1.2.17.jar:/usr/local/hadoop/share/hadoop/yarn/lib/commons-compress-1.4.1.jar:/usr/local/hadoop/share/hadoop/yarn/lib/jackson-jaxrs-1.8.8.jar:/usr/local/hadoop/share/hadoop/yarn/lib/commons-logging-1.1.3.jar:/usr/local/hadoop/share/hadoop/yarn/lib/zookeeper-3.4.5.jar:/usr/local/hadoop/share/hadoop/yarn/lib/jackson-core-asl-1.8.8.jar:/usr/local/hadoop/share/hadoop/yarn/lib/servlet-api-2.5.jar:/usr/local/hadoop/share/hadoop/yarn/lib/javax.inject-1.jar:/usr/local/hadoop/share/hadoop/yarn/lib/leveldbjni-all-1.8.jar:/usr/local/hadoop/share/hadoop/yarn/lib/activation-1.1.jar:/usr/local/hadoop/share/hadoop/yarn/lib/jersey-client-1.9.jar:/usr/local/hadoop/share/hadoop/yarn/lib/stax-api-1.0-2.jar:/usr/local/hadoop/share/hadoop/yarn/lib/jersey-core-1.9.jar:/usr/local/hadoop/share/hadoop/yarn/lib/jersey-guice-1.9.jar:/usr/local/hadoop/share/hadoop/yarn/lib/jackson-mapper-asl-1.8.8.jar:/usr/local/hadoop/share/hadoop/yarn/lib/commons-httpclient-3.1.jar:/usr/local/hadoop/share/hadoop/yarn/lib/commons-codec-1.4.jar:/usr/local/hadoop/share/hadoop/yarn/lib/jackson-xc-1.8.8.jar:/usr/local/hadoop/share/hadoop/yarn/lib/guava-11.0.2.jar:/usr/local/hadoop/share/hadoop/yarn/lib/asm-3.2.jar:/usr/local/hadoop/share/hadoop/yarn/lib/jline-0.9.94.jar:/usr/local/hadoop/share/hadoop/yarn/lib/guice-3.0.jar:/usr/local/hadoop/share/hadoop/yarn/lib/commons-collections-3.2.1.jar:/usr/local/hadoop/share/hadoop/yarn/lib/jsr305-1.3.9.jar:/usr/local/hadoop/share/hadoop/yarn/lib/guice-servlet-3.0.jar:/usr/local/hadoop/share/hadoop/yarn/lib/commons-lang-2.6.jar:/usr/local/hadoop/share/hadoop/yarn/hadoop-yarn-server-nodemanager-2.4.0.jar:/usr/local/hadoop/share/hadoop/yarn/hadoop-yarn-server-applicationhistoryservice-2.4.0.jar:/usr/local/hadoop/share/hadoop/yarn/hadoop-yarn-common-2.4.0.jar:/usr/local/hadoop/share/hadoop/yarn/hadoop-yarn-applications-distributedshell-2.4.0.jar:/usr/local/hadoop/share/hadoop/yarn/hadoop-yarn-api-2.4.0.jar:/usr/local/hadoop/share/hadoop/yarn/hadoop-yarn-server-common-2.4.0.jar:/usr/local/hadoop/share/hadoop/yarn/hadoop-yarn-server-tests-2.4.0.jar:/usr/local/hadoop/share/hadoop/yarn/hadoop-yarn-server-resourcemanager-2.4.0.jar:/usr/local/hadoop/share/hadoop/yarn/hadoop-yarn-client-2.4.0.jar:/usr/local/hadoop/share/hadoop/yarn/hadoop-yarn-applications-unmanaged-am-launcher-2.4.0.jar:/usr/local/hadoop/share/hadoop/yarn/hadoop-yarn-server-web-proxy-2.4.0.jar:/usr/local/hadoop/share/hadoop/mapreduce/lib/junit-4.10.jar:/usr/local/hadoop/share/hadoop/mapreduce/lib/jersey-server-1.9.jar:/usr/local/hadoop/share/hadoop/mapreduce/lib/aopalliance-1.0.jar:/usr/local/hadoop/share/hadoop/mapreduce/lib/commons-io-2.4.jar:/usr/local/hadoop/share/hadoop/mapreduce/lib/protobuf-java-2.5.0.jar:/usr/local/hadoop/share/hadoop/mapreduce/lib/hamcrest-core-1.1.jar:/usr/local/hadoop/share/hadoop/mapreduce/lib/xz-1.0.jar:/usr/local/hadoop/share/hadoop/mapreduce/lib/log4j-1.2.17.jar:/usr/local/hadoop/share/hadoop/mapreduce/lib/snappy-java-1.0.4.1.jar:/usr/local/hadoop/share/hadoop/mapreduce/lib/commons-compress-1.4.1.jar:/usr/local/hadoop/share/hadoop/mapreduce/lib/jackson-core-asl-1.8.8.jar:/usr/local/hadoop/share/hadoop/mapreduce/lib/javax.inject-1.jar:/usr/local/hadoop/share/hadoop/mapreduce/lib/paranamer-2.3.jar:/usr/local/hadoop/share/hadoop/mapreduce/lib/hadoop-annotations-2.4.0.jar:/usr/local/hadoop/share/hadoop/mapreduce/lib/jersey-core-1.9.jar:/usr/local/hadoop/share/hadoop/mapreduce/lib/jersey-guice-1.9.jar:/usr/local/hadoop/share/hadoop/mapreduce/lib/jackson-mapper-asl-1.8.8.jar:/usr/local/hadoop/share/hadoop/mapreduce/lib/netty-3.6.2.Final.jar:/usr/local/hadoop/share/hadoop/mapreduce/lib/avro-1.7.4.jar:/usr/local/hadoop/share/hadoop/mapreduce/lib/asm-3.2.jar:/usr/local/hadoop/share/hadoop/mapreduce/lib/guice-3.0.jar:/usr/local/hadoop/share/hadoop/mapreduce/lib/guice-servlet-3.0.jar:/usr/local/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-client-jobclient-2.4.0.jar:/usr/local/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-client-hs-plugins-2.4.0.jar:/usr/local/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-client-core-2.4.0.jar:/usr/local/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-client-hs-2.4.0.jar:/usr/local/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-examples-2.4.0.jar:/usr/local/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-client-common-2.4.0.jar:/usr/local/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-client-jobclient-2.4.0-tests.jar:/usr/local/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-client-shuffle-2.4.0.jar:/usr/local/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-client-app-2.4.0.jar:/usr/local/hadoop/contrib/capacity-scheduler/*.jar\
+STARTUP_MSG:   build = http://svn.apache.org/repos/asf/hadoop/common -r 1583262; compiled by 'jenkins' on 2014-03-31T08:29Z\
+STARTUP_MSG:   java = 1.8.0_05\
+************************************************************/\
+14/05/29 09:52:42 INFO namenode.NameNode: registered UNIX signal handlers for [TERM, HUP, INT]\
+14/05/29 09:52:42 INFO namenode.NameNode: createNameNode [-format]\
+14/05/29 09:52:43 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+Formatting using clusterid: CID-f23b7dcd-5efc-4a87-ba4a-70e44336d0b0\
+14/05/29 09:52:43 INFO namenode.FSNamesystem: fsLock is fair:true\
+14/05/29 09:52:43 INFO namenode.HostFileManager: read includes:\
+HostSet(\
+)\
+14/05/29 09:52:43 INFO namenode.HostFileManager: read excludes:\
+HostSet(\
+)\
+14/05/29 09:52:43 INFO blockmanagement.DatanodeManager: dfs.block.invalidate.limit=1000\
+14/05/29 09:52:43 INFO blockmanagement.DatanodeManager: dfs.namenode.datanode.registration.ip-hostname-check=true\
+14/05/29 09:52:43 INFO util.GSet: Computing capacity for map BlocksMap\
+14/05/29 09:52:43 INFO util.GSet: VM type       = 64-bit\
+14/05/29 09:52:43 INFO util.GSet: 2.0% max memory 966.7 MB = 19.3 MB\
+14/05/29 09:52:43 INFO util.GSet: capacity      = 2^21 = 2097152 entries\
+14/05/29 09:52:43 INFO blockmanagement.BlockManager: dfs.block.access.token.enable=false\
+14/05/29 09:52:43 INFO blockmanagement.BlockManager: defaultReplication         = 1\
+14/05/29 09:52:43 INFO blockmanagement.BlockManager: maxReplication             = 512\
+14/05/29 09:52:43 INFO blockmanagement.BlockManager: minReplication             = 1\
+14/05/29 09:52:43 INFO blockmanagement.BlockManager: maxReplicationStreams      = 2\
+14/05/29 09:52:43 INFO blockmanagement.BlockManager: shouldCheckForEnoughRacks  = false\
+14/05/29 09:52:43 INFO blockmanagement.BlockManager: replicationRecheckInterval = 3000\
+14/05/29 09:52:43 INFO blockmanagement.BlockManager: encryptDataTransfer        = false\
+14/05/29 09:52:43 INFO blockmanagement.BlockManager: maxNumBlocksToLog          = 1000\
+14/05/29 09:52:43 INFO namenode.FSNamesystem: fsOwner             = hduser (auth:SIMPLE)\
+14/05/29 09:52:43 INFO namenode.FSNamesystem: supergroup          = supergroup\
+14/05/29 09:52:43 INFO namenode.FSNamesystem: isPermissionEnabled = true\
+14/05/29 09:52:43 INFO namenode.FSNamesystem: HA Enabled: false\
+14/05/29 09:52:43 INFO namenode.FSNamesystem: Append Enabled: true\
+14/05/29 09:52:44 INFO util.GSet: Computing capacity for map INodeMap\
+14/05/29 09:52:44 INFO util.GSet: VM type       = 64-bit\
+14/05/29 09:52:44 INFO util.GSet: 1.0% max memory 966.7 MB = 9.7 MB\
+14/05/29 09:52:44 INFO util.GSet: capacity      = 2^20 = 1048576 entries\
+14/05/29 09:52:44 INFO namenode.NameNode: Caching file names occuring more than 10 times\
+14/05/29 09:52:44 INFO util.GSet: Computing capacity for map cachedBlocks\
+14/05/29 09:52:44 INFO util.GSet: VM type       = 64-bit\
+14/05/29 09:52:44 INFO util.GSet: 0.25% max memory 966.7 MB = 2.4 MB\
+14/05/29 09:52:44 INFO util.GSet: capacity      = 2^18 = 262144 entries\
+14/05/29 09:52:44 INFO namenode.FSNamesystem: dfs.namenode.safemode.threshold-pct = 0.9990000128746033\
+14/05/29 09:52:44 INFO namenode.FSNamesystem: dfs.namenode.safemode.min.datanodes = 0\
+14/05/29 09:52:44 INFO namenode.FSNamesystem: dfs.namenode.safemode.extension     = 30000\
+14/05/29 09:52:44 INFO namenode.FSNamesystem: Retry cache on namenode is enabled\
+14/05/29 09:52:44 INFO namenode.FSNamesystem: Retry cache will use 0.03 of total heap and retry cache entry expiry time is 600000 millis\
+14/05/29 09:52:44 INFO util.GSet: Computing capacity for map NameNodeRetryCache\
+14/05/29 09:52:44 INFO util.GSet: VM type       = 64-bit\
+14/05/29 09:52:44 INFO util.GSet: 0.029999999329447746% max memory 966.7 MB = 297.0 KB\
+14/05/29 09:52:44 INFO util.GSet: capacity      = 2^15 = 32768 entries\
+14/05/29 09:52:44 INFO namenode.AclConfigFlag: ACLs enabled? false\
+Re-format filesystem in Storage Directory /usr/local/hadoop/yarn_data/hdfs/namenode ? (Y or N) y\
+14/05/29 09:52:50 INFO namenode.FSImage: Allocated new BlockPoolId: BP-1034868041-127.0.1.1-1401375170625\
+14/05/29 09:52:50 INFO common.Storage: Storage directory /usr/local/hadoop/yarn_data/hdfs/namenode has been successfully formatted.\
+14/05/29 09:52:50 INFO namenode.NNStorageRetentionManager: Going to retain 1 images with txid >= 0\
+14/05/29 09:52:50 INFO util.ExitUtil: Exiting with status 0\
+14/05/29 09:52:50 INFO namenode.NameNode: SHUTDOWN_MSG: \
+/************************************************************\
+SHUTDOWN_MSG: Shutting down NameNode at csevm/127.0.1.1\
+************************************************************/\
+hduser@csevm:~$ star-all.sh\
+star-all.sh: command not found\
+hduser@csevm:~$ start-all.sh\
+This script is Deprecated. Instead use start-dfs.sh and start-yarn.sh\
+14/05/29 09:53:05 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+Starting namenodes on [localhost]\
+localhost: starting namenode, logging to /usr/local/hadoop/logs/hadoop-hduser-namenode-csevm.out\
+localhost: starting datanode, logging to /usr/local/hadoop/logs/hadoop-hduser-datanode-csevm.out\
+Starting secondary namenodes [0.0.0.0]\
+0.0.0.0: starting secondarynamenode, logging to /usr/local/hadoop/logs/hadoop-hduser-secondarynamenode-csevm.out\
+14/05/29 09:53:22 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+starting yarn daemons\
+starting resourcemanager, logging to /usr/local/hadoop/logs/yarn-hduser-resourcemanager-csevm.out\
+localhost: starting nodemanager, logging to /usr/local/hadoop/logs/yarn-hduser-nodemanager-csevm.out\
+hduser@csevm:~$ shart-yarn.sh\
+shart-yarn.sh: command not found\
+hduser@csevm:~$ start-yarn.sh\
+starting yarn daemons\
+resourcemanager running as process 8929. Stop it first.\
+localhost: nodemanager running as process 9054. Stop it first.\
+hduser@csevm:~$ hdfs dfs -mkdir /user\
+14/05/29 09:55:35 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+hduser@csevm:~$ hdfs dfs -mkdir /user/hduser\
+14/05/29 09:55:51 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+hduser@csevm:~$ hdfs dfs -mkdir /user/hduser/input\
+14/05/29 09:56:00 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+hduser@csevm:~$ hdfs dfs -copyFromLocal $HADOOP_HOME/etc/hadoop /user/hduser/input\
+14/05/29 09:57:04 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+14/05/29 09:57:05 WARN hdfs.DFSClient: DataStreamer Exception\
+org.apache.hadoop.ipc.RemoteException(java.io.IOException): File /user/hduser/input/hadoop/capacity-scheduler.xml._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+	at org.apache.hadoop.hdfs.server.blockmanagement.BlockManager.chooseTarget(BlockManager.java:1430)\
+	at org.apache.hadoop.hdfs.server.namenode.FSNamesystem.getAdditionalBlock(FSNamesystem.java:2684)\
+	at org.apache.hadoop.hdfs.server.namenode.NameNodeRpcServer.addBlock(NameNodeRpcServer.java:584)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolServerSideTranslatorPB.addBlock(ClientNamenodeProtocolServerSideTranslatorPB.java:440)\
+	at org.apache.hadoop.hdfs.protocol.proto.ClientNamenodeProtocolProtos$ClientNamenodeProtocol$2.callBlockingMethod(ClientNamenodeProtocolProtos.java)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine.java:585)\
+	at org.apache.hadoop.ipc.RPC$Server.call(RPC.java:928)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2013)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2009)\
+	at java.security.AccessController.doPrivileged(Native Method)\
+	at javax.security.auth.Subject.doAs(Subject.java:422)\
+	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1548)\
+	at org.apache.hadoop.ipc.Server$Handler.run(Server.java:2007)\
+\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1410)\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1363)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Invoker.invoke(ProtobufRpcEngine.java:206)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)\
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\
+	at java.lang.reflect.Method.invoke(Method.java:483)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invokeMethod(RetryInvocationHandler.java:190)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invoke(RetryInvocationHandler.java:103)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolTranslatorPB.addBlock(ClientNamenodeProtocolTranslatorPB.java:361)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.locateFollowingBlock(DFSOutputStream.java:1439)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.nextBlockOutputStream(DFSOutputStream.java:1261)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.run(DFSOutputStream.java:525)\
+copyFromLocal: File /user/hduser/input/hadoop/capacity-scheduler.xml._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+14/05/29 09:57:05 WARN hdfs.DFSClient: DataStreamer Exception\
+org.apache.hadoop.ipc.RemoteException(java.io.IOException): File /user/hduser/input/hadoop/configuration.xsl._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+	at org.apache.hadoop.hdfs.server.blockmanagement.BlockManager.chooseTarget(BlockManager.java:1430)\
+	at org.apache.hadoop.hdfs.server.namenode.FSNamesystem.getAdditionalBlock(FSNamesystem.java:2684)\
+	at org.apache.hadoop.hdfs.server.namenode.NameNodeRpcServer.addBlock(NameNodeRpcServer.java:584)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolServerSideTranslatorPB.addBlock(ClientNamenodeProtocolServerSideTranslatorPB.java:440)\
+	at org.apache.hadoop.hdfs.protocol.proto.ClientNamenodeProtocolProtos$ClientNamenodeProtocol$2.callBlockingMethod(ClientNamenodeProtocolProtos.java)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine.java:585)\
+	at org.apache.hadoop.ipc.RPC$Server.call(RPC.java:928)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2013)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2009)\
+	at java.security.AccessController.doPrivileged(Native Method)\
+	at javax.security.auth.Subject.doAs(Subject.java:422)\
+	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1548)\
+	at org.apache.hadoop.ipc.Server$Handler.run(Server.java:2007)\
+\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1410)\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1363)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Invoker.invoke(ProtobufRpcEngine.java:206)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)\
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\
+	at java.lang.reflect.Method.invoke(Method.java:483)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invokeMethod(RetryInvocationHandler.java:190)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invoke(RetryInvocationHandler.java:103)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolTranslatorPB.addBlock(ClientNamenodeProtocolTranslatorPB.java:361)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.locateFollowingBlock(DFSOutputStream.java:1439)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.nextBlockOutputStream(DFSOutputStream.java:1261)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.run(DFSOutputStream.java:525)\
+copyFromLocal: File /user/hduser/input/hadoop/configuration.xsl._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+14/05/29 09:57:06 WARN hdfs.DFSClient: DataStreamer Exception\
+org.apache.hadoop.ipc.RemoteException(java.io.IOException): File /user/hduser/input/hadoop/container-executor.cfg._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+	at org.apache.hadoop.hdfs.server.blockmanagement.BlockManager.chooseTarget(BlockManager.java:1430)\
+	at org.apache.hadoop.hdfs.server.namenode.FSNamesystem.getAdditionalBlock(FSNamesystem.java:2684)\
+	at org.apache.hadoop.hdfs.server.namenode.NameNodeRpcServer.addBlock(NameNodeRpcServer.java:584)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolServerSideTranslatorPB.addBlock(ClientNamenodeProtocolServerSideTranslatorPB.java:440)\
+	at org.apache.hadoop.hdfs.protocol.proto.ClientNamenodeProtocolProtos$ClientNamenodeProtocol$2.callBlockingMethod(ClientNamenodeProtocolProtos.java)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine.java:585)\
+	at org.apache.hadoop.ipc.RPC$Server.call(RPC.java:928)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2013)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2009)\
+	at java.security.AccessController.doPrivileged(Native Method)\
+	at javax.security.auth.Subject.doAs(Subject.java:422)\
+	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1548)\
+	at org.apache.hadoop.ipc.Server$Handler.run(Server.java:2007)\
+\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1410)\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1363)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Invoker.invoke(ProtobufRpcEngine.java:206)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)\
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\
+	at java.lang.reflect.Method.invoke(Method.java:483)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invokeMethod(RetryInvocationHandler.java:190)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invoke(RetryInvocationHandler.java:103)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolTranslatorPB.addBlock(ClientNamenodeProtocolTranslatorPB.java:361)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.locateFollowingBlock(DFSOutputStream.java:1439)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.nextBlockOutputStream(DFSOutputStream.java:1261)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.run(DFSOutputStream.java:525)\
+copyFromLocal: File /user/hduser/input/hadoop/container-executor.cfg._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+14/05/29 09:57:06 WARN hdfs.DFSClient: DataStreamer Exception\
+org.apache.hadoop.ipc.RemoteException(java.io.IOException): File /user/hduser/input/hadoop/core-site.xml._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+	at org.apache.hadoop.hdfs.server.blockmanagement.BlockManager.chooseTarget(BlockManager.java:1430)\
+	at org.apache.hadoop.hdfs.server.namenode.FSNamesystem.getAdditionalBlock(FSNamesystem.java:2684)\
+	at org.apache.hadoop.hdfs.server.namenode.NameNodeRpcServer.addBlock(NameNodeRpcServer.java:584)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolServerSideTranslatorPB.addBlock(ClientNamenodeProtocolServerSideTranslatorPB.java:440)\
+	at org.apache.hadoop.hdfs.protocol.proto.ClientNamenodeProtocolProtos$ClientNamenodeProtocol$2.callBlockingMethod(ClientNamenodeProtocolProtos.java)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine.java:585)\
+	at org.apache.hadoop.ipc.RPC$Server.call(RPC.java:928)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2013)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2009)\
+	at java.security.AccessController.doPrivileged(Native Method)\
+	at javax.security.auth.Subject.doAs(Subject.java:422)\
+	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1548)\
+	at org.apache.hadoop.ipc.Server$Handler.run(Server.java:2007)\
+\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1410)\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1363)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Invoker.invoke(ProtobufRpcEngine.java:206)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)\
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\
+	at java.lang.reflect.Method.invoke(Method.java:483)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invokeMethod(RetryInvocationHandler.java:190)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invoke(RetryInvocationHandler.java:103)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolTranslatorPB.addBlock(ClientNamenodeProtocolTranslatorPB.java:361)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.locateFollowingBlock(DFSOutputStream.java:1439)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.nextBlockOutputStream(DFSOutputStream.java:1261)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.run(DFSOutputStream.java:525)\
+copyFromLocal: File /user/hduser/input/hadoop/core-site.xml._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+14/05/29 09:57:06 WARN hdfs.DFSClient: DataStreamer Exception\
+org.apache.hadoop.ipc.RemoteException(java.io.IOException): File /user/hduser/input/hadoop/hadoop-env.cmd._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+	at org.apache.hadoop.hdfs.server.blockmanagement.BlockManager.chooseTarget(BlockManager.java:1430)\
+	at org.apache.hadoop.hdfs.server.namenode.FSNamesystem.getAdditionalBlock(FSNamesystem.java:2684)\
+	at org.apache.hadoop.hdfs.server.namenode.NameNodeRpcServer.addBlock(NameNodeRpcServer.java:584)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolServerSideTranslatorPB.addBlock(ClientNamenodeProtocolServerSideTranslatorPB.java:440)\
+	at org.apache.hadoop.hdfs.protocol.proto.ClientNamenodeProtocolProtos$ClientNamenodeProtocol$2.callBlockingMethod(ClientNamenodeProtocolProtos.java)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine.java:585)\
+	at org.apache.hadoop.ipc.RPC$Server.call(RPC.java:928)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2013)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2009)\
+	at java.security.AccessController.doPrivileged(Native Method)\
+	at javax.security.auth.Subject.doAs(Subject.java:422)\
+	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1548)\
+	at org.apache.hadoop.ipc.Server$Handler.run(Server.java:2007)\
+\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1410)\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1363)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Invoker.invoke(ProtobufRpcEngine.java:206)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)\
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\
+	at java.lang.reflect.Method.invoke(Method.java:483)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invokeMethod(RetryInvocationHandler.java:190)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invoke(RetryInvocationHandler.java:103)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolTranslatorPB.addBlock(ClientNamenodeProtocolTranslatorPB.java:361)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.locateFollowingBlock(DFSOutputStream.java:1439)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.nextBlockOutputStream(DFSOutputStream.java:1261)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.run(DFSOutputStream.java:525)\
+copyFromLocal: File /user/hduser/input/hadoop/hadoop-env.cmd._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+14/05/29 09:57:06 WARN hdfs.DFSClient: DataStreamer Exception\
+org.apache.hadoop.ipc.RemoteException(java.io.IOException): File /user/hduser/input/hadoop/hadoop-env.sh._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+	at org.apache.hadoop.hdfs.server.blockmanagement.BlockManager.chooseTarget(BlockManager.java:1430)\
+	at org.apache.hadoop.hdfs.server.namenode.FSNamesystem.getAdditionalBlock(FSNamesystem.java:2684)\
+	at org.apache.hadoop.hdfs.server.namenode.NameNodeRpcServer.addBlock(NameNodeRpcServer.java:584)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolServerSideTranslatorPB.addBlock(ClientNamenodeProtocolServerSideTranslatorPB.java:440)\
+	at org.apache.hadoop.hdfs.protocol.proto.ClientNamenodeProtocolProtos$ClientNamenodeProtocol$2.callBlockingMethod(ClientNamenodeProtocolProtos.java)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine.java:585)\
+	at org.apache.hadoop.ipc.RPC$Server.call(RPC.java:928)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2013)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2009)\
+	at java.security.AccessController.doPrivileged(Native Method)\
+	at javax.security.auth.Subject.doAs(Subject.java:422)\
+	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1548)\
+	at org.apache.hadoop.ipc.Server$Handler.run(Server.java:2007)\
+\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1410)\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1363)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Invoker.invoke(ProtobufRpcEngine.java:206)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)\
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\
+	at java.lang.reflect.Method.invoke(Method.java:483)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invokeMethod(RetryInvocationHandler.java:190)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invoke(RetryInvocationHandler.java:103)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolTranslatorPB.addBlock(ClientNamenodeProtocolTranslatorPB.java:361)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.locateFollowingBlock(DFSOutputStream.java:1439)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.nextBlockOutputStream(DFSOutputStream.java:1261)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.run(DFSOutputStream.java:525)\
+copyFromLocal: File /user/hduser/input/hadoop/hadoop-env.sh._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+14/05/29 09:57:06 WARN hdfs.DFSClient: DataStreamer Exception\
+org.apache.hadoop.ipc.RemoteException(java.io.IOException): File /user/hduser/input/hadoop/hadoop-metrics.properties._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+	at org.apache.hadoop.hdfs.server.blockmanagement.BlockManager.chooseTarget(BlockManager.java:1430)\
+	at org.apache.hadoop.hdfs.server.namenode.FSNamesystem.getAdditionalBlock(FSNamesystem.java:2684)\
+	at org.apache.hadoop.hdfs.server.namenode.NameNodeRpcServer.addBlock(NameNodeRpcServer.java:584)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolServerSideTranslatorPB.addBlock(ClientNamenodeProtocolServerSideTranslatorPB.java:440)\
+	at org.apache.hadoop.hdfs.protocol.proto.ClientNamenodeProtocolProtos$ClientNamenodeProtocol$2.callBlockingMethod(ClientNamenodeProtocolProtos.java)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine.java:585)\
+	at org.apache.hadoop.ipc.RPC$Server.call(RPC.java:928)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2013)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2009)\
+	at java.security.AccessController.doPrivileged(Native Method)\
+	at javax.security.auth.Subject.doAs(Subject.java:422)\
+	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1548)\
+	at org.apache.hadoop.ipc.Server$Handler.run(Server.java:2007)\
+\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1410)\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1363)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Invoker.invoke(ProtobufRpcEngine.java:206)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)\
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\
+	at java.lang.reflect.Method.invoke(Method.java:483)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invokeMethod(RetryInvocationHandler.java:190)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invoke(RetryInvocationHandler.java:103)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolTranslatorPB.addBlock(ClientNamenodeProtocolTranslatorPB.java:361)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.locateFollowingBlock(DFSOutputStream.java:1439)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.nextBlockOutputStream(DFSOutputStream.java:1261)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.run(DFSOutputStream.java:525)\
+copyFromLocal: File /user/hduser/input/hadoop/hadoop-metrics.properties._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+14/05/29 09:57:06 WARN hdfs.DFSClient: DataStreamer Exception\
+org.apache.hadoop.ipc.RemoteException(java.io.IOException): File /user/hduser/input/hadoop/hadoop-metrics2.properties._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+	at org.apache.hadoop.hdfs.server.blockmanagement.BlockManager.chooseTarget(BlockManager.java:1430)\
+	at org.apache.hadoop.hdfs.server.namenode.FSNamesystem.getAdditionalBlock(FSNamesystem.java:2684)\
+	at org.apache.hadoop.hdfs.server.namenode.NameNodeRpcServer.addBlock(NameNodeRpcServer.java:584)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolServerSideTranslatorPB.addBlock(ClientNamenodeProtocolServerSideTranslatorPB.java:440)\
+	at org.apache.hadoop.hdfs.protocol.proto.ClientNamenodeProtocolProtos$ClientNamenodeProtocol$2.callBlockingMethod(ClientNamenodeProtocolProtos.java)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine.java:585)\
+	at org.apache.hadoop.ipc.RPC$Server.call(RPC.java:928)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2013)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2009)\
+	at java.security.AccessController.doPrivileged(Native Method)\
+	at javax.security.auth.Subject.doAs(Subject.java:422)\
+	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1548)\
+	at org.apache.hadoop.ipc.Server$Handler.run(Server.java:2007)\
+\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1410)\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1363)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Invoker.invoke(ProtobufRpcEngine.java:206)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)\
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\
+	at java.lang.reflect.Method.invoke(Method.java:483)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invokeMethod(RetryInvocationHandler.java:190)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invoke(RetryInvocationHandler.java:103)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolTranslatorPB.addBlock(ClientNamenodeProtocolTranslatorPB.java:361)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.locateFollowingBlock(DFSOutputStream.java:1439)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.nextBlockOutputStream(DFSOutputStream.java:1261)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.run(DFSOutputStream.java:525)\
+copyFromLocal: File /user/hduser/input/hadoop/hadoop-metrics2.properties._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+14/05/29 09:57:06 WARN hdfs.DFSClient: DataStreamer Exception\
+org.apache.hadoop.ipc.RemoteException(java.io.IOException): File /user/hduser/input/hadoop/hadoop-policy.xml._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+	at org.apache.hadoop.hdfs.server.blockmanagement.BlockManager.chooseTarget(BlockManager.java:1430)\
+	at org.apache.hadoop.hdfs.server.namenode.FSNamesystem.getAdditionalBlock(FSNamesystem.java:2684)\
+	at org.apache.hadoop.hdfs.server.namenode.NameNodeRpcServer.addBlock(NameNodeRpcServer.java:584)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolServerSideTranslatorPB.addBlock(ClientNamenodeProtocolServerSideTranslatorPB.java:440)\
+	at org.apache.hadoop.hdfs.protocol.proto.ClientNamenodeProtocolProtos$ClientNamenodeProtocol$2.callBlockingMethod(ClientNamenodeProtocolProtos.java)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine.java:585)\
+	at org.apache.hadoop.ipc.RPC$Server.call(RPC.java:928)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2013)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2009)\
+	at java.security.AccessController.doPrivileged(Native Method)\
+	at javax.security.auth.Subject.doAs(Subject.java:422)\
+	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1548)\
+	at org.apache.hadoop.ipc.Server$Handler.run(Server.java:2007)\
+\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1410)\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1363)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Invoker.invoke(ProtobufRpcEngine.java:206)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)\
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\
+	at java.lang.reflect.Method.invoke(Method.java:483)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invokeMethod(RetryInvocationHandler.java:190)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invoke(RetryInvocationHandler.java:103)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolTranslatorPB.addBlock(ClientNamenodeProtocolTranslatorPB.java:361)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.locateFollowingBlock(DFSOutputStream.java:1439)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.nextBlockOutputStream(DFSOutputStream.java:1261)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.run(DFSOutputStream.java:525)\
+copyFromLocal: File /user/hduser/input/hadoop/hadoop-policy.xml._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+14/05/29 09:57:06 WARN hdfs.DFSClient: DataStreamer Exception\
+org.apache.hadoop.ipc.RemoteException(java.io.IOException): File /user/hduser/input/hadoop/hdfs-site.xml._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+	at org.apache.hadoop.hdfs.server.blockmanagement.BlockManager.chooseTarget(BlockManager.java:1430)\
+	at org.apache.hadoop.hdfs.server.namenode.FSNamesystem.getAdditionalBlock(FSNamesystem.java:2684)\
+	at org.apache.hadoop.hdfs.server.namenode.NameNodeRpcServer.addBlock(NameNodeRpcServer.java:584)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolServerSideTranslatorPB.addBlock(ClientNamenodeProtocolServerSideTranslatorPB.java:440)\
+	at org.apache.hadoop.hdfs.protocol.proto.ClientNamenodeProtocolProtos$ClientNamenodeProtocol$2.callBlockingMethod(ClientNamenodeProtocolProtos.java)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine.java:585)\
+	at org.apache.hadoop.ipc.RPC$Server.call(RPC.java:928)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2013)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2009)\
+	at java.security.AccessController.doPrivileged(Native Method)\
+	at javax.security.auth.Subject.doAs(Subject.java:422)\
+	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1548)\
+	at org.apache.hadoop.ipc.Server$Handler.run(Server.java:2007)\
+\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1410)\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1363)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Invoker.invoke(ProtobufRpcEngine.java:206)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)\
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\
+	at java.lang.reflect.Method.invoke(Method.java:483)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invokeMethod(RetryInvocationHandler.java:190)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invoke(RetryInvocationHandler.java:103)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolTranslatorPB.addBlock(ClientNamenodeProtocolTranslatorPB.java:361)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.locateFollowingBlock(DFSOutputStream.java:1439)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.nextBlockOutputStream(DFSOutputStream.java:1261)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.run(DFSOutputStream.java:525)\
+copyFromLocal: File /user/hduser/input/hadoop/hdfs-site.xml._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+14/05/29 09:57:06 WARN hdfs.DFSClient: DataStreamer Exception\
+org.apache.hadoop.ipc.RemoteException(java.io.IOException): File /user/hduser/input/hadoop/httpfs-env.sh._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+	at org.apache.hadoop.hdfs.server.blockmanagement.BlockManager.chooseTarget(BlockManager.java:1430)\
+	at org.apache.hadoop.hdfs.server.namenode.FSNamesystem.getAdditionalBlock(FSNamesystem.java:2684)\
+	at org.apache.hadoop.hdfs.server.namenode.NameNodeRpcServer.addBlock(NameNodeRpcServer.java:584)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolServerSideTranslatorPB.addBlock(ClientNamenodeProtocolServerSideTranslatorPB.java:440)\
+	at org.apache.hadoop.hdfs.protocol.proto.ClientNamenodeProtocolProtos$ClientNamenodeProtocol$2.callBlockingMethod(ClientNamenodeProtocolProtos.java)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine.java:585)\
+	at org.apache.hadoop.ipc.RPC$Server.call(RPC.java:928)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2013)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2009)\
+	at java.security.AccessController.doPrivileged(Native Method)\
+	at javax.security.auth.Subject.doAs(Subject.java:422)\
+	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1548)\
+	at org.apache.hadoop.ipc.Server$Handler.run(Server.java:2007)\
+\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1410)\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1363)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Invoker.invoke(ProtobufRpcEngine.java:206)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)\
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\
+	at java.lang.reflect.Method.invoke(Method.java:483)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invokeMethod(RetryInvocationHandler.java:190)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invoke(RetryInvocationHandler.java:103)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolTranslatorPB.addBlock(ClientNamenodeProtocolTranslatorPB.java:361)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.locateFollowingBlock(DFSOutputStream.java:1439)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.nextBlockOutputStream(DFSOutputStream.java:1261)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.run(DFSOutputStream.java:525)\
+copyFromLocal: File /user/hduser/input/hadoop/httpfs-env.sh._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+14/05/29 09:57:06 WARN hdfs.DFSClient: DataStreamer Exception\
+org.apache.hadoop.ipc.RemoteException(java.io.IOException): File /user/hduser/input/hadoop/httpfs-log4j.properties._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+	at org.apache.hadoop.hdfs.server.blockmanagement.BlockManager.chooseTarget(BlockManager.java:1430)\
+	at org.apache.hadoop.hdfs.server.namenode.FSNamesystem.getAdditionalBlock(FSNamesystem.java:2684)\
+	at org.apache.hadoop.hdfs.server.namenode.NameNodeRpcServer.addBlock(NameNodeRpcServer.java:584)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolServerSideTranslatorPB.addBlock(ClientNamenodeProtocolServerSideTranslatorPB.java:440)\
+	at org.apache.hadoop.hdfs.protocol.proto.ClientNamenodeProtocolProtos$ClientNamenodeProtocol$2.callBlockingMethod(ClientNamenodeProtocolProtos.java)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine.java:585)\
+	at org.apache.hadoop.ipc.RPC$Server.call(RPC.java:928)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2013)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2009)\
+	at java.security.AccessController.doPrivileged(Native Method)\
+	at javax.security.auth.Subject.doAs(Subject.java:422)\
+	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1548)\
+	at org.apache.hadoop.ipc.Server$Handler.run(Server.java:2007)\
+\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1410)\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1363)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Invoker.invoke(ProtobufRpcEngine.java:206)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)\
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\
+	at java.lang.reflect.Method.invoke(Method.java:483)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invokeMethod(RetryInvocationHandler.java:190)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invoke(RetryInvocationHandler.java:103)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolTranslatorPB.addBlock(ClientNamenodeProtocolTranslatorPB.java:361)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.locateFollowingBlock(DFSOutputStream.java:1439)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.nextBlockOutputStream(DFSOutputStream.java:1261)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.run(DFSOutputStream.java:525)\
+copyFromLocal: File /user/hduser/input/hadoop/httpfs-log4j.properties._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+14/05/29 09:57:06 WARN hdfs.DFSClient: DataStreamer Exception\
+org.apache.hadoop.ipc.RemoteException(java.io.IOException): File /user/hduser/input/hadoop/httpfs-signature.secret._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+	at org.apache.hadoop.hdfs.server.blockmanagement.BlockManager.chooseTarget(BlockManager.java:1430)\
+	at org.apache.hadoop.hdfs.server.namenode.FSNamesystem.getAdditionalBlock(FSNamesystem.java:2684)\
+	at org.apache.hadoop.hdfs.server.namenode.NameNodeRpcServer.addBlock(NameNodeRpcServer.java:584)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolServerSideTranslatorPB.addBlock(ClientNamenodeProtocolServerSideTranslatorPB.java:440)\
+	at org.apache.hadoop.hdfs.protocol.proto.ClientNamenodeProtocolProtos$ClientNamenodeProtocol$2.callBlockingMethod(ClientNamenodeProtocolProtos.java)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine.java:585)\
+	at org.apache.hadoop.ipc.RPC$Server.call(RPC.java:928)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2013)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2009)\
+	at java.security.AccessController.doPrivileged(Native Method)\
+	at javax.security.auth.Subject.doAs(Subject.java:422)\
+	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1548)\
+	at org.apache.hadoop.ipc.Server$Handler.run(Server.java:2007)\
+\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1410)\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1363)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Invoker.invoke(ProtobufRpcEngine.java:206)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)\
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\
+	at java.lang.reflect.Method.invoke(Method.java:483)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invokeMethod(RetryInvocationHandler.java:190)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invoke(RetryInvocationHandler.java:103)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolTranslatorPB.addBlock(ClientNamenodeProtocolTranslatorPB.java:361)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.locateFollowingBlock(DFSOutputStream.java:1439)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.nextBlockOutputStream(DFSOutputStream.java:1261)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.run(DFSOutputStream.java:525)\
+copyFromLocal: File /user/hduser/input/hadoop/httpfs-signature.secret._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+14/05/29 09:57:06 WARN hdfs.DFSClient: DataStreamer Exception\
+org.apache.hadoop.ipc.RemoteException(java.io.IOException): File /user/hduser/input/hadoop/httpfs-site.xml._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+	at org.apache.hadoop.hdfs.server.blockmanagement.BlockManager.chooseTarget(BlockManager.java:1430)\
+	at org.apache.hadoop.hdfs.server.namenode.FSNamesystem.getAdditionalBlock(FSNamesystem.java:2684)\
+	at org.apache.hadoop.hdfs.server.namenode.NameNodeRpcServer.addBlock(NameNodeRpcServer.java:584)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolServerSideTranslatorPB.addBlock(ClientNamenodeProtocolServerSideTranslatorPB.java:440)\
+	at org.apache.hadoop.hdfs.protocol.proto.ClientNamenodeProtocolProtos$ClientNamenodeProtocol$2.callBlockingMethod(ClientNamenodeProtocolProtos.java)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine.java:585)\
+	at org.apache.hadoop.ipc.RPC$Server.call(RPC.java:928)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2013)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2009)\
+	at java.security.AccessController.doPrivileged(Native Method)\
+	at javax.security.auth.Subject.doAs(Subject.java:422)\
+	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1548)\
+	at org.apache.hadoop.ipc.Server$Handler.run(Server.java:2007)\
+\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1410)\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1363)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Invoker.invoke(ProtobufRpcEngine.java:206)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)\
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\
+	at java.lang.reflect.Method.invoke(Method.java:483)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invokeMethod(RetryInvocationHandler.java:190)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invoke(RetryInvocationHandler.java:103)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolTranslatorPB.addBlock(ClientNamenodeProtocolTranslatorPB.java:361)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.locateFollowingBlock(DFSOutputStream.java:1439)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.nextBlockOutputStream(DFSOutputStream.java:1261)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.run(DFSOutputStream.java:525)\
+copyFromLocal: File /user/hduser/input/hadoop/httpfs-site.xml._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+14/05/29 09:57:06 WARN hdfs.DFSClient: DataStreamer Exception\
+org.apache.hadoop.ipc.RemoteException(java.io.IOException): File /user/hduser/input/hadoop/log4j.properties._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+	at org.apache.hadoop.hdfs.server.blockmanagement.BlockManager.chooseTarget(BlockManager.java:1430)\
+	at org.apache.hadoop.hdfs.server.namenode.FSNamesystem.getAdditionalBlock(FSNamesystem.java:2684)\
+	at org.apache.hadoop.hdfs.server.namenode.NameNodeRpcServer.addBlock(NameNodeRpcServer.java:584)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolServerSideTranslatorPB.addBlock(ClientNamenodeProtocolServerSideTranslatorPB.java:440)\
+	at org.apache.hadoop.hdfs.protocol.proto.ClientNamenodeProtocolProtos$ClientNamenodeProtocol$2.callBlockingMethod(ClientNamenodeProtocolProtos.java)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine.java:585)\
+	at org.apache.hadoop.ipc.RPC$Server.call(RPC.java:928)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2013)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2009)\
+	at java.security.AccessController.doPrivileged(Native Method)\
+	at javax.security.auth.Subject.doAs(Subject.java:422)\
+	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1548)\
+	at org.apache.hadoop.ipc.Server$Handler.run(Server.java:2007)\
+\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1410)\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1363)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Invoker.invoke(ProtobufRpcEngine.java:206)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)\
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\
+	at java.lang.reflect.Method.invoke(Method.java:483)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invokeMethod(RetryInvocationHandler.java:190)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invoke(RetryInvocationHandler.java:103)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolTranslatorPB.addBlock(ClientNamenodeProtocolTranslatorPB.java:361)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.locateFollowingBlock(DFSOutputStream.java:1439)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.nextBlockOutputStream(DFSOutputStream.java:1261)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.run(DFSOutputStream.java:525)\
+copyFromLocal: File /user/hduser/input/hadoop/log4j.properties._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+14/05/29 09:57:06 WARN hdfs.DFSClient: DataStreamer Exception\
+org.apache.hadoop.ipc.RemoteException(java.io.IOException): File /user/hduser/input/hadoop/mapred-env.cmd._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+	at org.apache.hadoop.hdfs.server.blockmanagement.BlockManager.chooseTarget(BlockManager.java:1430)\
+	at org.apache.hadoop.hdfs.server.namenode.FSNamesystem.getAdditionalBlock(FSNamesystem.java:2684)\
+	at org.apache.hadoop.hdfs.server.namenode.NameNodeRpcServer.addBlock(NameNodeRpcServer.java:584)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolServerSideTranslatorPB.addBlock(ClientNamenodeProtocolServerSideTranslatorPB.java:440)\
+	at org.apache.hadoop.hdfs.protocol.proto.ClientNamenodeProtocolProtos$ClientNamenodeProtocol$2.callBlockingMethod(ClientNamenodeProtocolProtos.java)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine.java:585)\
+	at org.apache.hadoop.ipc.RPC$Server.call(RPC.java:928)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2013)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2009)\
+	at java.security.AccessController.doPrivileged(Native Method)\
+	at javax.security.auth.Subject.doAs(Subject.java:422)\
+	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1548)\
+	at org.apache.hadoop.ipc.Server$Handler.run(Server.java:2007)\
+\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1410)\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1363)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Invoker.invoke(ProtobufRpcEngine.java:206)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)\
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\
+	at java.lang.reflect.Method.invoke(Method.java:483)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invokeMethod(RetryInvocationHandler.java:190)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invoke(RetryInvocationHandler.java:103)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolTranslatorPB.addBlock(ClientNamenodeProtocolTranslatorPB.java:361)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.locateFollowingBlock(DFSOutputStream.java:1439)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.nextBlockOutputStream(DFSOutputStream.java:1261)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.run(DFSOutputStream.java:525)\
+copyFromLocal: File /user/hduser/input/hadoop/mapred-env.cmd._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+14/05/29 09:57:06 WARN hdfs.DFSClient: DataStreamer Exception\
+org.apache.hadoop.ipc.RemoteException(java.io.IOException): File /user/hduser/input/hadoop/mapred-env.sh._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+	at org.apache.hadoop.hdfs.server.blockmanagement.BlockManager.chooseTarget(BlockManager.java:1430)\
+	at org.apache.hadoop.hdfs.server.namenode.FSNamesystem.getAdditionalBlock(FSNamesystem.java:2684)\
+	at org.apache.hadoop.hdfs.server.namenode.NameNodeRpcServer.addBlock(NameNodeRpcServer.java:584)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolServerSideTranslatorPB.addBlock(ClientNamenodeProtocolServerSideTranslatorPB.java:440)\
+	at org.apache.hadoop.hdfs.protocol.proto.ClientNamenodeProtocolProtos$ClientNamenodeProtocol$2.callBlockingMethod(ClientNamenodeProtocolProtos.java)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine.java:585)\
+	at org.apache.hadoop.ipc.RPC$Server.call(RPC.java:928)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2013)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2009)\
+	at java.security.AccessController.doPrivileged(Native Method)\
+	at javax.security.auth.Subject.doAs(Subject.java:422)\
+	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1548)\
+	at org.apache.hadoop.ipc.Server$Handler.run(Server.java:2007)\
+\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1410)\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1363)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Invoker.invoke(ProtobufRpcEngine.java:206)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at sun.reflect.GeneratedMethodAccessor4.invoke(Unknown Source)\
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\
+	at java.lang.reflect.Method.invoke(Method.java:483)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invokeMethod(RetryInvocationHandler.java:190)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invoke(RetryInvocationHandler.java:103)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolTranslatorPB.addBlock(ClientNamenodeProtocolTranslatorPB.java:361)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.locateFollowingBlock(DFSOutputStream.java:1439)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.nextBlockOutputStream(DFSOutputStream.java:1261)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.run(DFSOutputStream.java:525)\
+copyFromLocal: File /user/hduser/input/hadoop/mapred-env.sh._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+14/05/29 09:57:06 WARN hdfs.DFSClient: DataStreamer Exception\
+org.apache.hadoop.ipc.RemoteException(java.io.IOException): File /user/hduser/input/hadoop/mapred-queues.xml.template._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+	at org.apache.hadoop.hdfs.server.blockmanagement.BlockManager.chooseTarget(BlockManager.java:1430)\
+	at org.apache.hadoop.hdfs.server.namenode.FSNamesystem.getAdditionalBlock(FSNamesystem.java:2684)\
+	at org.apache.hadoop.hdfs.server.namenode.NameNodeRpcServer.addBlock(NameNodeRpcServer.java:584)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolServerSideTranslatorPB.addBlock(ClientNamenodeProtocolServerSideTranslatorPB.java:440)\
+	at org.apache.hadoop.hdfs.protocol.proto.ClientNamenodeProtocolProtos$ClientNamenodeProtocol$2.callBlockingMethod(ClientNamenodeProtocolProtos.java)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine.java:585)\
+	at org.apache.hadoop.ipc.RPC$Server.call(RPC.java:928)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2013)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2009)\
+	at java.security.AccessController.doPrivileged(Native Method)\
+	at javax.security.auth.Subject.doAs(Subject.java:422)\
+	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1548)\
+	at org.apache.hadoop.ipc.Server$Handler.run(Server.java:2007)\
+\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1410)\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1363)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Invoker.invoke(ProtobufRpcEngine.java:206)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at sun.reflect.GeneratedMethodAccessor4.invoke(Unknown Source)\
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\
+	at java.lang.reflect.Method.invoke(Method.java:483)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invokeMethod(RetryInvocationHandler.java:190)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invoke(RetryInvocationHandler.java:103)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolTranslatorPB.addBlock(ClientNamenodeProtocolTranslatorPB.java:361)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.locateFollowingBlock(DFSOutputStream.java:1439)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.nextBlockOutputStream(DFSOutputStream.java:1261)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.run(DFSOutputStream.java:525)\
+copyFromLocal: File /user/hduser/input/hadoop/mapred-queues.xml.template._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+14/05/29 09:57:06 WARN hdfs.DFSClient: DataStreamer Exception\
+org.apache.hadoop.ipc.RemoteException(java.io.IOException): File /user/hduser/input/hadoop/mapred-site.xml._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+	at org.apache.hadoop.hdfs.server.blockmanagement.BlockManager.chooseTarget(BlockManager.java:1430)\
+	at org.apache.hadoop.hdfs.server.namenode.FSNamesystem.getAdditionalBlock(FSNamesystem.java:2684)\
+	at org.apache.hadoop.hdfs.server.namenode.NameNodeRpcServer.addBlock(NameNodeRpcServer.java:584)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolServerSideTranslatorPB.addBlock(ClientNamenodeProtocolServerSideTranslatorPB.java:440)\
+	at org.apache.hadoop.hdfs.protocol.proto.ClientNamenodeProtocolProtos$ClientNamenodeProtocol$2.callBlockingMethod(ClientNamenodeProtocolProtos.java)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine.java:585)\
+	at org.apache.hadoop.ipc.RPC$Server.call(RPC.java:928)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2013)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2009)\
+	at java.security.AccessController.doPrivileged(Native Method)\
+	at javax.security.auth.Subject.doAs(Subject.java:422)\
+	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1548)\
+	at org.apache.hadoop.ipc.Server$Handler.run(Server.java:2007)\
+\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1410)\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1363)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Invoker.invoke(ProtobufRpcEngine.java:206)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at sun.reflect.GeneratedMethodAccessor4.invoke(Unknown Source)\
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\
+	at java.lang.reflect.Method.invoke(Method.java:483)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invokeMethod(RetryInvocationHandler.java:190)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invoke(RetryInvocationHandler.java:103)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolTranslatorPB.addBlock(ClientNamenodeProtocolTranslatorPB.java:361)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.locateFollowingBlock(DFSOutputStream.java:1439)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.nextBlockOutputStream(DFSOutputStream.java:1261)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.run(DFSOutputStream.java:525)\
+copyFromLocal: File /user/hduser/input/hadoop/mapred-site.xml._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+14/05/29 09:57:06 WARN hdfs.DFSClient: DataStreamer Exception\
+org.apache.hadoop.ipc.RemoteException(java.io.IOException): File /user/hduser/input/hadoop/mapred-site.xml.template._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+	at org.apache.hadoop.hdfs.server.blockmanagement.BlockManager.chooseTarget(BlockManager.java:1430)\
+	at org.apache.hadoop.hdfs.server.namenode.FSNamesystem.getAdditionalBlock(FSNamesystem.java:2684)\
+	at org.apache.hadoop.hdfs.server.namenode.NameNodeRpcServer.addBlock(NameNodeRpcServer.java:584)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolServerSideTranslatorPB.addBlock(ClientNamenodeProtocolServerSideTranslatorPB.java:440)\
+	at org.apache.hadoop.hdfs.protocol.proto.ClientNamenodeProtocolProtos$ClientNamenodeProtocol$2.callBlockingMethod(ClientNamenodeProtocolProtos.java)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine.java:585)\
+	at org.apache.hadoop.ipc.RPC$Server.call(RPC.java:928)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2013)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2009)\
+	at java.security.AccessController.doPrivileged(Native Method)\
+	at javax.security.auth.Subject.doAs(Subject.java:422)\
+	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1548)\
+	at org.apache.hadoop.ipc.Server$Handler.run(Server.java:2007)\
+\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1410)\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1363)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Invoker.invoke(ProtobufRpcEngine.java:206)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at sun.reflect.GeneratedMethodAccessor4.invoke(Unknown Source)\
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\
+	at java.lang.reflect.Method.invoke(Method.java:483)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invokeMethod(RetryInvocationHandler.java:190)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invoke(RetryInvocationHandler.java:103)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolTranslatorPB.addBlock(ClientNamenodeProtocolTranslatorPB.java:361)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.locateFollowingBlock(DFSOutputStream.java:1439)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.nextBlockOutputStream(DFSOutputStream.java:1261)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.run(DFSOutputStream.java:525)\
+copyFromLocal: File /user/hduser/input/hadoop/mapred-site.xml.template._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+14/05/29 09:57:06 WARN hdfs.DFSClient: DataStreamer Exception\
+org.apache.hadoop.ipc.RemoteException(java.io.IOException): File /user/hduser/input/hadoop/slaves._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+	at org.apache.hadoop.hdfs.server.blockmanagement.BlockManager.chooseTarget(BlockManager.java:1430)\
+	at org.apache.hadoop.hdfs.server.namenode.FSNamesystem.getAdditionalBlock(FSNamesystem.java:2684)\
+	at org.apache.hadoop.hdfs.server.namenode.NameNodeRpcServer.addBlock(NameNodeRpcServer.java:584)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolServerSideTranslatorPB.addBlock(ClientNamenodeProtocolServerSideTranslatorPB.java:440)\
+	at org.apache.hadoop.hdfs.protocol.proto.ClientNamenodeProtocolProtos$ClientNamenodeProtocol$2.callBlockingMethod(ClientNamenodeProtocolProtos.java)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine.java:585)\
+	at org.apache.hadoop.ipc.RPC$Server.call(RPC.java:928)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2013)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2009)\
+	at java.security.AccessController.doPrivileged(Native Method)\
+	at javax.security.auth.Subject.doAs(Subject.java:422)\
+	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1548)\
+	at org.apache.hadoop.ipc.Server$Handler.run(Server.java:2007)\
+\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1410)\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1363)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Invoker.invoke(ProtobufRpcEngine.java:206)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at sun.reflect.GeneratedMethodAccessor4.invoke(Unknown Source)\
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\
+	at java.lang.reflect.Method.invoke(Method.java:483)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invokeMethod(RetryInvocationHandler.java:190)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invoke(RetryInvocationHandler.java:103)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolTranslatorPB.addBlock(ClientNamenodeProtocolTranslatorPB.java:361)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.locateFollowingBlock(DFSOutputStream.java:1439)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.nextBlockOutputStream(DFSOutputStream.java:1261)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.run(DFSOutputStream.java:525)\
+copyFromLocal: File /user/hduser/input/hadoop/slaves._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+14/05/29 09:57:06 WARN hdfs.DFSClient: DataStreamer Exception\
+org.apache.hadoop.ipc.RemoteException(java.io.IOException): File /user/hduser/input/hadoop/ssl-client.xml.example._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+	at org.apache.hadoop.hdfs.server.blockmanagement.BlockManager.chooseTarget(BlockManager.java:1430)\
+	at org.apache.hadoop.hdfs.server.namenode.FSNamesystem.getAdditionalBlock(FSNamesystem.java:2684)\
+	at org.apache.hadoop.hdfs.server.namenode.NameNodeRpcServer.addBlock(NameNodeRpcServer.java:584)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolServerSideTranslatorPB.addBlock(ClientNamenodeProtocolServerSideTranslatorPB.java:440)\
+	at org.apache.hadoop.hdfs.protocol.proto.ClientNamenodeProtocolProtos$ClientNamenodeProtocol$2.callBlockingMethod(ClientNamenodeProtocolProtos.java)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine.java:585)\
+	at org.apache.hadoop.ipc.RPC$Server.call(RPC.java:928)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2013)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2009)\
+	at java.security.AccessController.doPrivileged(Native Method)\
+	at javax.security.auth.Subject.doAs(Subject.java:422)\
+	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1548)\
+	at org.apache.hadoop.ipc.Server$Handler.run(Server.java:2007)\
+\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1410)\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1363)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Invoker.invoke(ProtobufRpcEngine.java:206)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at sun.reflect.GeneratedMethodAccessor4.invoke(Unknown Source)\
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\
+	at java.lang.reflect.Method.invoke(Method.java:483)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invokeMethod(RetryInvocationHandler.java:190)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invoke(RetryInvocationHandler.java:103)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolTranslatorPB.addBlock(ClientNamenodeProtocolTranslatorPB.java:361)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.locateFollowingBlock(DFSOutputStream.java:1439)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.nextBlockOutputStream(DFSOutputStream.java:1261)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.run(DFSOutputStream.java:525)\
+copyFromLocal: File /user/hduser/input/hadoop/ssl-client.xml.example._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+14/05/29 09:57:06 WARN hdfs.DFSClient: DataStreamer Exception\
+org.apache.hadoop.ipc.RemoteException(java.io.IOException): File /user/hduser/input/hadoop/ssl-server.xml.example._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+	at org.apache.hadoop.hdfs.server.blockmanagement.BlockManager.chooseTarget(BlockManager.java:1430)\
+	at org.apache.hadoop.hdfs.server.namenode.FSNamesystem.getAdditionalBlock(FSNamesystem.java:2684)\
+	at org.apache.hadoop.hdfs.server.namenode.NameNodeRpcServer.addBlock(NameNodeRpcServer.java:584)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolServerSideTranslatorPB.addBlock(ClientNamenodeProtocolServerSideTranslatorPB.java:440)\
+	at org.apache.hadoop.hdfs.protocol.proto.ClientNamenodeProtocolProtos$ClientNamenodeProtocol$2.callBlockingMethod(ClientNamenodeProtocolProtos.java)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine.java:585)\
+	at org.apache.hadoop.ipc.RPC$Server.call(RPC.java:928)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2013)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2009)\
+	at java.security.AccessController.doPrivileged(Native Method)\
+	at javax.security.auth.Subject.doAs(Subject.java:422)\
+	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1548)\
+	at org.apache.hadoop.ipc.Server$Handler.run(Server.java:2007)\
+\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1410)\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1363)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Invoker.invoke(ProtobufRpcEngine.java:206)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at sun.reflect.GeneratedMethodAccessor4.invoke(Unknown Source)\
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\
+	at java.lang.reflect.Method.invoke(Method.java:483)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invokeMethod(RetryInvocationHandler.java:190)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invoke(RetryInvocationHandler.java:103)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolTranslatorPB.addBlock(ClientNamenodeProtocolTranslatorPB.java:361)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.locateFollowingBlock(DFSOutputStream.java:1439)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.nextBlockOutputStream(DFSOutputStream.java:1261)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.run(DFSOutputStream.java:525)\
+copyFromLocal: File /user/hduser/input/hadoop/ssl-server.xml.example._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+14/05/29 09:57:07 WARN hdfs.DFSClient: DataStreamer Exception\
+org.apache.hadoop.ipc.RemoteException(java.io.IOException): File /user/hduser/input/hadoop/yarn-env.cmd._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+	at org.apache.hadoop.hdfs.server.blockmanagement.BlockManager.chooseTarget(BlockManager.java:1430)\
+	at org.apache.hadoop.hdfs.server.namenode.FSNamesystem.getAdditionalBlock(FSNamesystem.java:2684)\
+	at org.apache.hadoop.hdfs.server.namenode.NameNodeRpcServer.addBlock(NameNodeRpcServer.java:584)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolServerSideTranslatorPB.addBlock(ClientNamenodeProtocolServerSideTranslatorPB.java:440)\
+	at org.apache.hadoop.hdfs.protocol.proto.ClientNamenodeProtocolProtos$ClientNamenodeProtocol$2.callBlockingMethod(ClientNamenodeProtocolProtos.java)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine.java:585)\
+	at org.apache.hadoop.ipc.RPC$Server.call(RPC.java:928)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2013)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2009)\
+	at java.security.AccessController.doPrivileged(Native Method)\
+	at javax.security.auth.Subject.doAs(Subject.java:422)\
+	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1548)\
+	at org.apache.hadoop.ipc.Server$Handler.run(Server.java:2007)\
+\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1410)\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1363)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Invoker.invoke(ProtobufRpcEngine.java:206)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at sun.reflect.GeneratedMethodAccessor4.invoke(Unknown Source)\
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\
+	at java.lang.reflect.Method.invoke(Method.java:483)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invokeMethod(RetryInvocationHandler.java:190)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invoke(RetryInvocationHandler.java:103)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolTranslatorPB.addBlock(ClientNamenodeProtocolTranslatorPB.java:361)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.locateFollowingBlock(DFSOutputStream.java:1439)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.nextBlockOutputStream(DFSOutputStream.java:1261)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.run(DFSOutputStream.java:525)\
+copyFromLocal: File /user/hduser/input/hadoop/yarn-env.cmd._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+14/05/29 09:57:07 WARN hdfs.DFSClient: DataStreamer Exception\
+org.apache.hadoop.ipc.RemoteException(java.io.IOException): File /user/hduser/input/hadoop/yarn-env.sh._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+	at org.apache.hadoop.hdfs.server.blockmanagement.BlockManager.chooseTarget(BlockManager.java:1430)\
+	at org.apache.hadoop.hdfs.server.namenode.FSNamesystem.getAdditionalBlock(FSNamesystem.java:2684)\
+	at org.apache.hadoop.hdfs.server.namenode.NameNodeRpcServer.addBlock(NameNodeRpcServer.java:584)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolServerSideTranslatorPB.addBlock(ClientNamenodeProtocolServerSideTranslatorPB.java:440)\
+	at org.apache.hadoop.hdfs.protocol.proto.ClientNamenodeProtocolProtos$ClientNamenodeProtocol$2.callBlockingMethod(ClientNamenodeProtocolProtos.java)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine.java:585)\
+	at org.apache.hadoop.ipc.RPC$Server.call(RPC.java:928)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2013)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2009)\
+	at java.security.AccessController.doPrivileged(Native Method)\
+	at javax.security.auth.Subject.doAs(Subject.java:422)\
+	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1548)\
+	at org.apache.hadoop.ipc.Server$Handler.run(Server.java:2007)\
+\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1410)\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1363)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Invoker.invoke(ProtobufRpcEngine.java:206)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at sun.reflect.GeneratedMethodAccessor4.invoke(Unknown Source)\
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\
+	at java.lang.reflect.Method.invoke(Method.java:483)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invokeMethod(RetryInvocationHandler.java:190)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invoke(RetryInvocationHandler.java:103)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolTranslatorPB.addBlock(ClientNamenodeProtocolTranslatorPB.java:361)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.locateFollowingBlock(DFSOutputStream.java:1439)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.nextBlockOutputStream(DFSOutputStream.java:1261)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.run(DFSOutputStream.java:525)\
+copyFromLocal: File /user/hduser/input/hadoop/yarn-env.sh._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+14/05/29 09:57:07 WARN hdfs.DFSClient: DataStreamer Exception\
+org.apache.hadoop.ipc.RemoteException(java.io.IOException): File /user/hduser/input/hadoop/yarn-site.xml._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+	at org.apache.hadoop.hdfs.server.blockmanagement.BlockManager.chooseTarget(BlockManager.java:1430)\
+	at org.apache.hadoop.hdfs.server.namenode.FSNamesystem.getAdditionalBlock(FSNamesystem.java:2684)\
+	at org.apache.hadoop.hdfs.server.namenode.NameNodeRpcServer.addBlock(NameNodeRpcServer.java:584)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolServerSideTranslatorPB.addBlock(ClientNamenodeProtocolServerSideTranslatorPB.java:440)\
+	at org.apache.hadoop.hdfs.protocol.proto.ClientNamenodeProtocolProtos$ClientNamenodeProtocol$2.callBlockingMethod(ClientNamenodeProtocolProtos.java)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine.java:585)\
+	at org.apache.hadoop.ipc.RPC$Server.call(RPC.java:928)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2013)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2009)\
+	at java.security.AccessController.doPrivileged(Native Method)\
+	at javax.security.auth.Subject.doAs(Subject.java:422)\
+	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1548)\
+	at org.apache.hadoop.ipc.Server$Handler.run(Server.java:2007)\
+\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1410)\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1363)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Invoker.invoke(ProtobufRpcEngine.java:206)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at sun.reflect.GeneratedMethodAccessor4.invoke(Unknown Source)\
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\
+	at java.lang.reflect.Method.invoke(Method.java:483)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invokeMethod(RetryInvocationHandler.java:190)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invoke(RetryInvocationHandler.java:103)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolTranslatorPB.addBlock(ClientNamenodeProtocolTranslatorPB.java:361)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.locateFollowingBlock(DFSOutputStream.java:1439)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.nextBlockOutputStream(DFSOutputStream.java:1261)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.run(DFSOutputStream.java:525)\
+copyFromLocal: File /user/hduser/input/hadoop/yarn-site.xml._COPYING_ could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+hduser@csevm:~$ hdfs dfs -copyFromLocal $HADOOP_HOME/share/hadoop/mapreduce/hadoop-mapreduce-examples-2.4.0.jar grep /user/hduser/input/hadoop /user/hduser/output '<[a-z.]+>'\
+14/05/29 09:58:26 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+copyFromLocal: `<[a-z.]+>': No such file or directory\
+hduser@csevm:~$ hadoop jar $HADOOP_HOME/share/hadoop/mapreduce/hadoop-mapreduce-examples-2.4.0.jar grep /user/hduser/input/hadoop /user/hduser/output '<[a-z.]+>'\
+14/05/29 09:59:12 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+14/05/29 09:59:12 INFO client.RMProxy: Connecting to ResourceManager at /0.0.0.0:8032\
+14/05/29 09:59:13 WARN mapreduce.JobSubmitter: No job jar file set.  User classes may not be found. See Job or Job#setJar(String).\
+14/05/29 09:59:13 INFO input.FileInputFormat: Total input paths to process : 0\
+14/05/29 09:59:14 WARN hdfs.DFSClient: DataStreamer Exception\
+org.apache.hadoop.ipc.RemoteException(java.io.IOException): File /tmp/hadoop-yarn/staging/hduser/.staging/job_1401375206601_0001/job.split could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+	at org.apache.hadoop.hdfs.server.blockmanagement.BlockManager.chooseTarget(BlockManager.java:1430)\
+	at org.apache.hadoop.hdfs.server.namenode.FSNamesystem.getAdditionalBlock(FSNamesystem.java:2684)\
+	at org.apache.hadoop.hdfs.server.namenode.NameNodeRpcServer.addBlock(NameNodeRpcServer.java:584)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolServerSideTranslatorPB.addBlock(ClientNamenodeProtocolServerSideTranslatorPB.java:440)\
+	at org.apache.hadoop.hdfs.protocol.proto.ClientNamenodeProtocolProtos$ClientNamenodeProtocol$2.callBlockingMethod(ClientNamenodeProtocolProtos.java)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine.java:585)\
+	at org.apache.hadoop.ipc.RPC$Server.call(RPC.java:928)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2013)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2009)\
+	at java.security.AccessController.doPrivileged(Native Method)\
+	at javax.security.auth.Subject.doAs(Subject.java:422)\
+	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1548)\
+	at org.apache.hadoop.ipc.Server$Handler.run(Server.java:2007)\
+\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1410)\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1363)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Invoker.invoke(ProtobufRpcEngine.java:206)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)\
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\
+	at java.lang.reflect.Method.invoke(Method.java:483)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invokeMethod(RetryInvocationHandler.java:190)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invoke(RetryInvocationHandler.java:103)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolTranslatorPB.addBlock(ClientNamenodeProtocolTranslatorPB.java:361)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.locateFollowingBlock(DFSOutputStream.java:1439)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.nextBlockOutputStream(DFSOutputStream.java:1261)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.run(DFSOutputStream.java:525)\
+14/05/29 09:59:14 INFO mapreduce.JobSubmitter: Cleaning up the staging area /tmp/hadoop-yarn/staging/hduser/.staging/job_1401375206601_0001\
+org.apache.hadoop.ipc.RemoteException(java.io.IOException): File /tmp/hadoop-yarn/staging/hduser/.staging/job_1401375206601_0001/job.split could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+	at org.apache.hadoop.hdfs.server.blockmanagement.BlockManager.chooseTarget(BlockManager.java:1430)\
+	at org.apache.hadoop.hdfs.server.namenode.FSNamesystem.getAdditionalBlock(FSNamesystem.java:2684)\
+	at org.apache.hadoop.hdfs.server.namenode.NameNodeRpcServer.addBlock(NameNodeRpcServer.java:584)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolServerSideTranslatorPB.addBlock(ClientNamenodeProtocolServerSideTranslatorPB.java:440)\
+	at org.apache.hadoop.hdfs.protocol.proto.ClientNamenodeProtocolProtos$ClientNamenodeProtocol$2.callBlockingMethod(ClientNamenodeProtocolProtos.java)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine.java:585)\
+	at org.apache.hadoop.ipc.RPC$Server.call(RPC.java:928)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2013)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2009)\
+	at java.security.AccessController.doPrivileged(Native Method)\
+	at javax.security.auth.Subject.doAs(Subject.java:422)\
+	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1548)\
+	at org.apache.hadoop.ipc.Server$Handler.run(Server.java:2007)\
+\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1410)\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1363)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Invoker.invoke(ProtobufRpcEngine.java:206)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)\
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\
+	at java.lang.reflect.Method.invoke(Method.java:483)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invokeMethod(RetryInvocationHandler.java:190)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invoke(RetryInvocationHandler.java:103)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolTranslatorPB.addBlock(ClientNamenodeProtocolTranslatorPB.java:361)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.locateFollowingBlock(DFSOutputStream.java:1439)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.nextBlockOutputStream(DFSOutputStream.java:1261)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.run(DFSOutputStream.java:525)\
+14/05/29 09:59:14 ERROR hdfs.DFSClient: Failed to close file /tmp/hadoop-yarn/staging/hduser/.staging/job_1401375206601_0001/job.split\
+org.apache.hadoop.ipc.RemoteException(java.io.IOException): File /tmp/hadoop-yarn/staging/hduser/.staging/job_1401375206601_0001/job.split could only be replicated to 0 nodes instead of minReplication (=1).  There are 0 datanode(s) running and no node(s) are excluded in this operation.\
+	at org.apache.hadoop.hdfs.server.blockmanagement.BlockManager.chooseTarget(BlockManager.java:1430)\
+	at org.apache.hadoop.hdfs.server.namenode.FSNamesystem.getAdditionalBlock(FSNamesystem.java:2684)\
+	at org.apache.hadoop.hdfs.server.namenode.NameNodeRpcServer.addBlock(NameNodeRpcServer.java:584)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolServerSideTranslatorPB.addBlock(ClientNamenodeProtocolServerSideTranslatorPB.java:440)\
+	at org.apache.hadoop.hdfs.protocol.proto.ClientNamenodeProtocolProtos$ClientNamenodeProtocol$2.callBlockingMethod(ClientNamenodeProtocolProtos.java)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine.java:585)\
+	at org.apache.hadoop.ipc.RPC$Server.call(RPC.java:928)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2013)\
+	at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2009)\
+	at java.security.AccessController.doPrivileged(Native Method)\
+	at javax.security.auth.Subject.doAs(Subject.java:422)\
+	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1548)\
+	at org.apache.hadoop.ipc.Server$Handler.run(Server.java:2007)\
+\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1410)\
+	at org.apache.hadoop.ipc.Client.call(Client.java:1363)\
+	at org.apache.hadoop.ipc.ProtobufRpcEngine$Invoker.invoke(ProtobufRpcEngine.java:206)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)\
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\
+	at java.lang.reflect.Method.invoke(Method.java:483)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invokeMethod(RetryInvocationHandler.java:190)\
+	at org.apache.hadoop.io.retry.RetryInvocationHandler.invoke(RetryInvocationHandler.java:103)\
+	at com.sun.proxy.$Proxy9.addBlock(Unknown Source)\
+	at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolTranslatorPB.addBlock(ClientNamenodeProtocolTranslatorPB.java:361)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.locateFollowingBlock(DFSOutputStream.java:1439)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.nextBlockOutputStream(DFSOutputStream.java:1261)\
+	at org.apache.hadoop.hdfs.DFSOutputStream$DataStreamer.run(DFSOutputStream.java:525)\
+hduser@csevm:~$ hdfs dfs -get output output\
+14/05/29 09:59:32 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+get: `output': No such file or directory\
+hduser@csevm:~$ cat output/*\
+cat: output/*: No such file or directory\
+hduser@csevm:~$ hdfs dfs -ls\
+14/05/29 10:00:42 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+Found 1 items\
+drwxr-xr-x   - hduser supergroup          0 2014-05-29 09:57 input\
+hduser@csevm:~$ hdfs dfs -mkdir output\
+14/05/29 10:01:00 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+hduser@csevm:~$ hdfs dfs -ls\
+14/05/29 10:01:05 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+Found 2 items\
+drwxr-xr-x   - hduser supergroup          0 2014-05-29 09:57 input\
+drwxr-xr-x   - hduser supergroup          0 2014-05-29 10:01 output\
+hduser@csevm:~$ hdfs dfs -get output output\
+14/05/29 10:01:13 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+hduser@csevm:~$ cat output/*\
+cat: output/*: No such file or directory\
+hduser@csevm:~$ hdfs dfs -cat output/*\
+14/05/29 10:02:03 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+cat: `output/*': No such file or directory\
+hduser@csevm:~$ pwd\
+/home/hduser\
+hduser@csevm:~$ mkdir output\
+mkdir: cannot create directory \'91output\'92: File exists\
+hduser@csevm:~$ ls\
+Code  input  output  pmu  yahoo\
+hduser@csevm:~$ hdfs dfs -get output output\
+14/05/29 10:04:59 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+hduser@csevm:~$ cat output/*\
+cat: output/output: Is a directory\
+hduser@csevm:~$ hdfs dfs -cat output/*\
+14/05/29 10:05:19 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+cat: `output/output': No such file or directory\
+hduser@csevm:~$ stop-dfs.sh\
+14/05/29 10:09:19 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+Stopping namenodes on [localhost]\
+localhost: stopping namenode\
+localhost: no datanode to stop\
+Stopping secondary namenodes [0.0.0.0]\
+0.0.0.0: stopping secondarynamenode\
+14/05/29 10:09:34 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\
+hduser@csevm:~$ \
+\
+\
+\
+}

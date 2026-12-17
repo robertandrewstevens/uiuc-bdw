@@ -1,0 +1,398 @@
+<style>
+
+
+  @font-face {
+    font-family: "Computer Modern";
+    src: url('cmunss.otf');
+  }
+  /*
+  @font-face {
+    font-family: "Computer Modern";
+    src: url('http://mirrors.ctan.org/fonts/cm-unicode/fonts/otf/cmunsx.otf');
+    font-weight: bold;
+  }
+  @font-face {
+    font-family: "Computer Modern";
+    src: url('http://mirrors.ctan.org/fonts/cm-unicode/fonts/otf/cmunsi.otf');
+    font-style: italic, oblique;
+  }
+  @font-face {
+    font-family: "Computer Modern";
+    src: url('http://mirrors.ctan.org/fonts/cm-unicode/fonts/otf/cmunbxo.otf');
+    font-weight: bold;
+    font-style: italic, oblique;
+  }
+*/
+
+body {
+    background-color: #1C1C1C !important;
+    color: #BBB !important;
+}
+
+.breadcrumb > li {
+    text-shadow: 0px 0px 0px #FFF!important;
+    color: #BBB !important;
+}
+
+.btn {
+
+    color: #BBB !important;
+    text-shadow: 0px 0px 0px rgba(255, 255, 255, 0.75) !important;
+    background-color: rgb(26,26,26) !important;
+    background-image: linear-gradient(to bottom, #242424, #101010) !important;
+}
+
+* {
+    border-color: rgb(36,36,36) !important;
+}
+
+.nav-tabs > .active > a, .nav-tabs > .active > a:hover, .nav-tabs > .active > a:focus {
+    color: #BBB !important;
+    background-color: #060606 !important;
+}
+
+.nav > li > a:hover, .nav > li > a:focus {
+    background-color: #060606 !important;
+}
+
+div.input_prompt {
+    color: #08C !important;
+    border-top: 1px solid transparent !important;
+}
+.navbar-inner {
+    background-color: #242424 !important;
+    background-image: linear-gradient(to bottom, #242424, #101010) !important;
+}
+.navbar .nav > li > a {
+color: #BBB !important;
+text-shadow: 0px 0px 0px #FFF !important;
+}
+
+div.output_area pre {
+color: #98FB98 !important;
+font-size: 140%;
+font-family: "Computer Modern",sans-serif;
+background-color: #000000;
+border: 4px solid #00FFFF;
+border-color: #00FFFF;
+}
+
+select {
+background-color: #101010 !important;
+}
+
+select, textarea, input[type="text"], input[type="password"], input[type="datetime"], input[type="datetime-local"], input[type="date"], input[type="month"], input[type="time"], input[type="week"], input[type="number"], input[type="email"], input[type="url"], input[type="search"], input[type="tel"], input[type="color"], .uneditable-input {
+color: #BBB !important;
+}
+
+.dropdown-menu {
+background-color: #101010 !important;
+}
+
+.dropdown-menu > li > a {
+color: #BBB !important;
+}
+
+.dropdown-menu .divider {
+background-color: #BBB !important;
+}
+
+.navbar .nav li.dropdown.open > .dropdown-toggle, .navbar .nav li.dropdown.active > .dropdown-toggle, .navbar .nav li.dropdown.open.active > .dropdown-toggle {
+background-color: #060606 !important;
+}
+
+.cm-s-ipython span.cm-variable {
+color: #DDD !important;
+}
+
+.cm-s-ipython span.cm-keyword {
+}
+.CodeMirror {
+color: #DDD !important;
+}
+
+div.out_prompt_overlay:hover {
+background: none repeat scroll 0% 0% rgba(6,6,6, 0.5) !important;
+}
+
+.completions {
+    box-shadow: none !important;
+}
+.CodeMirror div.CodeMirror-cursor {
+border-left: 1px solid #AAA !important;
+}
+
+.ipython_tooltip {
+    background-color: #101010 !important;
+    box-shadow: none !important;
+}
+
+.ipython_tooltip .tooltiptext pre {
+
+background-color: #101010 !important;
+
+color: #BBB !important;
+
+}
+
+.pretooltiparrow:before {
+
+background-color: #101010 !important;
+
+}
+
+div.input_area {
+
+background: none repeat scroll 0% 0% #333333 !important;
+font-size: 125%;
+
+}
+
+.CodeMirror-selected {
+
+background: none repeat scroll 0% 0% #101010 !important;
+
+}
+
+.cm-s-ipython span.cm-keyword {
+
+color: #f0e68c !important;
+
+}
+
+.cm-s-ipython span.cm-string {
+
+color: #ffa0a0 !important;
+
+}
+
+.cm-s-ipython span.cm-comment {
+
+color: #87ceeb !important;
+
+}
+
+.cm-s-ipython span.cm-builtin {
+
+color: #98fb98 !important;
+
+}
+
+div.CodeMirror span.CodeMirror-matchingbracket {
+
+color: #BBB !important;
+
+}
+
+.cm-s-ipython span.cm-number {
+
+color: #ffa0a0 !important;
+
+}
+
+.cm-s-ipython span.cm-operator {
+
+color: #FFA858 !important;
+
+}   
+
+.ui-state-default, .ui-widget-content .ui-state-default, .ui-widget-header .ui-state-default {
+
+background-color: #262626 !important;
+
+color: #BBB !important;
+
+}
+
+div#pager pre {
+
+color: #BBB !important;
+
+background-color: #101010 !important;
+
+}
+
+.ansired {
+color: #FF4E4E !important;
+}
+
+div.output_prompt {
+color: #FF4E4E !important;
+}
+
+.ansigreen {
+color: #f0e68c !important;
+}
+.ansiblue {
+color: #87ceeb !important;
+}
+
+.notification_widget {
+color: #BBB !important;
+background: none repeat scroll 0% 0% rgba(16, 16, 16, 0.5) !important;
+}
+
+.modal {
+background-color: #101010 !important;
+}
+
+.modal-footer {
+background-color: #101010 !important;
+box-shadow: 0px 1px 0px #101010 inset !important;
+}
+textarea, input[type="text"], input[type="password"], input[type="datetime"], input[type="datetime-local"], input[type="date"], input[type="month"], input[type="time"], input[type="week"], input[type="number"], input[type="email"], input[type="url"], input[type="search"], input[type="tel"], input[type="color"], .uneditable-input {
+background-color: #101010 !important;
+}
+
+
+.ui-icon {
+background-color: #BBB !important;
+}
+
+.MathJax span {
+border-color: #BBB !important;
+}
+
+.ansiyellow {
+color: #FF4E4E !important;
+}
+.navbar-text {
+color: #BBB !important;
+}
+
+
+.title
+{
+  color: #498AF3;
+  font-size: 250%;
+  font-weight:bold;
+  line-height: 1.2; 
+  margin: 10px 50px 10px;
+  }
+
+.subtitle
+{
+  color: #386BBC;
+  font-size: 180%;
+  font-weight:bold;
+  line-height: 1.2; 
+  margin: 20px 50px 20px;
+  }
+  
+h1 {
+    font-family: 'Open sans',verdana,arial,sans-serif;
+}
+.text_cell_render h1 {
+    font-weight: 200;
+    font-size: 40pt;
+    line-height: 100%;
+    color:#EEC900;
+    margin-bottom: 0em;
+    margin-top: 0em;
+    display: block;
+    white-space: nowrap;
+} 
+
+  h2 {
+    /*font-family: 'Open sans',verdana,arial,sans-serif;*/
+    font-family: "Computer Modern",sans-serif;
+}
+.text_cell_render h2 {
+    font-weight: 300;
+    font-size: 23pt;
+    /*font-style: italic;*/
+    line-height: 100%;
+    color:#EEC900;
+    margin-bottom: 1.5em;
+    margin-top: 0.5em;
+    display: block;
+    white-space: nowrap;
+} 
+h3 {
+    font-family: 'Open sans',verdana,arial,sans-serif;
+}
+.text_cell_render h3 {
+    font-weight: 300;
+    font-size: 18pt;
+    line-height: 100%;
+    color:#ffffff;
+    margin-bottom: 0.5em;
+    margin-top: 2em;
+    display: block;
+    white-space: nowrap;
+}
+h4 {
+    font-family: 'Open sans',verdana,arial,sans-serif;
+}
+.text_cell_render h4 {
+    font-weight: 300;
+    font-size: 16pt;
+    color:#ffffff;
+    margin-bottom: 0.5em;
+    margin-top: 0.5em;
+    display: block;
+    white-space: nowrap;
+}
+h5 {
+    font-family: 'Open sans',verdana,arial,sans-serif;
+}
+.text_cell_render h5 {
+    font-weight: 300;
+    font-style: normal;
+    color: #1d3b84;
+    font-size: 16pt;
+    margin-bottom: 0em;
+    margin-top: 1.5em;
+    display: block;
+    white-space: nowrap;
+}  
+ 
+
+div.text_cell_render{
+    font-family: 'Open sans',verdana,arial,sans-serif;
+    line-height: 135%;
+    font-size: 125%;
+    color: #ffffff;
+    width:750px;
+    margin-left:auto;
+    margin-right:auto;
+    text-align:justify;
+    text-justify:inter-word;
+    }
+    
+    
+blockquote{
+  display:block;
+  background: #555555;
+  font-family: 'Open sans',verdana,arial,sans-serif;
+  width:610px;
+  padding: 15px 15px 15px 15px;
+  text-align:right;
+  /*text-justify:inter-word;*/
+  }
+  blockquote p {
+    margin-bottom: 0;
+    line-height: 125%;
+    font-size: 100%;
+  }
+
+
+hr {
+  height: 20px;
+  /*visibility:hidden;*/
+}
+
+
+    
+
+code{
+  font-size: 78%;
+}
+.rendered_html code{
+background-color: transparent;
+}
+
+
+</style>
+
+

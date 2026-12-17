@@ -1,0 +1,27 @@
+## parameters of the stripe82 single pass objects
+## only magnitudes, ra and dec of single pass here, 
+## true type from coadd
+0 ra
+1 dec
+2 single_pass_type
+3 true_type
+4 dered_psf_u
+5 psfMagErr_u
+6 dered_psf_g
+7 psfMagErr_g
+8 dered_psf_r
+9 psfMagErr_r
+10 dered_psf_i
+11 psfMagErr_i
+12 dered_psf_z
+13 psfMagErr_z
+14 dered_mod_u
+15 modelMagErr_u
+16 dered_mod_g
+17 modelMagErr_g
+18 dered_mod_r
+19 modelMagErr_r
+20 dered_mod_i
+21 modelMagErr_i
+22 dered_mod_z
+23 modelMagErr_z

@@ -1,0 +1,290 @@
+{\rtf1\ansi\ansicpg1252\cocoartf1265\cocoasubrtf190
+{\fonttbl\f0\fnil\fcharset204 PTSans-Regular;\f1\froman\fcharset0 TimesNewRomanPSMT;}
+{\colortbl;\red255\green255\blue255;\red4\green4\blue4;\red236\green78\blue27;}
+\margl1440\margr1440\vieww10800\viewh8400\viewkind0
+\deftab720
+\pard\pardeftab720\sa200
+
+\f0\b\fs34\fsmilli17361 \cf2 Astronomy
+\b0  Big Data Example\
+\pard\pardeftab720\sa200
+
+\f1\fs27\fsmilli13889 \cf2 In order to complete these hands-on exercises, please download this {\field{\*\fldinst{HYPERLINK "https://raw.githubusercontent.com/uiuc-cse/bdda-su14/gh-pages/get_astro_data.py"}}{\fldrslt \cf3 script}} to your VM (right-click, save as).\
+\
+http://127.0.0.1:8888/tree\
+\
+http://galformod.mpa-garching.mpg.de/mxxlbrowser/#zoom\
+\
+http://www.illustris-project.org/explorer/\
+\
+http://www.illustris-project.org/\
+\
+http://www.sdss3.org/\
+\
+http://lcdm.astro.illinois.edu/\
+\
+http://lcdm.astro.illinois.edu/static/code/mlz/MLZ-1.1/doc/html/index.html\
+\
+http://127.0.0.1:8888/notebooks/star_galaxy.ipynb\
+SHIFT ENTER to run a script\
+\
+\
+cse-user@csevm:~$ python get_astro_data.py\
+python: can't open file 'get_astro_data.py': [Errno 2] No such file or directory\
+cse-user@csevm:~$ pwd\
+/home/cse-user\
+cse-user@csevm:~$ cd ..\
+cse-user@csevm:/home$ python get_astro_data.py\
+python: can't open file 'get_astro_data.py': [Errno 2] No such file or directory\
+cse-user@csevm:/home$ cd ..\
+cse-user@csevm:/$ python get_astro_data.py\
+python: can't open file 'get_astro_data.py': [Errno 2] No such file or directory\
+cse-user@csevm:/$ cd home\
+cse-user@csevm:/home$ python get_astro_data.py\
+python: can't open file 'get_astro_data.py': [Errno 2] No such file or directory\
+cse-user@csevm:/home$ ls\
+cseuser  cse-user  hduser\
+cse-user@csevm:/home$ cd media\
+-bash: cd: media: No such file or directory\
+cse-user@csevm:/home$ ls\
+cseuser  cse-user  hduser\
+cse-user@csevm:/home$ cd cse-user\
+cse-user@csevm:~$ ls\
+astro			     Desktop		HumanActivityAnalysis\
+Code			     Downloads		R\
+Data Mining with MATLAB.pdf  FlightData		ssanova\
+DataMiningWithMATLAB.zip     get_astro_data.py\
+cse-user@csevm:~$ cp get_astro_data.py astro/get_astro_data.py\
+cse-user@csevm:~$ cd astro\
+cse-user@csevm:~/astro$ dir\
+data  get_astro_data.py\
+cse-user@csevm:~/astro$ python get_astro_data.py\
+--2014-05-30 08:40:13--  http://lcdm.astro.illinois.edu/static/code/mlz/astro_bigdata.tar.gz\
+Resolving lcdm.astro.illinois.edu (lcdm.astro.illinois.edu)... 128.174.51.36\
+Connecting to lcdm.astro.illinois.edu (lcdm.astro.illinois.edu)|128.174.51.36|:80... connected.\
+HTTP request sent, awaiting response... 200 OK\
+Length: 24515515 (23M) [application/x-gzip]\
+Saving to: \'91astro_bigdata.tar.gz\'92\
+\
+100%[======================================>] 24,515,515  7.54MB/s   in 3.1s   \
+\
+2014-05-30 08:40:16 (7.54 MB/s) - \'91astro_bigdata.tar.gz\'92 saved [24515515/24515515]\
+\
+mv: \'91bigdata.css\'92 and \'91/home/cse-user/astro/./bigdata.css\'92 are the same file\
+mv: \'91Intro_astro.ipynb\'92 and \'91/home/cse-user/astro/./Intro_astro.ipynb\'92 are the same file\
+mv: \'91conclusions.ipynb\'92 and \'91/home/cse-user/astro/./conclusions.ipynb\'92 are the same file\
+mv: \'91photo_z.ipynb\'92 and \'91/home/cse-user/astro/./photo_z.ipynb\'92 are the same file\
+mv: \'91star_galaxy.ipynb\'92 and \'91/home/cse-user/astro/./star_galaxy.ipynb\'92 are the same file\
+cp: \'91Figures/2mass.gif\'92 and \'91/home/cse-user/astro/Figures/2mass.gif\'92 are the same file\
+cp: \'91Figures/LCDM-logo.png\'92 and \'91/home/cse-user/astro/Figures/LCDM-logo.png\'92 are the same file\
+cp: \'91Figures/True.png\'92 and \'91/home/cse-user/astro/Figures/True.png\'92 are the same file\
+cp: \'91Figures/fig1.jpg\'92 and \'91/home/cse-user/astro/Figures/fig1.jpg\'92 are the same file\
+cp: \'91Figures/figs\'92 and \'91/home/cse-user/astro/Figures/figs\'92 are the same file\
+cp: \'91Figures/figure_simulations_with_time.png\'92 and \'91/home/cse-user/astro/Figures/figure_simulations_with_time.png\'92 are the same file\
+cp: \'91Figures/frame_0001.png\'92 and \'91/home/cse-user/astro/Figures/frame_0001.png\'92 are the same file\
+cp: \'91Figures/frame_0002.png\'92 and \'91/home/cse-user/astro/Figures/frame_0002.png\'92 are the same file\
+cp: \'91Figures/frame_0003.png\'92 and \'91/home/cse-user/astro/Figures/frame_0003.png\'92 are the same file\
+cp: \'91Figures/frame_0004.png\'92 and \'91/home/cse-user/astro/Figures/frame_0004.png\'92 are the same file\
+cp: \'91Figures/frame_0005.png\'92 and \'91/home/cse-user/astro/Figures/frame_0005.png\'92 are the same file\
+cp: \'91Figures/frame_0006.png\'92 and \'91/home/cse-user/astro/Figures/frame_0006.png\'92 are the same file\
+cp: \'91Figures/frame_0007.png\'92 and \'91/home/cse-user/astro/Figures/frame_0007.png\'92 are the same file\
+cp: \'91Figures/frame_0008.png\'92 and \'91/home/cse-user/astro/Figures/frame_0008.png\'92 are the same file\
+cp: \'91Figures/frame_0009.png\'92 and \'91/home/cse-user/astro/Figures/frame_0009.png\'92 are the same file\
+cp: \'91Figures/frame_0010.png\'92 and \'91/home/cse-user/astro/Figures/frame_0010.png\'92 are the same file\
+cp: \'91Figures/frame_0011.png\'92 and \'91/home/cse-user/astro/Figures/frame_0011.png\'92 are the same file\
+cp: \'91Figures/frame_0012.png\'92 and \'91/home/cse-user/astro/Figures/frame_0012.png\'92 are the same file\
+cp: \'91Figures/frame_0013.png\'92 and \'91/home/cse-user/astro/Figures/frame_0013.png\'92 are the same file\
+cp: \'91Figures/frame_0014.png\'92 and \'91/home/cse-user/astro/Figures/frame_0014.png\'92 are the same file\
+cp: \'91Figures/frame_0015.png\'92 and \'91/home/cse-user/astro/Figures/frame_0015.png\'92 are the same file\
+cp: \'91Figures/frame_0016.png\'92 and \'91/home/cse-user/astro/Figures/frame_0016.png\'92 are the same file\
+cp: \'91Figures/frame_0017.png\'92 and \'91/home/cse-user/astro/Figures/frame_0017.png\'92 are the same file\
+cp: \'91Figures/frame_0018.png\'92 and \'91/home/cse-user/astro/Figures/frame_0018.png\'92 are the same file\
+cp: \'91Figures/frame_0019.png\'92 and \'91/home/cse-user/astro/Figures/frame_0019.png\'92 are the same file\
+cp: \'91Figures/frame_0020.png\'92 and \'91/home/cse-user/astro/Figures/frame_0020.png\'92 are the same file\
+cp: \'91Figures/frame_0021.png\'92 and \'91/home/cse-user/astro/Figures/frame_0021.png\'92 are the same file\
+cp: \'91Figures/frame_0022.png\'92 and \'91/home/cse-user/astro/Figures/frame_0022.png\'92 are the same file\
+cp: \'91Figures/frame_0023.png\'92 and \'91/home/cse-user/astro/Figures/frame_0023.png\'92 are the same file\
+cp: \'91Figures/frame_0024.png\'92 and \'91/home/cse-user/astro/Figures/frame_0024.png\'92 are the same file\
+cp: \'91Figures/frame_0025.png\'92 and \'91/home/cse-user/astro/Figures/frame_0025.png\'92 are the same file\
+cp: \'91Figures/frame_0026.png\'92 and \'91/home/cse-user/astro/Figures/frame_0026.png\'92 are the same file\
+cp: \'91Figures/frame_0027.png\'92 and \'91/home/cse-user/astro/Figures/frame_0027.png\'92 are the same file\
+cp: \'91Figures/frame_0028.png\'92 and \'91/home/cse-user/astro/Figures/frame_0028.png\'92 are the same file\
+cp: \'91Figures/frame_0029.png\'92 and \'91/home/cse-user/astro/Figures/frame_0029.png\'92 are the same file\
+cp: \'91Figures/frame_0030.png\'92 and \'91/home/cse-user/astro/Figures/frame_0030.png\'92 are the same file\
+cp: \'91Figures/frame_0031.png\'92 and \'91/home/cse-user/astro/Figures/frame_0031.png\'92 are the same file\
+cp: \'91Figures/frame_0032.png\'92 and \'91/home/cse-user/astro/Figures/frame_0032.png\'92 are the same file\
+cp: \'91Figures/frame_0033.png\'92 and \'91/home/cse-user/astro/Figures/frame_0033.png\'92 are the same file\
+cp: \'91Figures/frame_0034.png\'92 and \'91/home/cse-user/astro/Figures/frame_0034.png\'92 are the same file\
+cp: \'91Figures/frame_0035.png\'92 and \'91/home/cse-user/astro/Figures/frame_0035.png\'92 are the same file\
+cp: \'91Figures/frame_0036.png\'92 and \'91/home/cse-user/astro/Figures/frame_0036.png\'92 are the same file\
+cp: \'91Figures/frame_0037.png\'92 and \'91/home/cse-user/astro/Figures/frame_0037.png\'92 are the same file\
+cp: \'91Figures/illustris_poster.jpg\'92 and \'91/home/cse-user/astro/Figures/illustris_poster.jpg\'92 are the same file\
+cp: \'91Figures/importance.png\'92 and \'91/home/cse-user/astro/Figures/importance.png\'92 are the same file\
+cp: \'91Figures/integer.png\'92 and \'91/home/cse-user/astro/Figures/integer.png\'92 are the same file\
+cp: \'91Figures/logo.png\'92 and \'91/home/cse-user/astro/Figures/logo.png\'92 are the same file\
+cp: \'91Figures/peta_astro1.png\'92 and \'91/home/cse-user/astro/Figures/peta_astro1.png\'92 are the same file\
+cp: \'91Figures/peta_astro2.png\'92 and \'91/home/cse-user/astro/Figures/peta_astro2.png\'92 are the same file\
+cp: \'91Figures/sdss.jpg\'92 and \'91/home/cse-user/astro/Figures/sdss.jpg\'92 are the same file\
+cp: \'91Figures/sparse.png\'92 and \'91/home/cse-user/astro/Figures/sparse.png\'92 are the same file\
+\
+******************************\
+*   Move to the astro/ folder      \
+*   $ cd /home/cse-user/astro   \
+*   $ ipython notebook             \
+******************************\
+\
+cse-user@csevm:~/astro$ ipython notebook\
+2014-05-30 08:40:41.829 [NotebookApp] Using existing profile dir: u'/home/cse-user/.ipython/profile_default'\
+2014-05-30 08:40:41.848 [NotebookApp] Using MathJax from CDN: http://cdn.mathjax.org/mathjax/latest/MathJax.js\
+2014-05-30 08:40:41.956 [NotebookApp] Serving notebooks from local directory: /home/cse-user/astro\
+2014-05-30 08:40:41.957 [NotebookApp] 0 active kernels \
+2014-05-30 08:40:41.957 [NotebookApp] The IPython Notebook is running at: http://127.0.0.1:8888/\
+2014-05-30 08:40:41.957 [NotebookApp] Use Control-C to stop this server and shut down all kernels (twice to skip confirmation).\
+\
+(process:2303): GLib-CRITICAL **: g_slice_set_config: assertion 'sys_page_size == 0' failed\
+2014-05-30 08:42:15.072 [NotebookApp] WARNING | Notebook /Intro_astro.ipynb is not trusted\
+2014-05-30 08:42:15.525 [NotebookApp] Kernel started: 8dcf74be-f078-496e-8654-f4713b91b121\
+2014-05-30 08:42:15.530 [tornado.access] 302 GET /notebooks/Figures/figure_simulations_with_time.png (127.0.0.1) 0.63ms\
+2014-05-30 08:42:15.533 [tornado.access] 302 GET /notebooks/Figures/sdss.jpg (127.0.0.1) 2.23ms\
+2014-05-30 08:42:15.534 [tornado.access] 302 GET /notebooks/Figures/illustris_poster.jpg (127.0.0.1) 0.68ms\
+2014-05-30 08:42:15.536 [tornado.access] 302 GET /notebooks/Figures/fig1.jpg (127.0.0.1) 2.05ms\
+2014-05-30 08:42:15.541 [tornado.access] 302 GET /notebooks/Figures/2mass.gif (127.0.0.1) 4.26ms\
+2014-05-30 08:42:15.542 [tornado.access] 302 GET /notebooks/Figures/frame_0037.png (127.0.0.1) 0.55ms\
+2014-05-30 08:42:15.544 [tornado.access] 302 GET /notebooks/Figures/LCDM-logo.png (127.0.0.1) 0.36ms\
+2014-05-30 08:42:15.544 [tornado.access] 302 GET /notebooks/Figures/logo.png (127.0.0.1) 0.36ms\
+2014-05-30 08:42:15.545 [tornado.access] 302 GET /notebooks/Figures/peta_astro2.png (127.0.0.1) 0.35ms\
+2014-05-30 08:42:15.550 [tornado.access] 302 GET /notebooks/Figures/peta_astro1.png (127.0.0.1) 0.50ms\
+2014-05-30 08:42:15.550 [tornado.access] 302 GET /notebooks/Figures/frame_0036.png (127.0.0.1) 0.39ms\
+2014-05-30 08:42:15.551 [tornado.access] 302 GET /notebooks/Figures/frame_0035.png (127.0.0.1) 0.36ms\
+2014-05-30 08:42:15.552 [tornado.access] 302 GET /notebooks/Figures/frame_0034.png (127.0.0.1) 0.33ms\
+2014-05-30 08:42:15.553 [tornado.access] 302 GET /notebooks/Figures/frame_0033.png (127.0.0.1) 0.71ms\
+2014-05-30 08:42:15.558 [tornado.access] 302 GET /notebooks/Figures/frame_0032.png (127.0.0.1) 0.56ms\
+2014-05-30 08:42:15.559 [tornado.access] 302 GET /notebooks/Figures/frame_0031.png (127.0.0.1) 0.35ms\
+2014-05-30 08:42:15.559 [tornado.access] 302 GET /notebooks/Figures/frame_0030.png (127.0.0.1) 0.34ms\
+2014-05-30 08:42:15.560 [tornado.access] 302 GET /notebooks/Figures/frame_0029.png (127.0.0.1) 0.34ms\
+2014-05-30 08:42:15.561 [tornado.access] 302 GET /notebooks/Figures/frame_0028.png (127.0.0.1) 0.42ms\
+2014-05-30 08:42:16.297 [tornado.access] WARNING | 404 GET /files/Figures/figure_simulations_with_time.png (127.0.0.1) 30.37ms referer=http://127.0.0.1:8888/notebooks/Intro_astro.ipynb\
+2014-05-30 08:42:16.301 [tornado.access] WARNING | 404 GET /files/Figures/logo.png (127.0.0.1) 3.13ms referer=http://127.0.0.1:8888/notebooks/Intro_astro.ipynb\
+2014-05-30 08:42:16.302 [tornado.access] WARNING | 404 GET /files/Figures/2mass.gif (127.0.0.1) 1.36ms referer=http://127.0.0.1:8888/notebooks/Intro_astro.ipynb\
+2014-05-30 08:42:16.304 [tornado.access] WARNING | 404 GET /files/Figures/frame_0037.png (127.0.0.1) 1.63ms referer=http://127.0.0.1:8888/notebooks/Intro_astro.ipynb\
+2014-05-30 08:42:16.306 [tornado.access] WARNING | 404 GET /files/Figures/fig1.jpg (127.0.0.1) 1.26ms referer=http://127.0.0.1:8888/notebooks/Intro_astro.ipynb\
+2014-05-30 08:42:16.307 [tornado.access] WARNING | 404 GET /files/Figures/illustris_poster.jpg (127.0.0.1) 1.21ms referer=http://127.0.0.1:8888/notebooks/Intro_astro.ipynb\
+2014-05-30 08:42:16.309 [tornado.access] WARNING | 404 GET /files/Figures/LCDM-logo.png (127.0.0.1) 1.15ms referer=http://127.0.0.1:8888/notebooks/Intro_astro.ipynb\
+2014-05-30 08:42:16.311 [tornado.access] WARNING | 404 GET /files/Figures/sdss.jpg (127.0.0.1) 1.22ms referer=http://127.0.0.1:8888/notebooks/Intro_astro.ipynb\
+2014-05-30 08:42:16.315 [tornado.access] WARNING | 404 GET /files/Figures/peta_astro2.png (127.0.0.1) 3.83ms referer=http://127.0.0.1:8888/notebooks/Intro_astro.ipynb\
+2014-05-30 08:42:16.317 [tornado.access] WARNING | 404 GET /files/Figures/peta_astro1.png (127.0.0.1) 0.81ms referer=http://127.0.0.1:8888/notebooks/Intro_astro.ipynb\
+2014-05-30 08:42:16.319 [tornado.access] WARNING | 404 GET /files/Figures/frame_0036.png (127.0.0.1) 0.76ms referer=http://127.0.0.1:8888/notebooks/Intro_astro.ipynb\
+2014-05-30 08:42:16.321 [tornado.access] WARNING | 404 GET /files/Figures/frame_0035.png (127.0.0.1) 0.78ms referer=http://127.0.0.1:8888/notebooks/Intro_astro.ipynb\
+2014-05-30 08:42:16.324 [tornado.access] WARNING | 404 GET /files/Figures/frame_0034.png (127.0.0.1) 0.74ms referer=http://127.0.0.1:8888/notebooks/Intro_astro.ipynb\
+2014-05-30 08:42:16.327 [tornado.access] WARNING | 404 GET /files/Figures/frame_0033.png (127.0.0.1) 0.71ms referer=http://127.0.0.1:8888/notebooks/Intro_astro.ipynb\
+2014-05-30 08:42:16.329 [tornado.access] WARNING | 404 GET /files/Figures/frame_0032.png (127.0.0.1) 0.83ms referer=http://127.0.0.1:8888/notebooks/Intro_astro.ipynb\
+2014-05-30 08:42:16.332 [tornado.access] WARNING | 404 GET /files/Figures/frame_0031.png (127.0.0.1) 0.81ms referer=http://127.0.0.1:8888/notebooks/Intro_astro.ipynb\
+2014-05-30 08:42:16.336 [tornado.access] WARNING | 404 GET /files/Figures/frame_0030.png (127.0.0.1) 2.72ms referer=http://127.0.0.1:8888/notebooks/Intro_astro.ipynb\
+2014-05-30 08:42:16.338 [tornado.access] WARNING | 404 GET /files/Figures/frame_0029.png (127.0.0.1) 1.71ms referer=http://127.0.0.1:8888/notebooks/Intro_astro.ipynb\
+2014-05-30 08:42:16.342 [tornado.access] WARNING | 404 GET /files/Figures/frame_0028.png (127.0.0.1) 0.81ms referer=http://127.0.0.1:8888/notebooks/Intro_astro.ipynb\
+2014-05-30 08:50:15.475 [NotebookApp] Saving notebook at /Intro_astro.ipynb\
+2014-05-30 08:50:30.553 [NotebookApp] WARNING | Notebook /star_galaxy.ipynb is not trusted\
+2014-05-30 08:50:31.946 [NotebookApp] Kernel started: 43607dff-38ef-41ef-a4e3-6a378e49af8f\
+2014-05-30 08:50:32.111 [tornado.access] 302 GET /notebooks/Figures/frame_0025.png (127.0.0.1) 0.56ms\
+2014-05-30 08:50:32.111 [tornado.access] 302 GET /notebooks/Figures/frame_0026.png (127.0.0.1) 0.26ms\
+2014-05-30 08:50:32.138 [tornado.access] 302 GET /notebooks/Figures/frame_0019.png (127.0.0.1) 0.40ms\
+2014-05-30 08:50:32.139 [tornado.access] 302 GET /notebooks/Figures/frame_0018.png (127.0.0.1) 0.27ms\
+2014-05-30 08:50:32.139 [tornado.access] 302 GET /notebooks/Figures/frame_0017.png (127.0.0.1) 0.25ms\
+2014-05-30 08:50:32.140 [tornado.access] 302 GET /notebooks/Figures/frame_0020.png (127.0.0.1) 0.24ms\
+2014-05-30 08:50:33.167 [tornado.access] WARNING | 404 GET /files/Figures/frame_0026.png (127.0.0.1) 1.15ms referer=http://127.0.0.1:8888/notebooks/star_galaxy.ipynb\
+2014-05-30 08:50:33.168 [tornado.access] WARNING | 404 GET /files/Figures/frame_0025.png (127.0.0.1) 0.79ms referer=http://127.0.0.1:8888/notebooks/star_galaxy.ipynb\
+2014-05-30 08:50:33.170 [tornado.access] WARNING | 404 GET /files/Figures/frame_0020.png (127.0.0.1) 0.88ms referer=http://127.0.0.1:8888/notebooks/star_galaxy.ipynb\
+2014-05-30 08:50:33.172 [tornado.access] WARNING | 404 GET /files/Figures/frame_0018.png (127.0.0.1) 0.70ms referer=http://127.0.0.1:8888/notebooks/star_galaxy.ipynb\
+2014-05-30 08:50:33.178 [tornado.access] WARNING | 404 GET /files/Figures/frame_0017.png (127.0.0.1) 0.72ms referer=http://127.0.0.1:8888/notebooks/star_galaxy.ipynb\
+2014-05-30 08:50:33.179 [tornado.access] WARNING | 404 GET /files/Figures/frame_0019.png (127.0.0.1) 1.07ms referer=http://127.0.0.1:8888/notebooks/star_galaxy.ipynb\
+2014-05-30 08:52:14.943 [NotebookApp] WARNING | Notebook /star_galaxy.ipynb is not trusted\
+2014-05-30 08:52:16.395 [tornado.access] 302 GET /notebooks/Figures/frame_0026.png (127.0.0.1) 0.43ms\
+2014-05-30 08:52:16.396 [tornado.access] 302 GET /notebooks/Figures/frame_0025.png (127.0.0.1) 0.27ms\
+2014-05-30 08:52:16.412 [tornado.access] 302 GET /notebooks/Figures/frame_0020.png (127.0.0.1) 0.92ms\
+2014-05-30 08:52:16.413 [tornado.access] 302 GET /notebooks/Figures/frame_0019.png (127.0.0.1) 0.40ms\
+2014-05-30 08:52:16.415 [tornado.access] 302 GET /notebooks/Figures/frame_0018.png (127.0.0.1) 0.34ms\
+2014-05-30 08:52:16.417 [tornado.access] 302 GET /notebooks/Figures/frame_0017.png (127.0.0.1) 0.32ms\
+2014-05-30 08:52:17.149 [tornado.access] WARNING | 404 GET /files/Figures/frame_0026.png (127.0.0.1) 1.38ms referer=http://127.0.0.1:8888/notebooks/star_galaxy.ipynb\
+2014-05-30 08:52:17.152 [tornado.access] WARNING | 404 GET /files/Figures/frame_0025.png (127.0.0.1) 0.99ms referer=http://127.0.0.1:8888/notebooks/star_galaxy.ipynb\
+2014-05-30 08:52:17.154 [tornado.access] WARNING | 404 GET /files/Figures/frame_0019.png (127.0.0.1) 0.74ms referer=http://127.0.0.1:8888/notebooks/star_galaxy.ipynb\
+2014-05-30 08:52:17.155 [tornado.access] WARNING | 404 GET /files/Figures/frame_0018.png (127.0.0.1) 0.69ms referer=http://127.0.0.1:8888/notebooks/star_galaxy.ipynb\
+2014-05-30 08:52:17.157 [tornado.access] WARNING | 404 GET /files/Figures/frame_0020.png (127.0.0.1) 0.78ms referer=http://127.0.0.1:8888/notebooks/star_galaxy.ipynb\
+2014-05-30 08:52:17.161 [tornado.access] WARNING | 404 GET /files/Figures/frame_0017.png (127.0.0.1) 0.88ms referer=http://127.0.0.1:8888/notebooks/star_galaxy.ipynb\
+2014-05-30 08:52:47.302 [tornado.access] 302 GET /notebooks/Figures/frame_0037.png (127.0.0.1) 0.50ms\
+2014-05-30 08:52:47.304 [tornado.access] 302 GET /notebooks/Figures/fig1.jpg (127.0.0.1) 0.50ms\
+2014-05-30 08:52:47.306 [tornado.access] 302 GET /notebooks/Figures/illustris_poster.jpg (127.0.0.1) 0.30ms\
+2014-05-30 08:52:47.306 [tornado.access] 302 GET /notebooks/Figures/figure_simulations_with_time.png (127.0.0.1) 0.23ms\
+2014-05-30 08:52:47.307 [tornado.access] 302 GET /notebooks/Figures/sdss.jpg (127.0.0.1) 0.28ms\
+2014-05-30 08:52:47.335 [tornado.access] 302 GET /notebooks/Figures/2mass.gif (127.0.0.1) 0.42ms\
+2014-05-30 08:52:47.336 [tornado.access] 302 GET /notebooks/Figures/LCDM-logo.png (127.0.0.1) 0.25ms\
+2014-05-30 08:52:47.337 [tornado.access] 302 GET /notebooks/Figures/logo.png (127.0.0.1) 0.38ms\
+2014-05-30 08:52:47.338 [tornado.access] 302 GET /notebooks/Figures/peta_astro2.png (127.0.0.1) 0.25ms\
+2014-05-30 08:52:47.339 [tornado.access] 302 GET /notebooks/Figures/peta_astro1.png (127.0.0.1) 0.25ms\
+2014-05-30 08:52:47.339 [tornado.access] 302 GET /notebooks/Figures/frame_0036.png (127.0.0.1) 0.25ms\
+2014-05-30 08:52:47.341 [tornado.access] 302 GET /notebooks/Figures/frame_0034.png (127.0.0.1) 0.27ms\
+2014-05-30 08:52:47.341 [tornado.access] 302 GET /notebooks/Figures/frame_0035.png (127.0.0.1) 0.25ms\
+2014-05-30 08:52:47.343 [tornado.access] 302 GET /notebooks/Figures/frame_0033.png (127.0.0.1) 0.30ms\
+2014-05-30 08:52:47.344 [tornado.access] 302 GET /notebooks/Figures/frame_0032.png (127.0.0.1) 0.30ms\
+2014-05-30 08:52:47.345 [tornado.access] 302 GET /notebooks/Figures/frame_0031.png (127.0.0.1) 0.25ms\
+2014-05-30 08:52:47.346 [tornado.access] 302 GET /notebooks/Figures/frame_0028.png (127.0.0.1) 0.25ms\
+2014-05-30 08:52:47.346 [tornado.access] 302 GET /notebooks/Figures/frame_0029.png (127.0.0.1) 0.26ms\
+2014-05-30 08:52:47.347 [tornado.access] 302 GET /notebooks/Figures/frame_0030.png (127.0.0.1) 0.24ms\
+2014-05-30 08:52:47.736 [tornado.access] WARNING | 404 GET /files/Figures/frame_0037.png (127.0.0.1) 1.66ms referer=http://127.0.0.1:8888/notebooks/Intro_astro.ipynb\
+2014-05-30 08:52:47.738 [tornado.access] WARNING | 404 GET /files/Figures/fig1.jpg (127.0.0.1) 0.86ms referer=http://127.0.0.1:8888/notebooks/Intro_astro.ipynb\
+2014-05-30 08:52:47.740 [tornado.access] WARNING | 404 GET /files/Figures/figure_simulations_with_time.png (127.0.0.1) 0.69ms referer=http://127.0.0.1:8888/notebooks/Intro_astro.ipynb\
+2014-05-30 08:52:47.741 [tornado.access] WARNING | 404 GET /files/Figures/sdss.jpg (127.0.0.1) 0.69ms referer=http://127.0.0.1:8888/notebooks/Intro_astro.ipynb\
+2014-05-30 08:52:47.743 [tornado.access] WARNING | 404 GET /files/Figures/2mass.gif (127.0.0.1) 0.70ms referer=http://127.0.0.1:8888/notebooks/Intro_astro.ipynb\
+2014-05-30 08:52:47.744 [tornado.access] WARNING | 404 GET /files/Figures/illustris_poster.jpg (127.0.0.1) 0.67ms referer=http://127.0.0.1:8888/notebooks/Intro_astro.ipynb\
+2014-05-30 08:52:47.747 [tornado.access] WARNING | 404 GET /files/Figures/peta_astro2.png (127.0.0.1) 0.68ms referer=http://127.0.0.1:8888/notebooks/Intro_astro.ipynb\
+2014-05-30 08:52:47.749 [tornado.access] WARNING | 404 GET /files/Figures/peta_astro1.png (127.0.0.1) 0.90ms referer=http://127.0.0.1:8888/notebooks/Intro_astro.ipynb\
+2014-05-30 08:52:47.759 [tornado.access] WARNING | 404 GET /files/Figures/logo.png (127.0.0.1) 1.42ms referer=http://127.0.0.1:8888/notebooks/Intro_astro.ipynb\
+2014-05-30 08:52:47.761 [tornado.access] WARNING | 404 GET /files/Figures/frame_0036.png (127.0.0.1) 1.88ms referer=http://127.0.0.1:8888/notebooks/Intro_astro.ipynb\
+2014-05-30 08:52:47.764 [tornado.access] WARNING | 404 GET /files/Figures/LCDM-logo.png (127.0.0.1) 2.78ms referer=http://127.0.0.1:8888/notebooks/Intro_astro.ipynb\
+2014-05-30 08:52:47.773 [tornado.access] WARNING | 404 GET /files/Figures/frame_0035.png (127.0.0.1) 4.90ms referer=http://127.0.0.1:8888/notebooks/Intro_astro.ipynb\
+2014-05-30 08:52:47.778 [tornado.access] WARNING | 404 GET /files/Figures/frame_0030.png (127.0.0.1) 3.86ms referer=http://127.0.0.1:8888/notebooks/Intro_astro.ipynb\
+2014-05-30 08:52:47.779 [tornado.access] WARNING | 404 GET /files/Figures/frame_0034.png (127.0.0.1) 0.84ms referer=http://127.0.0.1:8888/notebooks/Intro_astro.ipynb\
+2014-05-30 08:52:47.782 [tornado.access] WARNING | 404 GET /files/Figures/frame_0033.png (127.0.0.1) 2.09ms referer=http://127.0.0.1:8888/notebooks/Intro_astro.ipynb\
+2014-05-30 08:52:47.784 [tornado.access] WARNING | 404 GET /files/Figures/frame_0032.png (127.0.0.1) 0.72ms referer=http://127.0.0.1:8888/notebooks/Intro_astro.ipynb\
+2014-05-30 08:52:47.787 [tornado.access] WARNING | 404 GET /files/Figures/frame_0029.png (127.0.0.1) 0.79ms referer=http://127.0.0.1:8888/notebooks/Intro_astro.ipynb\
+2014-05-30 08:52:47.789 [tornado.access] WARNING | 404 GET /files/Figures/frame_0031.png (127.0.0.1) 0.71ms referer=http://127.0.0.1:8888/notebooks/Intro_astro.ipynb\
+2014-05-30 08:52:47.796 [tornado.access] WARNING | 404 GET /files/Figures/frame_0028.png (127.0.0.1) 0.94ms referer=http://127.0.0.1:8888/notebooks/Intro_astro.ipynb\
+2014-05-30 08:52:58.415 [tornado.access] WARNING | 404 GET /favicon.ico (127.0.0.1) 0.49ms referer=None\
+2014-05-30 08:58:30.271 [NotebookApp] WARNING | Notebook /star_galaxy.ipynb is not trusted\
+2014-05-30 08:58:31.707 [tornado.access] 302 GET /notebooks/Figures/frame_0026.png (127.0.0.1) 0.45ms\
+2014-05-30 08:58:31.709 [tornado.access] 302 GET /notebooks/Figures/frame_0025.png (127.0.0.1) 0.41ms\
+2014-05-30 08:58:31.726 [tornado.access] 302 GET /notebooks/Figures/frame_0020.png (127.0.0.1) 0.43ms\
+2014-05-30 08:58:31.735 [tornado.access] 302 GET /notebooks/Figures/frame_0019.png (127.0.0.1) 0.61ms\
+2014-05-30 08:58:31.738 [tornado.access] 302 GET /notebooks/Figures/frame_0018.png (127.0.0.1) 0.39ms\
+2014-05-30 08:58:31.738 [tornado.access] 302 GET /notebooks/Figures/frame_0017.png (127.0.0.1) 0.30ms\
+2014-05-30 08:58:32.471 [tornado.access] WARNING | 404 GET /files/Figures/frame_0026.png (127.0.0.1) 1.05ms referer=http://127.0.0.1:8888/notebooks/star_galaxy.ipynb\
+2014-05-30 08:58:32.474 [tornado.access] WARNING | 404 GET /files/Figures/frame_0025.png (127.0.0.1) 1.61ms referer=http://127.0.0.1:8888/notebooks/star_galaxy.ipynb\
+2014-05-30 08:58:32.477 [tornado.access] WARNING | 404 GET /files/Figures/frame_0020.png (127.0.0.1) 1.06ms referer=http://127.0.0.1:8888/notebooks/star_galaxy.ipynb\
+2014-05-30 08:58:32.481 [tornado.access] WARNING | 404 GET /files/Figures/frame_0019.png (127.0.0.1) 2.81ms referer=http://127.0.0.1:8888/notebooks/star_galaxy.ipynb\
+2014-05-30 08:58:32.485 [tornado.access] WARNING | 404 GET /files/Figures/frame_0017.png (127.0.0.1) 3.63ms referer=http://127.0.0.1:8888/notebooks/star_galaxy.ipynb\
+2014-05-30 08:58:32.488 [tornado.access] WARNING | 404 GET /files/Figures/frame_0018.png (127.0.0.1) 1.16ms referer=http://127.0.0.1:8888/notebooks/star_galaxy.ipynb\
+2014-05-30 08:58:46.877 [NotebookApp] Saving notebook at /Intro_astro.ipynb\
+2014-05-30 08:59:59.998 [NotebookApp] WARNING | Notebook /star_galaxy.ipynb is not trusted\
+2014-05-30 09:00:01.467 [tornado.access] 302 GET /notebooks/Figures/frame_0026.png (127.0.0.1) 0.43ms\
+2014-05-30 09:00:01.468 [tornado.access] 302 GET /notebooks/Figures/frame_0025.png (127.0.0.1) 0.30ms\
+2014-05-30 09:00:01.483 [tornado.access] 302 GET /notebooks/Figures/frame_0020.png (127.0.0.1) 0.39ms\
+2014-05-30 09:00:01.484 [tornado.access] 302 GET /notebooks/Figures/frame_0019.png (127.0.0.1) 0.25ms\
+2014-05-30 09:00:01.484 [tornado.access] 302 GET /notebooks/Figures/frame_0018.png (127.0.0.1) 0.25ms\
+2014-05-30 09:00:01.485 [tornado.access] 302 GET /notebooks/Figures/frame_0017.png (127.0.0.1) 0.24ms\
+2014-05-30 09:00:02.240 [tornado.access] WARNING | 404 GET /files/Figures/frame_0026.png (127.0.0.1) 0.97ms referer=http://127.0.0.1:8888/notebooks/star_galaxy.ipynb\
+2014-05-30 09:00:02.241 [tornado.access] WARNING | 404 GET /files/Figures/frame_0025.png (127.0.0.1) 0.83ms referer=http://127.0.0.1:8888/notebooks/star_galaxy.ipynb\
+2014-05-30 09:00:02.243 [tornado.access] WARNING | 404 GET /files/Figures/frame_0020.png (127.0.0.1) 0.77ms referer=http://127.0.0.1:8888/notebooks/star_galaxy.ipynb\
+2014-05-30 09:00:02.246 [tornado.access] WARNING | 404 GET /files/Figures/frame_0017.png (127.0.0.1) 1.58ms referer=http://127.0.0.1:8888/notebooks/star_galaxy.ipynb\
+2014-05-30 09:00:02.251 [tornado.access] WARNING | 404 GET /files/Figures/frame_0019.png (127.0.0.1) 0.76ms referer=http://127.0.0.1:8888/notebooks/star_galaxy.ipynb\
+2014-05-30 09:00:02.254 [tornado.access] WARNING | 404 GET /files/Figures/frame_0018.png (127.0.0.1) 1.87ms referer=http://127.0.0.1:8888/notebooks/star_galaxy.ipynb\
+2014-05-30 09:00:15.233 [tornado.access] 302 GET /notebooks/cmunss.otf (127.0.0.1) 0.42ms\
+2014-05-30 09:00:15.288 [tornado.access] WARNING | 404 GET /files/cmunss.otf (127.0.0.1) 1.98ms referer=http://127.0.0.1:8888/notebooks/star_galaxy.ipynb\
+\
+2014-05-30 09:01:28.158 [tornado.access] 302 GET /notebooks/cmunss.otf (127.0.0.1) 0.40ms\
+2014-05-30 09:01:28.197 [tornado.access] WARNING | 404 GET /files/cmunss.otf (127.0.0.1) 0.81ms referer=http://127.0.0.1:8888/notebooks/star_galaxy.ipynb\
+2014-05-30 09:02:01.423 [NotebookApp] Saving notebook at /star_galaxy.ipynb\
+\
+http://lcdm.astro.illinois.edu/static/code/mlz/astro_bigdata.tar.gz\
+\
+\
+\
+matlab files:  (User: anonymous ; Password: simulink)}

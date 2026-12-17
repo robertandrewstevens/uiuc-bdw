@@ -1,0 +1,391 @@
+
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+   <!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      --><title>Electricity Load Forecasting - Training &amp; Validating Models</title><meta name="generator" content="MATLAB 8.3"><link rel="schema.DC" href="http://purl.org/dc/elements/1.1/"><meta name="DC.date" content="2014-05-22"><meta name="DC.source" content="script2_Modeling.m"><style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,sub,sup,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; } 
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style></head><body><div class="content"><h1>Electricity Load Forecasting - Training &amp; Validating Models</h1><!--introduction--><p>This example demonstrates building and validating a short term electricity load forecasting model. It fits Linear Regression, Neural Network and Regression Tree models to the training set and compares their performance on a hold out test set.</p><!--/introduction--><h2>Contents</h2><div><ul><li><a href="#1">Import Training Set</a></li><li><a href="#2">Regression</a></li><li><a href="#3">Regression Performance</a></li><li><a href="#4">Regression 2</a></li><li><a href="#5">Parallel Computing Environment</a></li><li><a href="#6">Neural networks</a></li><li><a href="#7">Ensemble Regression Tree</a></li><li><a href="#8">Ensemble Predictor importance</a></li><li><a href="#9">Compare Models on Validation Set</a></li><li><a href="#10">Close pool</a></li></ul></div><h2>Import Training Set<a name="1"></a></h2><p>Import a dataset to train the predictive models. The predictors &amp; response for the regression problem have already been computed. For more information, refer to script1_Data.m</p><pre class="codeinput">clear
+load <span class="string">Data/trainSet</span>
+</pre><h2>Regression<a name="2"></a></h2><p>Fit and examine a simple linear model to the dataset. This model has a small number of parameters, each of which is significant and purports to have a "good" R2 metric.</p><pre class="codeinput">lm = fitlm(trainS)
+</pre><pre class="codeoutput">
+lm = 
+
+
+Linear regression model:
+    SysLoad ~ [Linear formula with 9 terms in 8 predictors]
+
+Estimated Coefficients:
+                            Estimate       SE         tStat       pValue  
+                            ________    _________    _______    __________
+
+    (Intercept)              1336.3        28.275     47.262             0
+    DryBulb                  5.8099       0.63756     9.1126    8.3748e-20
+    DewPoint                -3.8822       0.59449    -6.5303    6.6362e-11
+    Hour                      9.132       0.78853     11.581    5.7043e-31
+    Weekday                 -147.66         2.367    -62.385             0
+    IsHoliday               -504.69        27.817    -18.143    2.6845e-73
+    IsWeekend               -745.35        10.605     -70.28             0
+    PrevWeekSameHourLoad    0.25479     0.0029904     85.201             0
+    prevDaySameHourLoad     0.69259     0.0029771     232.64             0
+
+
+Number of observations: 43848, Error degrees of freedom: 43839
+Root Mean Squared Error: 953
+R-squared: 0.892,  Adjusted R-Squared 0.892
+F-statistic vs. constant model: 4.53e+04, p-value = 0
+</pre><h2>Regression Performance<a name="3"></a></h2><p>Evaluate the performance of the regression model using the mean absolute percent error metric, which is commonly used in electricity demand forecasting applications.</p><pre class="codeinput">fprintf(<span class="string">'Linear Model Training set MAPE: %0.2f%%\n'</span>, <span class="keyword">...</span>
+    mape(trainY, predict(lm, trainS))*100);
+</pre><pre class="codeoutput">Linear Model Training set MAPE: 4.62%
+</pre><h2>Regression 2<a name="4"></a></h2><p>Expand the model to include the following * Categorical variable expansion * Higher order terms * Stepwise removal of insignificant terms</p><pre class="codeinput">lm2 = stepwiselm(trainS, <span class="string">'purequadratic'</span>, <span class="string">'CategoricalVars'</span>, {<span class="string">'Hour'</span>, <span class="string">'Weekday'</span>}, <span class="keyword">...</span>
+    <span class="string">'Upper'</span>, <span class="string">'purequadratic'</span>)
+
+fprintf(<span class="string">'Adv. Linear Model Training Set MAPE: %0.2f%%\n'</span>, <span class="keyword">...</span>
+    mape(trainY, predict(lm2, trainS))*100)
+</pre><pre class="codeoutput">1. Removing IsHoliday^2, FStat = NaN, pValue = NaN
+2. Removing IsWeekend^2, FStat = NaN, pValue = NaN
+3. Removing IsWeekend, FStat = -Inf, pValue = NaN
+
+lm2 = 
+
+
+Linear regression model:
+    SysLoad ~ [Linear formula with 12 terms in 7 predictors]
+
+Estimated Coefficients:
+                               Estimate          SE         tStat 
+                              ___________    __________    _______
+
+    (Intercept)                    8535.6        121.14      70.46
+    DryBulb                       -215.74        1.8469    -116.81
+    DewPoint                       0.6109        1.1562    0.52835
+    Hour_2                         -217.4        23.532    -9.2386
+    Hour_3                        -335.91        23.762    -14.137
+    Hour_4                         -382.8        23.873    -16.035
+    Hour_5                        -314.14          23.7    -13.255
+    Hour_6                        -39.772        23.401    -1.6995
+    Hour_7                         494.86        24.034      20.59
+    Hour_8                         934.68        25.242     37.029
+    Hour_9                         1228.4        26.233     46.825
+    Hour_10                        1460.5        27.002     54.089
+    Hour_11                        1618.5        27.536     58.779
+    Hour_12                        1682.3        27.799     60.517
+    Hour_13                        1673.1        27.841     60.095
+    Hour_14                        1652.4        27.831     59.373
+    Hour_15                        1601.7        27.713     57.796
+    Hour_16                        1581.4        27.687     57.115
+    Hour_17                        1698.9        28.075     60.512
+    Hour_18                        1856.3        28.527     65.071
+    Hour_19                        1860.8        28.519      65.25
+    Hour_20                        1823.4        28.364     64.284
+    Hour_21                        1743.6        27.988     62.297
+    Hour_22                        1421.8        26.826     53.002
+    Hour_23                        894.57          25.1     35.641
+    Hour_24                        374.09        23.752      15.75
+    Weekday_2                      1398.9        13.511     103.54
+    Weekday_3                      831.51          13.3      62.52
+    Weekday_4                      764.26        13.396     57.052
+    Weekday_5                      705.45        13.373     52.752
+    Weekday_6                      578.35        13.268     43.591
+    Weekday_7                     -248.82        12.971    -19.183
+    IsHoliday                     -943.31        20.917    -45.098
+    PrevWeekSameHourLoad          0.40191      0.013237     30.362
+    prevDaySameHourLoad           0.22251      0.013575     16.391
+    DryBulb^2                      2.0193      0.016792     120.25
+    DewPoint^2                    0.29179      0.013652     21.374
+    PrevWeekSameHourLoad^2    -7.2933e-06    3.8417e-07    -18.985
+    prevDaySameHourLoad^2      7.1076e-06     3.912e-07     18.169
+
+
+                                pValue   
+                              ___________
+
+    (Intercept)                         0
+    DryBulb                             0
+    DewPoint                      0.59726
+    Hour_2                     2.6065e-20
+    Hour_3                     2.8375e-45
+    Hour_4                     1.0593e-57
+    Hour_5                     5.0439e-40
+    Hour_6                       0.089224
+    Hour_7                     9.3933e-94
+    Hour_8                    1.4399e-295
+    Hour_9                              0
+    Hour_10                             0
+    Hour_11                             0
+    Hour_12                             0
+    Hour_13                             0
+    Hour_14                             0
+    Hour_15                             0
+    Hour_16                             0
+    Hour_17                             0
+    Hour_18                             0
+    Hour_19                             0
+    Hour_20                             0
+    Hour_21                             0
+    Hour_22                             0
+    Hour_23                   2.8016e-274
+    Hour_24                    9.7671e-56
+    Weekday_2                           0
+    Weekday_3                           0
+    Weekday_4                           0
+    Weekday_5                           0
+    Weekday_6                           0
+    Weekday_7                  1.1125e-81
+    IsHoliday                           0
+    PrevWeekSameHourLoad      2.0802e-200
+    prevDaySameHourLoad         3.358e-60
+    DryBulb^2                           0
+    DewPoint^2                7.7211e-101
+    PrevWeekSameHourLoad^2     4.7966e-80
+    prevDaySameHourLoad^2      1.6992e-73
+
+
+Number of observations: 43848, Error degrees of freedom: 43809
+Root Mean Squared Error: 706
+R-squared: 0.941,  Adjusted R-Squared 0.941
+F-statistic vs. constant model: 1.83e+04, p-value = 0
+Adv. Linear Model Training Set MAPE: 3.59%
+</pre><h2>Parallel Computing Environment<a name="5"></a></h2><p>Many MATLAB algorithms can take advantage of parallel processing to speed up calculations. Here we open a pool of workers to harness the full computational capabilities of the CPU running this script</p><pre class="codeinput"><span class="keyword">if</span> isempty(gcp(<span class="string">'nocreate'</span>))
+    parpool(<span class="string">'local'</span>, 2)
+<span class="keyword">end</span>
+</pre><pre class="codeoutput">Starting parallel pool (parpool) using the 'local' profile ... connected to 2 workers.
+
+ans = 
+
+ Pool with properties: 
+
+            Connected: true
+           NumWorkers: 2
+              Cluster: local
+        AttachedFiles: {}
+          IdleTimeout: 60 minute(s) (60 minutes remaining)
+          SpmdEnabled: true
+
+</pre><h2>Neural networks<a name="6"></a></h2><p>Fit a feed-forward Neural Network to solve the regression problem. The network can be estimated and evaluated using the interactive Neural Fitting Tool (nftool) app. The app automatically generates code, which has been included below to do the same work programmatically.</p><pre class="codeinput">reTrain = false;
+<span class="keyword">if</span> reTrain || ~exist(<span class="string">'Models/NNModel.mat'</span>, <span class="string">'file'</span>)
+    rng <span class="string">default</span>
+    nn = fitnet(20);
+    nn = train(nn, trainX', trainY', <span class="string">'useParallel'</span>, <span class="string">'yes'</span>, <span class="string">'showResources'</span>, <span class="string">'yes'</span>);
+    save <span class="string">Models/NNModel.mat</span> <span class="string">nn</span>
+<span class="keyword">else</span>
+    load <span class="string">Models/NNModel.mat</span> <span class="string">nn</span>
+<span class="keyword">end</span>
+
+fprintf(<span class="string">'Neural Net Training set MAPE: %0.2f%%\n'</span>, <span class="keyword">...</span>
+    mape(trainY, nn(trainX')')*100);
+</pre><pre class="codeoutput">Neural Net Training set MAPE: 1.84%
+</pre><h2>Ensemble Regression Tree<a name="7"></a></h2><p>Train a bagged regression tree model on the same data set. Bagging involves building an ensemble of trees, each trained on a resampled subset of the training set. During prediction, each tree creates a forecast and the average of all forecasts is taken. This can produce a strong classifier.</p><pre class="codeinput">opts = statset(<span class="string">'UseParallel'</span>, <span class="string">'always'</span>);
+tb = TreeBagger(50, trainX, trainY, <span class="string">'method'</span>, <span class="string">'regression'</span>, <span class="keyword">...</span>
+                <span class="string">'OOBVarImp'</span>, <span class="string">'on'</span>, <span class="string">'options'</span>, opts);
+
+fprintf(<span class="string">'Treebagger Training set MAPE: %0.2f%%\n'</span>, <span class="keyword">...</span>
+    mape(trainY, predict(tb, trainX))*100);
+</pre><pre class="codeoutput">Treebagger Training set MAPE: 1.36%
+</pre><h2>Ensemble Predictor importance<a name="8"></a></h2><p>One of the benefits of using an ensemble is that each tree has some portion of the dataset it hasn't seen yet (out of bag observations). These can be used to perform validation of the model and also measure quantities like variable importance.</p><pre class="codeinput">barh(tb.OOBPermutedVarDeltaError);
+set(gca,<span class="string">'YTick'</span>,1:size(trainX,2),<span class="string">'YTickLabel'</span>,trainS.Properties.VariableNames(1:end-1));
+title(<span class="string">'Feature importance'</span>);
+
+<span class="comment">% Compact the model before saving</span>
+tb = compact(tb);
+save <span class="string">Models/TBModel.mat</span> <span class="string">tb</span>
+</pre><img vspace="5" hspace="5" src="script2_Modeling_01.png" alt=""> <h2>Compare Models on Validation Set<a name="9"></a></h2><p>Model performance so far has been reported only on the training set. A true measure of the generalization capability of the model is measured by its performance on a holdout dataset. For example, even though the bagged regression tree has a lower MAPE on the training set than the Neural net it has a higher MAPE on the test set indicating that it is likely to have overfit to the training set.</p><pre class="codeinput">load <span class="string">Data\testSet.mat</span>
+predTest = [predict(lm,testS) predict(lm2, testS) nn(testX')' predict(tb, testX)];
+predTrain = [predict(lm, trainS) predict(lm2, trainS) nn(trainX')' predict(tb, trainX)];
+
+perfTest = mape(testY, predTest);
+perfTrain = mape(trainY, predTrain);
+
+bar([perfTrain;perfTest]'*100); set(gca,<span class="string">'XTickLabel'</span>, {<span class="string">'LM'</span>, <span class="string">'LM2'</span>, <span class="string">'NN'</span>, <span class="string">'TB'</span>});
+ylabel(<span class="string">'MAPE (%)'</span>); title(<span class="string">'Comparison of models on training &amp; test set'</span>);
+</pre><img vspace="5" hspace="5" src="script2_Modeling_02.png" alt=""> <h2>Close pool<a name="10"></a></h2><pre class="codeinput">delete(gcp(<span class="string">'nocreate'</span>));
+</pre><pre class="codeoutput">Parallel pool using the 'local' profile is shutting down.
+</pre><p class="footer">Copyright 2014 The MathWorks, Inc.<br><a href="http://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2014a</a><br></p></div><!--
+##### SOURCE BEGIN #####
+%% Electricity Load Forecasting - Training & Validating Models
+% This example demonstrates building and validating a short term
+% electricity load forecasting model. It fits Linear Regression, Neural
+% Network and Regression Tree models to the training set and compares their
+% performance on a hold out test set. 
+
+% Copyright 2014 The MathWorks, Inc.
+
+%% Import Training Set
+% Import a dataset to train the predictive models. The predictors &
+% response for the regression problem have already been computed. For more
+% information, refer to script1_Data.m
+
+clear
+load Data/trainSet
+
+%% Regression
+% Fit and examine a simple linear model to the dataset. This model has a
+% small number of parameters, each of which is significant and purports to
+% have a "good" R2 metric. 
+
+lm = fitlm(trainS)
+
+%% Regression Performance
+% Evaluate the performance of the regression model using the mean absolute
+% percent error metric, which is commonly used in electricity demand
+% forecasting applications. 
+
+fprintf('Linear Model Training set MAPE: %0.2f%%\n', ...
+    mape(trainY, predict(lm, trainS))*100);
+
+%% Regression 2
+% Expand the model to include the following
+% * Categorical variable expansion
+% * Higher order terms
+% * Stepwise removal of insignificant terms
+
+lm2 = stepwiselm(trainS, 'purequadratic', 'CategoricalVars', {'Hour', 'Weekday'}, ...
+    'Upper', 'purequadratic')
+
+fprintf('Adv. Linear Model Training Set MAPE: %0.2f%%\n', ...
+    mape(trainY, predict(lm2, trainS))*100)
+
+%% Parallel Computing Environment
+% Many MATLAB algorithms can take advantage of parallel processing to speed
+% up calculations. Here we open a pool of workers to harness the full
+% computational capabilities of the CPU running this script
+
+if isempty(gcp('nocreate'))
+    parpool('local', 2)
+end
+
+
+%% Neural networks
+% Fit a feed-forward Neural Network to solve the regression problem. The
+% network can be estimated and evaluated using the interactive Neural
+% Fitting Tool (nftool) app. The app automatically generates code, which
+% has been included below to do the same work programmatically.
+
+reTrain = false;
+if reTrain || ~exist('Models/NNModel.mat', 'file')
+    rng default
+    nn = fitnet(20);
+    nn = train(nn, trainX', trainY', 'useParallel', 'yes', 'showResources', 'yes');
+    save Models/NNModel.mat nn
+else
+    load Models/NNModel.mat nn
+end
+
+fprintf('Neural Net Training set MAPE: %0.2f%%\n', ...
+    mape(trainY, nn(trainX')')*100);
+
+
+
+%% Ensemble Regression Tree
+% Train a bagged regression tree model on the same data set. Bagging
+% involves building an ensemble of trees, each trained on a resampled
+% subset of the training set. During prediction, each tree creates a
+% forecast and the average of all forecasts is taken. This can produce a
+% strong classifier. 
+
+opts = statset('UseParallel', 'always');
+tb = TreeBagger(50, trainX, trainY, 'method', 'regression', ...
+                'OOBVarImp', 'on', 'options', opts);
+
+fprintf('Treebagger Training set MAPE: %0.2f%%\n', ...
+    mape(trainY, predict(tb, trainX))*100);
+
+%% Ensemble Predictor importance
+% One of the benefits of using an ensemble is that each tree has some
+% portion of the dataset it hasn't seen yet (out of bag observations).
+% These can be used to perform validation of the model and also measure
+% quantities like variable importance. 
+
+barh(tb.OOBPermutedVarDeltaError);
+set(gca,'YTick',1:size(trainX,2),'YTickLabel',trainS.Properties.VariableNames(1:end-1));
+title('Feature importance'); 
+
+% Compact the model before saving
+tb = compact(tb);
+save Models/TBModel.mat tb
+
+%% Compare Models on Validation Set
+% Model performance so far has been reported only on the training set. A
+% true measure of the generalization capability of the model is measured by
+% its performance on a holdout dataset. For example, even though the bagged
+% regression tree has a lower MAPE on the training set than the Neural net
+% it has a higher MAPE on the test set indicating that it is likely to have
+% overfit to the training set. 
+
+load Data\testSet.mat
+predTest = [predict(lm,testS) predict(lm2, testS) nn(testX')' predict(tb, testX)];
+predTrain = [predict(lm, trainS) predict(lm2, trainS) nn(trainX')' predict(tb, trainX)];
+
+perfTest = mape(testY, predTest);
+perfTrain = mape(trainY, predTrain);
+
+bar([perfTrain;perfTest]'*100); set(gca,'XTickLabel', {'LM', 'LM2', 'NN', 'TB'});
+ylabel('MAPE (%)'); title('Comparison of models on training & test set');
+
+%% Close pool
+
+delete(gcp('nocreate'));
+
+##### SOURCE END #####
+--></body></html>

@@ -1,0 +1,9 @@
+new("big.matrix.descriptor"
+    , description = structure(list(sharedType = "FileBacked", filename = "flights.bin", 
+    totalRows = 11157390, totalCols = 5, rowOffset = c(0, 11157390
+    ), colOffset = c(0, 5), nrow = 11157390, ncol = 5, rowNames = NULL, 
+    colNames = c("Year", "Month", "DepHour", "DepDelay", "ArrDelay"
+    ), type = "short", separated = FALSE), .Names = c("sharedType", 
+"filename", "totalRows", "totalCols", "rowOffset", "colOffset", 
+"nrow", "ncol", "rowNames", "colNames", "type", "separated"))
+)

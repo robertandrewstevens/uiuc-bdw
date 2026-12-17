@@ -1,0 +1,273 @@
+
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+   <!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      --><title>Classifying Human Activity Data</title><meta name="generator" content="MATLAB 8.3"><link rel="schema.DC" href="http://purl.org/dc/elements/1.1/"><meta name="DC.date" content="2014-05-20"><meta name="DC.source" content="ClassificationAnalysis.m"><style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,sub,sup,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; } 
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style></head><body><div class="content"><h1>Classifying Human Activity Data</h1><!--introduction--><p>Human activity sensor data contains observations derived from sensor measurements taken from smartphones worn by people while doing 6 different activities (walking, lying, sitting etc). The series of measurements were run through a feature extractor to compute 561 attributes per observation. The goal of this analysis is to build a model to automatically identify the activity type given the sensor measurements.</p><pre>The dataset is courtesy:
+Davide Anguita, Alessandro Ghio, Luca Oneto, Xavier Parra and Jorge L.
+Reyes-Ortiz. Human Activity Recognition on Smartphones using a
+Multiclass Hardware-Friendly Support Vector Machine. International
+Workshop of Ambient Assisted Living (IWAAL 2012). Vitoria-Gasteiz,
+Spain. Dec 2012</pre><!--/introduction--><h2>Contents</h2><div><ul><li><a href="#1">Load Data</a></li><li><a href="#2">Visualize Data</a></li><li><a href="#3">Neural Net</a></li><li><a href="#4">Evaluate Classifier - Confusion Matrix</a></li><li><a href="#5">Evaluate Classifier - ROC</a></li><li><a href="#6">Feature Importance</a></li></ul></div><h2>Load Data<a name="1"></a></h2><p>The data is saved in a MAT file. Each row of the variable Xtrain represents one person/instance. The corresponding row of ytrain contains the label of the activity being performed</p><pre class="codeinput">load <span class="string">Data\HAData</span>
+</pre><h2>Visualize Data<a name="2"></a></h2><p>This dataset has 561 columns or variables making it a high-dimensional dataset that is inherently hard to visualize. We must therefore choose certain columns of data or reduce the number of dimensions</p><p>Principal component analysis (PCA) is one of the most popular methods of reducing the dimensionality of the data by computing orthogonal dimensions of maximum variance of the dataset. In this case, note that a few principal components capture a good portion of the variance in the dataset but that variance captured doesn't grow very fast with an increase in the number of principal components.</p><pre class="codeinput">[coeff,score,latent] = pca(Xtrain);
+pairscatter(score(:,1:4),[],ytrain);
+</pre><img vspace="5" hspace="5" src="ClassificationAnalysis_01.png" alt=""> <h2>Neural Net<a name="3"></a></h2><p>The Neural Pattern Recognition tool (<i>nprtool</i>) provides a visual interactive method of performing this analysis. The tool can also auto-generate code such as the following</p><pre class="codeinput">net = patternnet(15); <span class="comment">% Initialize network</span>
+
+<span class="comment">% Setup Division of Data for Training, Validation, Testing</span>
+net.divideParam.trainRatio = 70/100;
+net.divideParam.valRatio = 15/100;
+net.divideParam.testRatio = 15/100;
+
+<span class="comment">% Train the Network</span>
+rng <span class="string">default</span>
+net = train(net, Xtrain', dummyvar(ytrain)');
+
+save <span class="string">trainedNet</span> <span class="string">net</span>
+</pre><h2>Evaluate Classifier - Confusion Matrix<a name="4"></a></h2><p>One of the most straightforward way to evaluate the performance of a multi-class classifier is with a confusion matrix. The (i,j) element of this matrix shows the number (and percentage) of instances classified as class j when the true class is class i.</p><pre class="codeinput">scoretrain = net(Xtrain')';
+[~, predtrain] = max(scoretrain,[],2);
+c = confusionmat(ytrain, predtrain);
+dispConfusion(c, <span class="string">'NNTrain'</span>, labels);
+
+scoretest = net(Xtest')';
+[~, predtest] = max(scoretest,[],2);
+c = confusionmat(ytest, predtest);
+dispConfusion(c, <span class="string">'NNTest'</span>, labels);
+
+fprintf(<span class="string">'Overall misclassification rate on test set: %0.2f%%\n'</span>,<span class="keyword">...</span>
+    100 - sum(sum(diag(c)))/sum(sum(c))*100)
+</pre><pre class="codeoutput">Performance of model NNTrain:
+                                 Predicted WALKING    Predicted WALKING_UPSTAIRS    Predicted WALKING_DOWNSTAIRS    Predicted SITTING    Predicted STANDING    Predicted LAYING
+    Actual WALKING               99.92% (1225)         0.08% (1)                     0.00% (0)                       0.00% (0)            0.00% (0)             0.00% (0)      
+    Actual WALKING_UPSTAIRS       0.09% (1)           99.81% (1071)                  0.09% (1)                       0.00% (0)            0.00% (0)             0.00% (0)      
+    Actual WALKING_DOWNSTAIRS     0.00% (0)            0.00% (0)                    100.00% (986)                    0.00% (0)            0.00% (0)             0.00% (0)      
+    Actual SITTING                0.00% (0)            0.08% (1)                     0.00% (0)                      97.28% (1251)         2.64% (34)            0.00% (0)      
+    Actual STANDING               0.00% (0)            0.00% (0)                     0.00% (0)                       2.84% (39)          97.16% (1335)          0.00% (0)      
+    Actual LAYING                 0.00% (0)            0.00% (0)                     0.00% (0)                       0.00% (0)            0.00% (0)            100.00% (1407)  
+Performance of model NNTest:
+                                 Predicted WALKING    Predicted WALKING_UPSTAIRS    Predicted WALKING_DOWNSTAIRS    Predicted SITTING    Predicted STANDING    Predicted LAYING
+    Actual WALKING               98.99% (491)          0.20% (1)                     0.81% (4)                       0.00% (0)            0.00% (0)             0.00% (0)      
+    Actual WALKING_UPSTAIRS       4.46% (21)          94.90% (447)                   0.42% (2)                       0.00% (0)            0.21% (1)             0.00% (0)      
+    Actual WALKING_DOWNSTAIRS     0.71% (3)            6.43% (27)                   92.86% (390)                     0.00% (0)            0.00% (0)             0.00% (0)      
+    Actual SITTING                0.00% (0)            0.41% (2)                     0.00% (0)                      87.17% (428)         12.42% (61)            0.00% (0)      
+    Actual STANDING               0.00% (0)            0.00% (0)                     0.00% (0)                       3.01% (16)          96.99% (516)           0.00% (0)      
+    Actual LAYING                 0.00% (0)            0.00% (0)                     0.00% (0)                       0.00% (0)            0.74% (4)            99.26% (533)    
+Overall misclassification rate on test set: 4.82%
+</pre><h2>Evaluate Classifier - ROC<a name="5"></a></h2><p>The Receiver Operating Characteristic curve shows a trade-off between the false positive rate and true positive rate for the detection of each class for different values of a threshold.</p><p>The following plot is on the test set, demonstrating the capability of the model in generalizing to unseen data.</p><pre class="codeinput">clf
+rocplot(dummyvar(ytest), scoretest, labels, 1);
+</pre><img vspace="5" hspace="5" src="ClassificationAnalysis_02.png" alt=""> <h2>Feature Importance<a name="6"></a></h2><p>The complexity of the model and its likelihood to overfit can be reduced by reducing the number of features included. A metric like a paired t test can be used to identify the top features that help separate classes. We can then investigate whether a model trained using only these features can perform comparably with a model trained on the entire dataset</p><pre class="codeinput">[featIdx, pair] = featureScore(Xtrain, ytrain, 20);
+
+redF = unique(featIdx(:));
+XtrainRed = Xtrain(:,redF);
+XtestRed = Xtest(:,redF);
+</pre><p>Train network on reduced feature set</p><pre class="codeinput">netRed = patternnet(15); <span class="comment">% Initialize network</span>
+netRed.divideParam.trainRatio = 70/100;
+netRed.divideParam.valRatio = 15/100;
+netRed.divideParam.testRatio = 15/100;
+rng <span class="string">default</span>
+netRed = train(netRed, XtrainRed', dummyvar(ytrain)');
+
+save <span class="string">trainedNetRed</span> <span class="string">netRed</span>
+
+scoretest = netRed(XtestRed')';
+[~, predtest] = max(scoretest,[],2);
+c = confusionmat(ytest, predtest);
+dispConfusion(c, <span class="string">'NNTestRed'</span>, labels);
+
+fprintf(<span class="string">'Overall misclassification rate on test set: %0.2f%%\n'</span>,<span class="keyword">...</span>
+    100 - sum(sum(diag(c)))/sum(sum(c))*100)
+</pre><pre class="codeoutput">Performance of model NNTestRed:
+                                 Predicted WALKING    Predicted WALKING_UPSTAIRS    Predicted WALKING_DOWNSTAIRS    Predicted SITTING    Predicted STANDING    Predicted LAYING
+    Actual WALKING               98.59% (489)          0.40% (2)                     1.01% (5)                       0.00% (0)            0.00% (0)             0.00% (0)      
+    Actual WALKING_UPSTAIRS       5.31% (25)          92.78% (437)                   1.91% (9)                       0.00% (0)            0.00% (0)             0.00% (0)      
+    Actual WALKING_DOWNSTAIRS     1.90% (8)            6.43% (27)                   91.67% (385)                     0.00% (0)            0.00% (0)             0.00% (0)      
+    Actual SITTING                0.00% (0)            0.61% (3)                     0.00% (0)                      84.11% (413)         15.27% (75)            0.00% (0)      
+    Actual STANDING               0.00% (0)            0.19% (1)                     0.00% (0)                       5.83% (31)          93.98% (500)           0.00% (0)      
+    Actual LAYING                 0.00% (0)            0.00% (0)                     0.00% (0)                       0.00% (0)            0.00% (0)            100.00% (537)   
+Overall misclassification rate on test set: 6.31%
+</pre><p class="footer"><br><a href="http://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2014a</a><br></p></div><!--
+##### SOURCE BEGIN #####
+%% Classifying Human Activity Data
+% Human activity sensor data contains observations derived from
+% sensor measurements taken from smartphones worn by people while doing
+% 6 different activities (walking, lying, sitting etc). The series of
+% measurements were run through a feature extractor to compute 561
+% attributes per observation. The goal of this analysis is to build a model
+% to automatically identify the activity type given the sensor
+% measurements. 
+%
+%  The dataset is courtesy:
+%  Davide Anguita, Alessandro Ghio, Luca Oneto, Xavier Parra and Jorge L.
+%  Reyes-Ortiz. Human Activity Recognition on Smartphones using a
+%  Multiclass Hardware-Friendly Support Vector Machine. International
+%  Workshop of Ambient Assisted Living (IWAAL 2012). Vitoria-Gasteiz,
+%  Spain. Dec 2012
+
+%% Load Data
+% The data is saved in a MAT file. Each row of the variable Xtrain
+% represents one person/instance. The corresponding row of ytrain contains
+% the label of the activity being performed
+
+load Data\HAData
+
+%% Visualize Data
+% This dataset has 561 columns or variables making it a high-dimensional
+% dataset that is inherently hard to visualize. We must therefore choose
+% certain columns of data or reduce the number of dimensions
+% 
+% Principal component analysis (PCA) is one of the most popular methods of
+% reducing the dimensionality of the data by computing orthogonal
+% dimensions of maximum variance of the dataset. In this case, note that a
+% few principal components capture a good portion of the variance in the
+% dataset but that variance captured doesn't grow very fast with an
+% increase in the number of principal components. 
+
+[coeff,score,latent] = pca(Xtrain);
+pairscatter(score(:,1:4),[],ytrain);
+
+
+%% Neural Net
+% The Neural Pattern Recognition tool (_nprtool_) provides a visual
+% interactive method of performing this analysis. The tool can also
+% auto-generate code such as the following
+
+net = patternnet(15); % Initialize network
+
+% Setup Division of Data for Training, Validation, Testing
+net.divideParam.trainRatio = 70/100;
+net.divideParam.valRatio = 15/100;
+net.divideParam.testRatio = 15/100;
+
+% Train the Network
+rng default
+net = train(net, Xtrain', dummyvar(ytrain)');
+
+save trainedNet net
+
+%% Evaluate Classifier - Confusion Matrix
+% One of the most straightforward way to evaluate the performance of a
+% multi-class classifier is with a confusion matrix. The (i,j) element of
+% this matrix shows the number (and percentage) of instances classified as
+% class j when the true class is class i.
+
+scoretrain = net(Xtrain')';
+[~, predtrain] = max(scoretrain,[],2);
+c = confusionmat(ytrain, predtrain);
+dispConfusion(c, 'NNTrain', labels);
+
+scoretest = net(Xtest')';
+[~, predtest] = max(scoretest,[],2);
+c = confusionmat(ytest, predtest);
+dispConfusion(c, 'NNTest', labels);
+
+fprintf('Overall misclassification rate on test set: %0.2f%%\n',...
+    100 - sum(sum(diag(c)))/sum(sum(c))*100)
+
+
+%% Evaluate Classifier - ROC 
+% The Receiver Operating Characteristic curve shows a trade-off between the
+% false positive rate and true positive rate for the detection of each
+% class for different values of a threshold. 
+%
+% The following plot is on the test set, demonstrating the capability of
+% the model in generalizing to unseen data. 
+clf
+rocplot(dummyvar(ytest), scoretest, labels, 1);
+
+%% Feature Importance
+% The complexity of the model and its likelihood to overfit can be reduced
+% by reducing the number of features included. A metric like a paired t
+% test can be used to identify the top features that help separate classes.
+% We can then investigate whether a model trained using only these features
+% can perform comparably with a model trained on the entire dataset
+
+[featIdx, pair] = featureScore(Xtrain, ytrain, 20);
+
+redF = unique(featIdx(:));
+XtrainRed = Xtrain(:,redF);
+XtestRed = Xtest(:,redF);
+
+%% 
+% Train network on reduced feature set
+
+netRed = patternnet(15); % Initialize network
+netRed.divideParam.trainRatio = 70/100;
+netRed.divideParam.valRatio = 15/100;
+netRed.divideParam.testRatio = 15/100;
+rng default
+netRed = train(netRed, XtrainRed', dummyvar(ytrain)');
+
+save trainedNetRed netRed
+
+scoretest = netRed(XtestRed')';
+[~, predtest] = max(scoretest,[],2);
+c = confusionmat(ytest, predtest);
+dispConfusion(c, 'NNTestRed', labels);
+
+fprintf('Overall misclassification rate on test set: %0.2f%%\n',...
+    100 - sum(sum(diag(c)))/sum(sum(c))*100)
+
+##### SOURCE END #####
+--></body></html>
